@@ -805,7 +805,7 @@ export default function Stories({
           </div>
         )}
         {stickers.map((st) => (
-          <button key={st.id} type="button" onClick={() => removeSticker(st.id)} style={{ left: `${st.x}%`, top: `${st.y}%` }} className="absolute -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full bg-white text-gray-900 font-bold text-sm shadow-lg">{st.label} ×</button>
+          <button key={st.id} type="button" onClick={() => removeSticker(st.id)} style={{ left: `${st.x}%`, top: `${st.y}%` }} className={st.type === "music" ? "absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-black/75 backdrop-blur-md border border-white/15 text-white shadow-xl max-w-[82%]" : "absolute -translate-x-1/2 -translate-y-1/2 px-3.5 py-1.5 rounded-full bg-white text-gray-900 font-bold text-sm shadow-lg"}>{st.type === "music" ? (<><span className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#1877F2] to-pink-500 flex items-center justify-center shrink-0"><Music className="w-3.5 h-3.5 text-white" /></span><span className="text-left min-w-0"><span className="block text-[12px] font-bold truncate leading-tight">{st.label.replace(/^🎵\s*/, "")}</span><span className="block text-[10px] text-white/70 leading-tight">Music</span></span></>) : st.label}</button>
         ))}
         {createMode === 'media' && draftPreview && (
           <input type="text" value={draftText} onChange={(e) => setDraftText(e.target.value)} placeholder="Add a caption..." className="absolute bottom-3 inset-x-3 bg-black/65 backdrop-blur-sm text-white placeholder-white/70 text-sm px-4 py-2 rounded-full border border-white/20 focus:outline-none" />
