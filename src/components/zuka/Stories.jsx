@@ -227,7 +227,7 @@ export default function Stories({
     setDraftAudioUrl(u);
     return () => URL.revokeObjectURL(u);
   }, [draftAudioFile]);
-  const resetDraft = () => {
+  const resetDraft = () => { if (window.__zukaDraftAudio) { try { window.__zukaDraftAudio.pause(); } catch (_) {} window.__zukaDraftAudio = null; }
     if (draftPreview) try { URL.revokeObjectURL(draftPreview); } catch (_) {}
     setDraftFile(null); setDraftPreview(''); setDraftIsVideo(false);
     setDraftText(''); setDraftCaption(''); setDraftAudioFile(null);
@@ -264,7 +264,7 @@ export default function Stories({
     try {
       let mediaUrl = null;
       let mediaType = createMode === 'text' ? 'text' : 'image';
-      if (draftFile && createMode === 'media') {
+      let uploadedAudioUrl = ""; if (draftAudioFile) { const aExt = (draftAudioFile.name.split(".").pop() || "mp3").toLowerCase(); const aPath = `${user.id}/story_audio_${Date.now()}.${aExt}`; const { error: aErr } = await supabase.storage.from("stories").upload(aPath, draftAudioFile, { upsert: true }); if (!aErr) { const { data: aPub } = supabase.storage.from("stories").getPublicUrl(aPath); uploadedAudioUrl = aPub?.publicUrl || ""; } } if (draftFile && createMode === 'media') {
         const ext = (draftFile.name.split('.').pop() || 'jpg').toLowerCase();
         const path = `${user.id}/story_${Date.now()}.${ext}`;
         const { error: upErr } = await supabase.storage
