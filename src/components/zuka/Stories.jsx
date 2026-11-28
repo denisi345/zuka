@@ -115,14 +115,14 @@ export default function Stories({
       setStories(rows.map((r) => {
         const pf = pm[String(r.user_id || '').trim()] || {};
         const raw = String(r.author_name || '');
-        const mm = raw.match(/\[🎵\s*([^\]|]+)(?:\|([^\]]+))?\]/);
+        const mm = raw.match(/\[🎵\s*([^\${uploadedAudioUrl ? "|" + uploadedAudioUrl : ""}]|]+)(?:\|([^\]]+))?\]/);
         let meta = {};
         if (r.media_type === 'text') {
           try { meta = JSON.parse(r.media_url || '{}'); } catch (_) {}
         }
         return {
           ...r,
-          author_name: pf.full_name || pf.username || raw.replace(/\s*\[🎵[^\]]+\]/g, '') || myName,
+          author_name: pf.full_name || pf.username || raw.replace(/\s*\[🎵[^\${uploadedAudioUrl ? "|" + uploadedAudioUrl : ""}]]+\]/g, '') || myName,
           author_avatar: pf.avatar_url || myAvatar,
           verified: Boolean(pf.is_verified),
           music_title: mm ? mm[1] : '',
