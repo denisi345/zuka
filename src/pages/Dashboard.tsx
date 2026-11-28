@@ -83,6 +83,7 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
       onClose={() => setMenuOpen(false)}
       onNavigateTab={(tab) => setActiveTab(tab)}
       onOpenProfile={() => { setViewedProfile(null); setActiveTab("profile"); }}
+            onOpenUserProfile={openAnyProfile}
       onOpenAI={() => { setChatTarget({ id: "zuka-ai", full_name: "ZUKA AI", username: "zuka_ai", is_ai: true, is_verified: true }); setActiveTab("messenger"); }}
       onLogout={handleLogout}
     />
