@@ -115,7 +115,7 @@ export default function Stories({
       setStories(rows.map((r) => {
         const pf = pm[String(r.user_id || '').trim()] || {};
         const raw = String(r.author_name || '');
-        const mm = raw.match(/\[🎵\s*([^\]]+)\]/);
+        const mm = raw.match(/\[🎵\s*([^\]|]+)(?:\|([^\]]+))?\]/);
         let meta = {};
         if (r.media_type === 'text') {
           try { meta = JSON.parse(r.media_url || '{}'); } catch (_) {}
