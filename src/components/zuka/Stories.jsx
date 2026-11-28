@@ -785,7 +785,7 @@ export default function Stories({
             draftFile?.type?.startsWith('video') ? (
               <video src={draftPreview} controls playsInline className="max-h-full max-w-full object-contain" />
             ) : (
-              <img src={draftPreview} alt="Preview" className="max-h-full max-w-full object-contain" />
+              <><img src={draftPreview} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover blur-2xl scale-125 opacity-65 pointer-events-none" /><img src={draftPreview} alt="Preview" className="relative z-10 max-h-full max-w-full object-contain" /></>
             )
           ) : (
             <button type="button" onClick={() => fileInputRef.current?.click()} className="flex flex-col items-center justify-center gap-3 p-6 text-center">
