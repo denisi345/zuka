@@ -187,7 +187,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
   if (activePeer) {
     const peerName = activePeer.full_name || activePeer.username || 'ZUKA Member';
     return (
-      <div style={{ display: "flex", flexDirection: "column", position: "fixed", inset: 0, width: "100%", height: "100dvh", zIndex: 9999, backgroundColor: "#FFFFFF", overflow: "hidden" }}>
+      <div style={{ display: "flex", flexDirection: "column", position: "fixed", top: 0, left: 0, right: 0, height: vpBox.height ? `${vpBox.height}px` : "100dvh", zIndex: 9999, backgroundColor: "#FFFFFF", overflow: "hidden" }}>
         {activeCall && <ZukaCallModal currentUser={currentUser} peer={activeCall.peer} mode={activeCall.mode} onClose={() => setActiveCall(null)} />}
         {callBanner && (
           <div style={{ position: 'fixed', top: '112px', left: '50%', transform: 'translateX(-50%)', zIndex: 80, backgroundColor: '#1877F2', color: '#FFFFFF', padding: '8px 16px', borderRadius: '20px', fontSize: '13px', fontWeight: 700, whiteSpace: 'nowrap' }}>
