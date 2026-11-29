@@ -207,9 +207,19 @@ export default function ProfileTimeline({ profile, isOwnProfile }) {
             <div style={{ textAlign: 'center', padding: '32px 16px', color: '#65676B', fontSize: '14px' }}>No reels uploaded yet.</div>
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '4px' }}>
-              {userReels.map((rl) => (
-                <video onClick={() => setModalPost({ ...rl, image_url: rl.video_url, media_type: 'video', content: rl.caption || rl.content || '', author_name: profile.full_name || profile.username || rl.author_name, avatar_url: profile.avatar_url || rl.avatar_url, is_verified: Boolean(profile.is_verified || rl.is_verified) })} key={rl.id} src={rl.video_url} muted playsInline style={{ width: '100%', aspectRatio: '9 / 16', objectFit: 'cover', borderRadius: '6px', backgroundColor: '#000000' }} />
-              ))}
+              {userReels.map((rl) => {
+                const vc = Number(rl.views_count ?? rl.views ?? rl.plays_count ?? rl.likes_count ?? rl.likes ?? 0);
+                const vLabel = vc >= 1000 ? (vc / 1000).toFixed(1) + "K" : String(vc);
+                return (
+                  <div key={rl.id} onClick={() => setModalPost({ ...rl, image_url: rl.video_url, media_type: "video", content: rl.caption || rl.content || "", author_name: profile.full_name || profile.username || rl.author_name, avatar_url: profile.avatar_url || rl.avatar_url, is_verified: Boolean(profile.is_verified || rl.is_verified) })} style={{ position: "relative", width: "100%", aspectRatio: "9 / 16", borderRadius: "6px", overflow: "hidden", backgroundColor: "#000", cursor: "pointer" }}>
+                    <video src={rl.video_url} muted playsInline preload="metadata" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    <div style={{ position: "absolute", bottom: "6px", left: "6px", display: "flex", alignItems: "center", gap: "4px", color: "#FFF", fontSize: "12px", fontWeight: 700, textShadow: "0 1px 3px rgba(0,0,0,0.85)" }}>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      <span>{vLabel}</span>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
