@@ -17,6 +17,24 @@ const ZUKA_AI_PEER = {
 export default function Messenger({ currentUser, initialPeer, onOpenUserProfile }) {
   const [peers, setPeers] = useState([]);
   const [activePeer, setActivePeer] = useState(initialPeer || null);
+  const [vpHeight, setVpHeight] = useState(() => (typeof window !== "undefined" && window.visualViewport ? window.visualViewport.height : 0));
+  useEffect(() => {
+    if (!activePeer) return;
+    const prevHtml = document.documentElement.style.overflow;
+    const prevBody = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    const onVp = () => { if (window.visualViewport) setVpHeight(window.visualViewport.height); window.scrollTo(0, 0); };
+    onVp();
+    window.visualViewport?.addEventListener("resize", onVp);
+    window.visualViewport?.addEventListener("scroll", onVp);
+    return () => {
+      document.documentElement.style.overflow = prevHtml;
+      document.body.style.overflow = prevBody;
+      window.visualViewport?.removeEventListener("resize", onVp);
+      window.visualViewport?.removeEventListener("scroll", onVp);
+    };
+  }, [activePeer?.id]);
   const [messages, setMessages] = useState([]);
   const [text, setText] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
@@ -169,7 +187,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
   if (activePeer) {
     const peerName = activePeer.full_name || activePeer.username || 'ZUKA Member';
     return (
-      <div style={{ display: "flex", flexDirection: "column", position: "fixed", inset: 0, height: "100dvh", zIndex: 9999, backgroundColor: "#FFFFFF", overflow: "hidden" }}>
+      <div style={{ display: "flex", flexDirection: "column", position: "fixed", top: 0, left: 0, right: 0, height: vpHeight ? `${vpHeight}px` : "100dvh", zIndex: 9999, backgroundColor: "#FFFFFF", overflow: "hidden", touchAction: "none" }}>
         {activeCall && <ZukaCallModal currentUser={currentUser} peer={activeCall.peer} mode={activeCall.mode} onClose={() => setActiveCall(null)} />}
         {callBanner && (
           <div style={{ position: 'fixed', top: '112px', left: '50%', transform: 'translateX(-50%)', zIndex: 80, backgroundColor: '#1877F2', color: '#FFFFFF', padding: '8px 16px', borderRadius: '20px', fontSize: '13px', fontWeight: 700, whiteSpace: 'nowrap' }}>
