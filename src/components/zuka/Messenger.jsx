@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import ZukaCallModal from "./ZukaCallModal";
 import React, { useEffect, useState, useRef } from 'react';
 import { ArrowLeft, Send, Image as ImageIcon, Search, Phone, Video, Settings, Mic, Smile, ThumbsUp, Sparkles, Plus, X, Lock } from 'lucide-react';
@@ -181,7 +182,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
 
   if (activePeer) {
     const peerName = activePeer.full_name || activePeer.username || 'ZUKA Member';
-    return (
+    return createPortal((
       <div style={{ display: "flex", flexDirection: "column", position: "fixed", top: 0, bottom: 0, left: 0, right: 0, height: "100%", zIndex: 9999, backgroundColor: "#FFFFFF", overflow: "hidden" }}>
         {activeCall && <ZukaCallModal currentUser={currentUser} peer={activeCall.peer} mode={activeCall.mode} onClose={() => setActiveCall(null)} />}
         {callBanner && (
@@ -300,7 +301,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
           )}
         </form>
       </div>
-    );
+    ), document.body);
   }
   const myInitial = (currentUser?.full_name || currentUser?.username || 'Z').charAt(0).toUpperCase();
 
