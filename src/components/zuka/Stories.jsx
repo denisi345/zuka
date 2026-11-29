@@ -261,6 +261,7 @@ export default function Stories({
     if (createMode === 'media' && !draftFile && !draftText.trim()) return;
     if (createMode === 'text' && !draftText.trim()) return;
     setSharing(true);
+    setCreateOpen(false);
     try {
       let mediaUrl = null;
       let mediaType = createMode === 'text' ? 'text' : 'image';
@@ -287,7 +288,7 @@ export default function Stories({
         music_title: draftAudioFile ? draftAudioFile.name.replace(/\.[^.]+$/, "") : (selectedTrack ? selectedTrack.title : null),
         music_artist: selectedTrack ? selectedTrack.artist : "ZUKA Music",
         music_url: uploadedAudioUrl || (selectedTrack ? selectedTrack.url : null),
-        stickers,
+        stickers: stickers.filter((st) => st.type !== "music"),
         privacy,
         expires_at: exp
       };
