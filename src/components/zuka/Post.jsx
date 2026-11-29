@@ -30,7 +30,8 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
   const [commentText, setCommentText] = useState('');
   const [toastMsg, setToastMsg] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [followed, setFollowed] = useState(false);
+  const [followed, setFollowed] = useState(true);
+  useEffect(() => { if (!currentUserId || !post?.user_id || String(currentUserId) === String(post.user_id)) return; const q = post.group_id ? supabase.from("group_members").select("id").eq("group_id", post.group_id).eq("user_id", currentUserId).maybeSingle() : supabase.from("follows").select("id").eq("follower_id", currentUserId).eq("following_id", post.user_id).maybeSingle(); q.then(({ data }) => setFollowed(Boolean(data))).catch(() => setFollowed(false)); }, [currentUserId, post?.user_id, post?.group_id]);
   const [photoOpen, setPhotoOpen] = useState(false);
   const [editingPost, setEditingPost] = useState(false);
   const [contentText, setContentText] = useState(post.content || '');
