@@ -417,6 +417,7 @@ export default function Stories({
 
   return (
     <div className="w-full bg-white border-b border-gray-200 py-3 px-2 select-none">
+      {sharing && (<div className="mb-2.5 px-3 py-2 rounded-xl bg-[#F0F2F5] border border-gray-200 flex items-center gap-2.5"><span className="w-4 h-4 rounded-full border-2 border-[#1877F2] border-t-transparent animate-spin shrink-0" /><div className="flex-1 min-w-0"><div className="text-xs font-bold text-gray-900">Posting your story...</div><div className="w-full h-1 bg-gray-300 rounded-full overflow-hidden mt-1"><div className="h-full bg-[#1877F2] w-3/4 animate-pulse rounded-full" /></div></div></div>)}
       <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar">
         {user && (
           <button
