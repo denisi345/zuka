@@ -15,6 +15,8 @@ import { toggleSavePost } from './savedHelper';
 const VerifiedBadge = ({ size = 14 }) => (<svg width={size + 2} height={size + 2} viewBox="0 0 24 24" fill="#1877F2" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0 }}><path d="M12 2L14.8 4.2L18.4 3.8L19.6 7.2L22.6 9.2L21.8 12.7L23.2 16L20.4 18.3L19.8 21.8L16.2 21.8L13.7 24L12 22.8L10.3 24L7.8 21.8L4.2 21.8L3.6 18.3L0.8 16L2.2 12.7L1.4 9.2L4.4 7.2L5.6 3.8L9.2 4.2L12 2Z"/><path d="M9.5 12.3L11.2 14L15 10.2" stroke="#FFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg>);
 
 function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfile }) {
+  const openProf = (target, name, av) => { const fn = onOpenUserProfile || (typeof window !== "undefined" && window.__ZUKA_OPEN_PROFILE__); if (fn) fn(target, name, av); };
+  const postAuthorId = post.user_id || post.author_id || null;
   const [isFeatured, setIsFeatured] = useState(Boolean(post.is_pinned));
   const isCeoViewer = Boolean(userProfile?.is_admin || String(userProfile?.username || '').toLowerCase().startsWith('ceo'));
   const storageKey = `zuka_liked_${post.id}`;
@@ -205,14 +207,14 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', padding: '12px 12px 6px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, minWidth: 0 }}>
           <div
-            onClick={() => post.user_id && onOpenUserProfile && onOpenUserProfile({ id: post.user_id, full_name: authorName, avatar_url: post.avatar_url, is_verified: post.is_verified })}
-            style={{ position: 'relative', width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#1877F2', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '16px', flexShrink: 0, cursor: post.user_id ? 'pointer' : 'default' }}
+            onClick={() => postAuthorId && openProf({ id: postAuthorId, full_name: authorName, avatar_url: post.avatar_url, is_verified: post.is_verified })}
+            style={{ position: 'relative', width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#1877F2', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '16px', flexShrink: 0, cursor: postAuthorId ? 'pointer' : 'default' }}
           >
             {authorOnline && <span style={{ position: "absolute", right: "-1px", bottom: "-1px", width: "12px", height: "12px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2px solid #FFFFFF", zIndex: 2 }} />}{post.avatar_url ? <img src={post.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} /> : authorName.charAt(0).toUpperCase()}
           </div>
           <div style={{ minWidth: 0 }}>
             <div style={{ fontWeight: 700, fontSize: '15px', color: '#050505', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px' }}>
-              <span onClick={() => post.user_id && onOpenUserProfile && onOpenUserProfile({ id: post.user_id, full_name: authorName, avatar_url: post.avatar_url, is_verified: post.is_verified })} style={{ cursor: post.user_id ? 'pointer' : 'default' }}>
+              <span onClick={() => postAuthorId && openProf({ id: postAuthorId, full_name: authorName, avatar_url: post.avatar_url, is_verified: post.is_verified })} style={{ cursor: postAuthorId ? 'pointer' : 'default' }}>
                 {authorName}
               </span>
               {post.is_verified && <ZukaBadge size={16} />}
@@ -319,12 +321,12 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
             const reps = commentReplies[c.id] || [];
             return (
               <div key={c.id} style={{ display: 'flex', gap: '8px', marginBottom: '10px', alignItems: 'flex-start' }}>
-                <div onClick={() => c.user_id && onOpenUserProfile && onOpenUserProfile(c.user_id, c.author_name, c.avatar_url)} style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#1877F2', color: '#FFFFFF', fontWeight: 700, fontSize: '13px', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0, cursor: 'pointer' }}>
+                <div onClick={() => (c.user_id || c.author_id) && openProf(c.user_id || c.author_id, c.author_name, c.avatar_url)} style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#1877F2', color: '#FFFFFF', fontWeight: 700, fontSize: '13px', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0, cursor: 'pointer' }}>
                   {c.avatar_url ? <img src={c.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : (c.author_name || 'Z').charAt(0).toUpperCase()}
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'inline-block', maxWidth: '100%', backgroundColor: '#F0F2F5', borderRadius: '18px', padding: '8px 12px' }}>
-                    <strong onClick={() => c.user_id && onOpenUserProfile && onOpenUserProfile(c.user_id, c.author_name, c.avatar_url)} style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '13px', color: '#050505' }}>{c.author_name}{c.is_verified && <VerifiedBadge size={13} />}</strong>
+                    <strong onClick={() => (c.user_id || c.author_id) && openProf(c.user_id || c.author_id, c.author_name, c.avatar_url)} style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '13px', color: '#050505' }}>{c.author_name}{c.is_verified && <VerifiedBadge size={13} />}</strong>
                     <div style={{ fontSize: '14px', color: '#050505', lineHeight: 1.35, wordBreak: 'break-word' }}>{c.audio_url ? <audio controls src={c.audio_url} style={{ height: "30px", maxWidth: "210px", marginTop: "4px" }} /> : c.content}</div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '3px 8px 0', fontSize: '12px', fontWeight: 600 }}>
@@ -398,7 +400,7 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
               <button type="button" onClick={() => setLikesOpen(false)} style={{ border: 'none', backgroundColor: '#E4E6EB', borderRadius: '50%', width: '28px', height: '28px', fontWeight: 700, cursor: 'pointer' }}>✕</button>
             </div>
             {loadingLikers ? <div style={{ padding: '16px', textAlign: 'center', color: '#65676B', fontSize: '13px' }}>Loading...</div> : likersList.length === 0 ? <div style={{ padding: '16px', textAlign: 'center', color: '#65676B', fontSize: '13px' }}>👍 {likesCount} likes</div> : likersList.map((u) => (
-              <div key={u.id} onClick={() => { setLikesOpen(false); if (onOpenUserProfile) onOpenUserProfile(u.id); }} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 4px', cursor: 'pointer', borderBottom: '1px solid #F0F2F5' }}>
+              <div key={u.id} onClick={() => { setLikesOpen(false); openProf(u.id, u.full_name || u.username, u.avatar_url); }} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 4px', cursor: 'pointer', borderBottom: '1px solid #F0F2F5' }}>
                 <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: '#1877F2', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, overflow: 'hidden', flexShrink: 0 }}>{u.avatar_url ? <img src={u.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : (u.full_name || u.username || 'Z')[0].toUpperCase()}</div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 700, fontSize: '14px' }}><span>{u.full_name || u.username || 'ZUKA Member'}</span><ZukaBadge userId={u.id} size={14} /></div>
               </div>
