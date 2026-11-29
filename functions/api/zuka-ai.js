@@ -17,9 +17,9 @@ export async function onRequestPost(context) {
           headers: { ...headers, Authorization: `Bearer ${groqKey}` },
           body: JSON.stringify({ model, messages: msgs, max_tokens: 700, temperature: 0.7 })
         });
-        const data = await r.json();
+        const rawTxt = await r.text(); let data = {}; try { data = JSON.parse(rawTxt); } catch (_) {}
         const reply = data?.choices?.at(0)?.message?.content;
-        if (r.ok && reply) return new Response(JSON.stringify({ reply }), { headers });
+        if (r.ok && reply) return new Response(JSON.stringify({ reply }), { headers }); console.log("Groq status:", r.status, rawTxt);
       }
     }
     if (!gemKey) return new Response(JSON.stringify({ reply: "Weka GROQ_API_KEY kwenye Cloudflare Settings." }), { headers });
