@@ -309,9 +309,11 @@ export default function Stories({
     }
   };
   const deleteStory = async (storyId) => {
-    if (!storyId || !user) return;
-    await supabase.from('stories').delete().eq('id', storyId).eq('user_id', user.id);
+    if (!storyId) return;
+    setMenuOpen(false);
     setViewOpen(false);
+    setStories((prev) => prev.filter((s) => String(s.id) !== String(storyId)));
+    try { await supabase.from('stories').delete().eq('id', storyId); } catch (_) {}
     await loadStories();
   };
 
