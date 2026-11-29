@@ -17,22 +17,17 @@ const ZUKA_AI_PEER = {
 export default function Messenger({ currentUser, initialPeer, onOpenUserProfile }) {
   const [peers, setPeers] = useState([]);
   const [activePeer, setActivePeer] = useState(initialPeer || null);
-  const [vpBox, setVpBox] = useState({ top: 0, height: 0 });
   useEffect(() => {
     if (!activePeer) return;
-    const prevHtml = document.documentElement.style.overflow;
-    const prevBody = document.body.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    const onVp = () => { window.scrollTo(0, 0); if (window.visualViewport) setVpBox({ top: 0, height: window.visualViewport.height }); };
-    onVp();
-    window.visualViewport?.addEventListener("resize", onVp);
-    window.visualViewport?.addEventListener("scroll", onVp);
+    const r = document.getElementById("root");
+    const s = [document.documentElement.style.cssText, document.body.style.cssText, r ? r.style.cssText : ""];
+    document.documentElement.style.cssText = "height:100%;overflow:hidden;overscroll-behavior:none;";
+    document.body.style.cssText = "height:100%;overflow:hidden;overscroll-behavior:none;margin:0;";
+    if (r) r.style.cssText = "height:100%;overflow:hidden;";
     return () => {
-      document.documentElement.style.overflow = prevHtml;
-      document.body.style.overflow = prevBody;
-      window.visualViewport?.removeEventListener("resize", onVp);
-      window.visualViewport?.removeEventListener("scroll", onVp);
+      document.documentElement.style.cssText = s[0];
+      document.body.style.cssText = s[1];
+      if (r) r.style.cssText = s[2];
     };
   }, [activePeer?.id]);
   const [messages, setMessages] = useState([]);
@@ -187,7 +182,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
   if (activePeer) {
     const peerName = activePeer.full_name || activePeer.username || 'ZUKA Member';
     return (
-      <div style={{ display: "flex", flexDirection: "column", position: "fixed", inset: 0, width: "100%", height: "100%", zIndex: 9999, backgroundColor: "#FFFFFF", overflow: "hidden" }}>
+      <div style={{ display: "flex", flexDirection: "column", position: "fixed", top: 0, bottom: 0, left: 0, right: 0, height: "100%", zIndex: 9999, backgroundColor: "#FFFFFF", overflow: "hidden" }}>
         {activeCall && <ZukaCallModal currentUser={currentUser} peer={activeCall.peer} mode={activeCall.mode} onClose={() => setActiveCall(null)} />}
         {callBanner && (
           <div style={{ position: 'fixed', top: '112px', left: '50%', transform: 'translateX(-50%)', zIndex: 80, backgroundColor: '#1877F2', color: '#FFFFFF', padding: '8px 16px', borderRadius: '20px', fontSize: '13px', fontWeight: 700, whiteSpace: 'nowrap' }}>
