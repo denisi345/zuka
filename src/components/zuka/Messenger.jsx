@@ -288,14 +288,8 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
           <button type="button" onClick={() => { setCallBanner('Voice message ready'); setTimeout(() => setCallBanner(''), 1800); }} style={{ background: 'none', border: 'none', color: '#0084FF', padding: '4px', cursor: 'pointer' }}>
             <Mic size={22} />
           </button>
-          <div style={{ flex: 1, display: 'flex', alignItems: 'center', backgroundColor: '#F0F2F5', borderRadius: '20px', padding: '0 10px 0 14px', height: '38px' }}>
-            <input
-              type="text"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              placeholder="Message"
-              style={{ flex: 1, border: 'none', background: 'transparent', fontSize: '15px', outline: 'none', color: '#050505' }}
-            />
+          <div style={{ flex: 1, display: 'flex', alignItems: 'center', backgroundColor: '#F0F2F5', borderRadius: '20px', padding: '0 10px 0 14px', minHeight: '38px', maxHeight: '110px', padding: '6px 10px 6px 14px', minWidth: 0 }}>
+            <textarea rows={1} value={text} onChange={(e) => { setText(e.target.value); e.target.style.height = "auto"; e.target.style.height = Math.min(e.target.scrollHeight, 96) + "px"; }} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendTextOrThumbs(); e.target.style.height = "auto"; } }} placeholder="Message" style={{ flex: 1, minWidth: 0, width: "100%", border: "none", background: "transparent", fontSize: "15px", lineHeight: "1.35", outline: "none", color: "#050505", resize: "none", maxHeight: "96px", overflowY: "auto", fontFamily: "inherit", padding: 0 }} />
             <button type="button" onClick={() => setText((prev) => `${prev}😊`)} style={{ background: 'none', border: 'none', color: '#0084FF', padding: '2px', cursor: 'pointer', display: 'flex' }}>
               <Smile size={20} />
             </button>
