@@ -1,3 +1,4 @@
+import Reels from "./Reels";
 import PhotoViewer from "./PhotoViewer";
 import ZukaBadge from './ZukaBadge';
 import React, { useEffect, useState } from 'react';
@@ -158,7 +159,9 @@ export default function ProfileTimeline({ profile, isOwnProfile }) {
         </div>
       )}
 
-      {modalPost && (
+      {modalPost && (modalPost.video_url || modalPost.media_type === "video" ? (
+        <div style={{ position: "fixed", inset: 0, zIndex: 9999, backgroundColor: "#000" }}><Reels userProfile={profile} initialReel={modalPost} onBackToFeed={() => setModalPost(null)} /></div>
+      ) : (
         <PhotoViewer
           post={{ ...modalPost, author_name: modalPost.author_name || profile?.full_name || profile?.username || "ZUKA", is_verified: modalPost.is_verified ?? profile?.is_verified }}
           likesCount={modalPost.likes_count || 0}
@@ -168,7 +171,7 @@ export default function ProfileTimeline({ profile, isOwnProfile }) {
           onComment={() => {}}
           onShare={() => { try { navigator.share && navigator.share({ url: modalPost.image_url }); } catch (_) {} }}
         />
-      )}
+      ))}
       {activeReel && (
         <div onClick={() => setActiveReel(null)} style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.96)', zIndex: 150, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '14px' }}>
           <div onClick={(e) => e.stopPropagation()} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#FFFFFF' }}>
