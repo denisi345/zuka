@@ -757,85 +757,57 @@ export default function Stories({
         </div>
       )}
 {createOpen && (
-  <div className="fixed inset-0 z-50 bg-[#18191A] text-white flex flex-col">
-    <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-      <button type="button" onClick={() => setCreateOpen(false)} className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center"><X className="w-5 h-5" /></button>
-      <span className="text,[17px] font-bold">Create story</span>
-      <button type="button" onClick={shareStory} disabled={sharing} className="px-4 py-1.5 rounded-lg bg-[#1877F2] disabled:opacity-50 text-sm font-semibold">{sharing ? 'Sharing...' : 'Share'}</button>
-    </div>
-    <div className="grid grid-cols-3 gap-2 px-4 pt-3 pb-2">
-      <button type="button" onClick={() => { setCreateMode('media'); if (!draftPreview) fileInputRef.current?.click(); }} className={`flex flex-col items-center justify-center gap-1.5 py-2.5 rounded-xl border text-xs font-semibold ${createMode === 'media' ? 'bg-[ #1877F2]/20 border-[ #1877F2]' : 'bg-[ #242526] border-white/10 text-white/80'}`}>
-        <div className="w-8 h-8 rounded-full bg-[#1877F2] flex items-center justify-center"><ImageIcon className="w-4 h-4 text-white" /></div>
-        <span>Photo / Video</span>
-      </button>
-      <button type="button" onClick={() => setCreateMode('text')} className={`flex flex-col items-center justify-center gap-1.5 py-2.5 rounded-xl border text-xs font-semibold ${createMode === 'text' ? 'bg-purple-500/20 border-purple-400' : 'bg-[#242526] border-white/10 text-white/80'}`}>
-        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center text-sm font-bold">Aa</div>
-        <span>Text</span>
-      </button>
-      <label className="flex flex-col items-center justify-center gap-1.5 py-2.5 rounded-xl border bg-[ #242526] border-white/10 text-white/80 text-xs font-semibold cursor-pointer">
-        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center"><Music className="w-4 h-4 text-white" /></div>
-        <span>Music</span>
-        <input type="file" accept="audio/*" onChange={pickAudio} className="hidden" />
-      </label>
-    </div>
-    <div className="flex-1 flex items-center justify-center px-4 py-2 overflow-hidden">
-      <div className="relative w-full max-w-[340px] aspect-[9/16] max-h-full rounded-2xl overflow-hidden bg-[ #242526] border border-white/10 shadow-2xl flex items-center justify-center">
-        {createMode === 'media' ? (
-          draftPreview ? (
-            draftFile?.type?.startsWith('video') ? (
-              <video src={draftPreview} controls playsInline className="max-h-full max-w-full object-contain" />
+        <div className="fixed inset-0 z-50 bg-black text-white overflow-hidden select-none">
+          <div className="absolute inset-0 flex items-center justify-center">
+            {createMode === 'media' ? (
+              draftPreview ? (
+                draftFile?.type?.startsWith('video') ? (
+                  <video src={draftPreview} controls playsInline className="w-full h-full object-cover" />
+                ) : (
+                  <>
+                    <img src={draftPreview} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover blur-2xl scale-125 opacity-60 pointer-events-none" />
+                    <img src={draftPreview} alt="Preview" className="relative z-10 w-full h-full object-contain" />
+                  </>
+                )
+              ) : (
+                <button type="button" onClick={() => fileInputRef.current?.click()} className="flex flex-col items-center justify-center gap-3 p-6 text-center">
+                  <div className="w-16 h-16 rounded-full bg-[#1877F2]/20 flex items-center justify-center"><ImageIcon className="w-8 h-8 text-[#1877F2]" /></div>
+                  <span className="text-base font-semibold">Select photo or video</span>
+                </button>
+              )
             ) : (
-              <><img src={draftPreview} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover blur-2xl scale-125 opacity-65 pointer-events-none" /><img src={draftPreview} alt="Preview" className="relative z-10 max-h-full max-w-full object-contain" /></>
-            )
-          ) : (
-            <button type="button" onClick={() => fileInputRef.current?.click()} className="flex flex-col items-center justify-center gap-3 p-6 text-center">
-              <div className="w-14 h-14 rounded-full bg-[ #1877F2]/20 flex items-center justify-center"><ImageIcon className="w-7 h-7 text-[#1877F2]" /></div>
-              <span className="text-sm font-semibold">Select photo or video</span>
-            </button>
-          )
-        ) : (
-          <div style={{ background: BG_PRESETS[bgIdx].bg, color: BG_PRESETS[bgIdx].color, fontFamily: FONT_STYLES[fontIdx] }} className="w-full h-full p-6 flex items-center justify-center">
-            <textarea value={draftText} onChange={(e) => setDraftText(e.target.value)} placeholder="Start typing..." rows={5} className="w-full bg-transparent text-center text-2xl font-bold placeholder-white/60 focus:outline-none resize-none" />
+              <div style={{ background: BG_PRESETS[bgIdx].bg, color: BG_PRESETS[bgIdx].color, fontFamily: FONT_STYLES[fontIdx] }} className="w-full h-full p-8 flex flex-col items-center justify-center">
+                <textarea value={draftText} onChange={(e) => setDraftText(e.target.value)} placeholder="Start typing..." rows={4} className="w-full bg-transparent text-center text-3xl font-bold placeholder-white/60 focus:outline-none resize-none" />
+                <div className="mt-6 flex items-center gap-2">
+                  {BG_PRESETS.map((p, idx) => (<button key={p.id} type="button" onClick={() => setBgIdx(idx)} style={{ background: p.bg }} className={`w-7 h-7 rounded-full border-2 ${bgIdx === idx ? 'border-white scale-110' : 'border-transparent'}`} />))}
+                  <button type="button" onClick={() => setFontIdx((x) => (x + 1) % FONT_STYLES.length)} className="px-3 py-1 rounded-full bg-black/35 text-xs font-bold">{FONT_STYLES[fontIdx].split(",")[0]}</button>
+                </div>
+              </div>
+            )}
+            {createMode === 'media' && draftText.trim() && (
+              <div className="absolute inset-x-6 top-1/2 -translate-y-1/2 z-30 text-center pointer-events-none">
+                <span className="inline-block px-4 py-2 rounded-xl bg-black/60 backdrop-blur-sm text-white text-xl font-bold shadow-lg">{draftText}</span>
+              </div>
+            )}
+            {stickers.map((st) => (
+              <button key={st.id} type="button" onClick={() => removeSticker(st.id)} style={{ left: `${st.x}%`, top: `${st.y}%` }} className={st.type === "music" ? "absolute -translate-x-1/2 -translate-y-1/2 z-30 flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-black/75 backdrop-blur-md border border-white/20 text-white shadow-xl max-w-[85%] overflow-hidden" : "absolute -translate-x-1/2 -translate-y-1/2 z-30 px-3.5 py-1.5 rounded-full bg-white text-gray-900 font-bold text-sm shadow-lg"}>{st.type === "music" ? (<><span className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#1877F2] to-pink-500 flex items-center justify-center shrink-0"><Music className="w-3.5 h-3.5 text-white" /></span><span className="text-left min-w-0"><span className="block text-[12px] font-bold truncate leading-tight">{st.label.replace(/^🎵\s*/, "")}</span><span className="block text-[10px] text-white/70 leading-tight">Music · Tap to remove</span></span></>) : st.label}</button>
+            ))}
           </div>
-        )}
-        {selectedTrack && (
-          <div className="absolute top-3 left-3 right-3 z-20 flex items-center justify-between gap-2 bg-black/70 backdrop-blur-md border border-white/15 rounded-xl px-3 py-2 text-white shadow-lg">
-            <div className="flex items-center gap-2 min-w-0"><Music className="w-4 h-4 text-[#1877F2] shrink-0" /><div className="truncate text-xs"><div className="font-semibold truncate">{selectedTrack.title}</div><div className="text-white/70 truncate">{selectedTrack.artist}</div></div></div>
-            <button type="button" onClick={() => setSelectedTrack(null)} className="p-1 rounded-full hover:bg-white/15 text-white/80"><X className="w-3.5 h-3.5" /></button>
+          <button type="button" onClick={() => { setCreateOpen(false); if (window.__zukaDraftAudio) { try { window.__zukaDraftAudio.pause(); } catch (_) {} } }} className="absolute top-4 left-4 z-40 w-10 h-10 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white"><X className="w-6 h-6" /></button>
+          <div className="absolute top-4 right-3 z-40 flex flex-col items-end gap-3.5">
+            <button type="button" onClick={() => addSticker(['📍 Location', '😊 Feeling', '🔥 Mood', '💬 Ask me'][stickers.length % 4])} className="flex items-center gap-2.5"><span className="text-xs font-semibold drop-shadow">Stickers</span><span className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 flex items-center justify-center text-base">😊</span></button>
+            <button type="button" onClick={() => { if (createMode === 'media') { const t = window.prompt("Andika maandishi kwenye story:", draftText); if (t !== null) setDraftText(t); } else setCreateMode('text'); }} className="flex items-center gap-2.5"><span className="text-xs font-semibold drop-shadow">Text</span><span className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 flex items-center justify-center text-sm font-bold">Aa</span></button>
+            <label className="flex items-center gap-2.5 cursor-pointer"><span className="text-xs font-semibold drop-shadow">Music</span><span className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 flex items-center justify-center"><Music className="w-4 h-4 text-white" /></span><input type="file" accept="audio/*" onChange={pickAudio} className="hidden" /></label>
+            <button type="button" onClick={() => { setCreateMode('media'); fileInputRef.current?.click(); }} className="flex items-center gap-2.5"><span className="text-xs font-semibold drop-shadow">Media</span><span className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 flex items-center justify-center"><ImageIcon className="w-4 h-4 text-white" /></span></button>
           </div>
-        )}
-        {stickers.map((st) => (
-          <button key={st.id} type="button" onClick={() => removeSticker(st.id)} style={{ left: `${st.x}%`, top: `${st.y}%` }} className={st.type === "music" ? "absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-black/75 backdrop-blur-md border border-white/15 text-white shadow-xl max-w-[90%] overflow-hidden" : "absolute -translate-x-1/2 -translate-y-1/2 px-3.5 py-1.5 rounded-full bg-white text-gray-900 font-bold text-sm shadow-lg"}>{st.type === "music" ? (<><span className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#1877F2] to-pink-500 flex items-center justify-center shrink-0"><Music className="w-3.5 h-3.5 text-white" /></span><span className="text-left min-w-0"><span className="block text-[12px] font-bold truncate leading-tight">{st.label.replace(/^🎵\s*/, "")}</span><span className="block text-[10px] text-white/70 leading-tight">Music</span></span></>) : st.label}</button>
-        ))}
-        {createMode === 'media' && draftPreview && (
-          <input type="text" value={draftText} onChange={(e) => setDraftText(e.target.value)} placeholder="Add a caption..." className="absolute bottom-4 inset-x-3 z-30 bg-black/75 backdrop-blur-md text-white placeholder-white/75 text-sm px-4 py-2.5 rounded-full border border-white/25 shadow-lg focus:outline-none focus:border-[#1877F2]" />
-        )}
-      </div>
-    </div>
-    <div className="px-4 py-3 bg-[#242526] border-t border-white/10 space-y-2.5">
-      {createMode === 'text' && (
-        <div className="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
-          <div className="flex flex-col leading-tight">{BG_PRESETS.map((p, idx) => (<button key={p.id} type="button" onClick={() => setBgIdx(idx)} style={{ background: p.bg }} className={`w-7 h-7 rounded-full border-2 flex-shrink-0 ${bgIdx === idx ? 'border-white scale-110' : 'border-transparent'}`} />))}</div>
-          <button type="button" onClick={() => setFontIdx((f) => (f + 1) % FONT_STYLES.length)} className="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold flex-shrink-0">{FONT_STYLES[fontIdx].split(",")[0]}</button>
+          <div className="absolute bottom-0 inset-x-0 z-40 px-4 py-3.5 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between">
+            <button type="button" onClick={() => setPrivacy(privacy === 'public' ? 'friends' : 'public')} className="flex flex-col items-center gap-0.5 text-white"><span className="w-9 h-9 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 flex items-center justify-center text-sm">⚙️</span><span className="text-[11px] font-semibold capitalize">{privacy}</span></button>
+            <button type="button" onClick={shareStory} disabled={sharing} className="px-5 py-2.5 rounded-lg bg-[#1877F2] hover:bg-[#166FE5] disabled:opacity-50 text-white text-sm font-bold shadow-lg">{sharing ? 'Sharing...' : 'Share now'}</button>
+          </div>
         </div>
       )}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-        {['📍 Location', '😊 Feeling', '🔥 Mood', '💬 Ask me'].map((lbl) => (<button key={lbl} type="button" onClick={() => addSticker(lbl)} className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium flex-shrink-0">{lbl}</button>))}
-        {createMode === 'media' && draftPreview && (<button type="button" onClick={() => fileInputRef.current?.click()} className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium flex-shrink-0">Change media</button>)}
-      </div>
-    </div>
 
-
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*,video/*"
-              onChange={pickMedia}
-              className="hidden"
-            />
-
-          </div>
-      )}
+      <input ref={fileInputRef} type="file" accept="image/*,video/*" onChange={pickMedia} className="hidden" />
     </div>
   );
 }
