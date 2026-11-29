@@ -1,3 +1,4 @@
+import { ZukaDiagPanel } from "@/components/zuka/ZukaDiagPanel";
 import { ZukaErrorBoundary } from "@/components/zuka/ZukaErrorBoundary";
 import GlobalSearch from "@/components/zuka/GlobalSearch";
 import ZukaBackNav from "../components/zuka/ZukaBackNav";
@@ -96,6 +97,7 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
         </div>
 
         <main style={{ flex: 1, maxWidth: "680px", margin: "0 auto", width: "100%" }}>
+        <ZukaDiagPanel />
         {activeTab === "feed" && (
             <ZukaErrorBoundary name="Feed"><Feed
               userProfile={profile}
