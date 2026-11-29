@@ -83,6 +83,7 @@ export default function Stories({
   const [filterIdx, setFilterIdx] = useState(0);
   const [stickers, setStickers] = useState([]);
   const [drawMode, setDrawMode] = useState(false);
+  const [mediaTextEditing, setMediaTextEditing] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [replyText, setReplyText] = useState('');
   const [floatingEmoji, setFloatingEmoji] = useState('');
@@ -783,10 +784,16 @@ export default function Stories({
                 </div>
               </div>
             )}
-            {createMode === 'media' && draftText.trim() && (
-              <div className="absolute inset-x-6 top-1/2 -translate-y-1/2 z-30 text-center pointer-events-none">
-                <span className="inline-block px-4 py-2 rounded-xl bg-black/60 backdrop-blur-sm text-white text-xl font-bold shadow-lg">{draftText}</span>
+            {createMode === 'media' && mediaTextEditing && (
+              <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center p-6">
+                <button type="button" onClick={() => setMediaTextEditing(false)} className="absolute top-4 right-4 px-4 py-1.5 rounded-full bg-white text-gray-900 font-bold text-sm shadow">Done</button>
+                <textarea autoFocus value={draftText} onChange={(e) => setDraftText(e.target.value)} placeholder="Type something..." rows={3} className="w-full max-w-md bg-transparent text-center text-white text-2xl font-bold placeholder-white/60 focus:outline-none resize-none" />
               </div>
+            )}
+            {createMode === 'media' && !mediaTextEditing && draftText.trim() && (
+              <button type="button" onClick={() => setMediaTextEditing(true)} className="absolute inset-x-6 top-1/2 -translate-y-1/2 z-30 text-center">
+                <span className="inline-block px-4 py-2 rounded-xl bg-black/60 backdrop-blur-sm text-white text-xl font-bold shadow-lg">{draftText}</span>
+              </button>
             )}
             {stickers.map((st) => (
               <button key={st.id} type="button" onClick={() => removeSticker(st.id)} style={{ left: `${st.x}%`, top: `${st.y}%` }} className={st.type === "music" ? "absolute -translate-x-1/2 -translate-y-1/2 z-30 flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-black/75 backdrop-blur-md border border-white/20 text-white shadow-xl max-w-[85%] overflow-hidden" : "absolute -translate-x-1/2 -translate-y-1/2 z-30 px-3.5 py-1.5 rounded-full bg-white text-gray-900 font-bold text-sm shadow-lg"}>{st.type === "music" ? (<><span className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#1877F2] to-pink-500 flex items-center justify-center shrink-0"><Music className="w-3.5 h-3.5 text-white" /></span><span className="text-left min-w-0"><span className="block text-[12px] font-bold truncate leading-tight">{st.label.replace(/^🎵\s*/, "")}</span><span className="block text-[10px] text-white/70 leading-tight">Music · Tap to remove</span></span></>) : st.label}</button>
@@ -795,7 +802,7 @@ export default function Stories({
           <button type="button" onClick={() => { setCreateOpen(false); if (window.__zukaDraftAudio) { try { window.__zukaDraftAudio.pause(); } catch (_) {} } }} className="absolute top-4 left-4 z-40 w-10 h-10 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white"><X className="w-6 h-6" /></button>
           <div className="absolute top-4 right-3 z-40 flex flex-col items-end gap-3.5">
             <button type="button" onClick={() => addSticker(['📍 Location', '😊 Feeling', '🔥 Mood', '💬 Ask me'][stickers.length % 4])} className="flex items-center gap-2.5"><span className="text-xs font-semibold drop-shadow">Stickers</span><span className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 flex items-center justify-center text-base">😊</span></button>
-            <button type="button" onClick={() => { if (createMode === 'media') { const t = window.prompt("Andika maandishi kwenye story:", draftText); if (t !== null) setDraftText(t); } else setCreateMode('text'); }} className="flex items-center gap-2.5"><span className="text-xs font-semibold drop-shadow">Text</span><span className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 flex items-center justify-center text-sm font-bold">Aa</span></button>
+            <button type="button" onClick={() => { if (createMode === 'media') setMediaTextEditing((v) => !v); else setCreateMode('text'); }} className="flex items-center gap-2.5"><span className="text-xs font-semibold drop-shadow">Text</span><span className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 flex items-center justify-center text-sm font-bold">Aa</span></button>
             <label className="flex items-center gap-2.5 cursor-pointer"><span className="text-xs font-semibold drop-shadow">Music</span><span className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 flex items-center justify-center"><Music className="w-4 h-4 text-white" /></span><input type="file" accept="audio/*" onChange={pickAudio} className="hidden" /></label>
             <button type="button" onClick={() => { setCreateMode('media'); fileInputRef.current?.click(); }} className="flex items-center gap-2.5"><span className="text-xs font-semibold drop-shadow">Media</span><span className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 flex items-center justify-center"><ImageIcon className="w-4 h-4 text-white" /></span></button>
           </div>
