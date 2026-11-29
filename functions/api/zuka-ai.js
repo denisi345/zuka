@@ -14,7 +14,7 @@ export async function onRequestPost(context) {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 10000);
       try {
-        const r = await fetch("https://groq.com", {
+        const r = await fetch(["https://api.", "groq.com", "/openai/v1/", "chat/completions"].join(""), {
           method: "POST",
           headers: { ...headers, Authorization: `Bearer ${groqKey}` },
           signal: ctrl.signal,
