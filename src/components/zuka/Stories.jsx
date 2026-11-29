@@ -97,9 +97,7 @@ export default function Stories({
   const myName = userProfile?.full_name || userProfile?.username || 'User';
   const myAvatar = userProfile?.avatar_url ||
     `https://ui-avatars.com{encodeURIComponent(myName)}&background=1877F2&color=fff`;
-  useEffect(() => {
-    let alive = true;
-    (async () => {
+  const loadStories = async () => {
       const pm = {};
       const { data: ps } = await supabase
         .from('profiles')
@@ -108,8 +106,7 @@ export default function Stories({
       const cutoff = new Date(Date.now() - 86400000).toISOString(); await supabase.from("stories").delete().lt("created_at", cutoff);
       const { data } = await supabase.from('stories').select('*')
         .gte('created_at', cutoff).order('created_at', { ascending: true });
-      if (!alive) return;
-      const rows = (data || []).filter((r) =>
+            const rows = (data || []).filter((r) =>
         r.media_type === 'text' || String(r.media_url || '').trim()
       );
       setStories(rows.map((r) => {
@@ -129,9 +126,8 @@ export default function Stories({
           meta
         };
       }));
-    })();
-    return () => { alive = false; };
-  }, [userProfile?.id]);
+  };
+  useEffect(() => { loadStories(); }, [userProfile?.id]);
   const groupedStories = useMemo(() => {
     const map = new Map();
     const myId = String(userProfile?.id || '');
