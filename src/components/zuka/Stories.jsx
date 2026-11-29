@@ -283,9 +283,10 @@ export default function Stories({
         bg_gradient: createMode === 'text' ? BG_PRESETS[bgIdx].bg : null,
         text_color: BG_PRESETS[bgIdx].color,
         font_family: FONT_STYLES[fontIdx],
-        music_title: selectedTrack ? selectedTrack.title : null,
-        music_artist: selectedTrack ? selectedTrack.artist : null,
-        music_url: selectedTrack ? selectedTrack.url : null,
+        audio_url: uploadedAudioUrl || (selectedTrack ? selectedTrack.url : null),
+        music_title: draftAudioFile ? draftAudioFile.name.replace(/\.[^.]+$/, "") : (selectedTrack ? selectedTrack.title : null),
+        music_artist: selectedTrack ? selectedTrack.artist : "ZUKA Music",
+        music_url: uploadedAudioUrl || (selectedTrack ? selectedTrack.url : null),
         stickers,
         privacy,
         expires_at: exp
@@ -298,7 +299,7 @@ export default function Stories({
       setDraftPreview('');
       setDraftText('');
       setStickers([]);
-      setSelectedTrack(null);
+      setSelectedTrack(null); setDraftAudioFile(null); if (window.__zukaDraftAudio) { try { window.__zukaDraftAudio.pause(); window.__zukaDraftAudio = null; } catch (_) {} }
       await loadStories();
     } catch (e) {
       alert(e?.message || 'Failed to share story');
@@ -565,7 +566,7 @@ export default function Stories({
             onTouchEnd={() => setPaused(false)}
             className="fixed inset-0 z-10 flex items-center justify-center overflow-hidden"
           >
-            {activeStory.audio_url && <audio ref={(el) => { audioRef.current = el; if (el) { el.muted = muted; if (!paused) el.play().catch(() => {}); else el.pause(); } }} src={activeStory.audio_url} autoPlay loop playsInline muted={muted} />}<button type="button" onClick={(e) => { e.stopPropagation(); prevStory(); }} className="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-black/35 border border-white/50 text-white text-3xl flex items-center justify-center">‹</button><button type="button" onClick={(e) => { e.stopPropagation(); nextStory(); }} className="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-black/35 border border-white/50 text-white text-3xl flex items-center justify-center">›</button>{activeStory.media_type === 'video' && activeStory.media_url ? (
+            {(activeStory.audio_url || activeStory.music_url) && <audio ref={audioRef} src={activeStory.audio_url || activeStory.music_url} autoPlay loop playsInline muted={muted} onCanPlay={(e) => { e.currentTarget.muted = muted; if (!paused) e.currentTarget.play().catch(() => {}); }} />}<button type="button" onClick={(e) => { e.stopPropagation(); prevStory(); }} className="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-black/35 border border-white/50 text-white text-3xl flex items-center justify-center">‹</button><button type="button" onClick={(e) => { e.stopPropagation(); nextStory(); }} className="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-black/35 border border-white/50 text-white text-3xl flex items-center justify-center">›</button>{activeStory.media_type === 'video' && activeStory.media_url ? (
               <video
                 ref={videoRef}
                 src={activeStory.media_url}
