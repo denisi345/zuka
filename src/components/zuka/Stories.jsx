@@ -251,7 +251,7 @@ export default function Stories({
   };
   const addSticker = (type, label) => {
     if (!label) return;
-    setStickers((p) => [...p, { id: Date.now() + Math.random(), type, label, x: 50, y: 42 }]);
+    setStickers((p) => [...p, { id: Date.now() + Math.random(), type, label, x: 50, y: type === "music" ? 15 : 76 }]);
   };
   const removeSticker = (id) => setStickers((p) => p.filter((x) => x.id !== id));
 
@@ -283,7 +283,6 @@ export default function Stories({
         bg_gradient: createMode === 'text' ? BG_PRESETS[bgIdx].bg : null,
         text_color: BG_PRESETS[bgIdx].color,
         font_family: FONT_STYLES[fontIdx],
-        audio_url: uploadedAudioUrl || (selectedTrack ? selectedTrack.url : null),
         music_title: draftAudioFile ? draftAudioFile.name.replace(/\.[^.]+$/, "") : (selectedTrack ? selectedTrack.title : null),
         music_artist: selectedTrack ? selectedTrack.artist : "ZUKA Music",
         music_url: uploadedAudioUrl || (selectedTrack ? selectedTrack.url : null),
