@@ -216,12 +216,12 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
               </span>
               {post.is_verified && <ZukaBadge size={16} />}
               {!isOwner && currentUserId && !followed && (
-                <button type="button" onClick={async () => { setFollowed(true); if (post.group_id) await supabase.from("group_members").insert({ group_id: post.group_id, user_id: currentUserId }); else await supabase.from("follows").insert({ follower_id: currentUserId, following_id: post.user_id }); }} style={{ background: "none", border: "none", color: "#1877F2", fontWeight: 700, fontSize: "14px", padding: "0 2px", cursor: "pointer" }}>
+                <button type="button" onClick={async () => { setFollowed(true); setFCount((c) => c + 1); if (post.group_id) await supabase.from("group_members").insert({ group_id: post.group_id, user_id: currentUserId }); else await supabase.from("follows").insert({ follower_id: currentUserId, following_id: post.user_id }); }} style={{ background: "none", border: "none", color: "#1877F2", fontWeight: 700, fontSize: "14px", padding: "0 2px", cursor: "pointer" }}>
                   • {post.group_id ? "Join" : "Follow"}
                 </button>
               )}
             </div>
-            <div style={{ fontSize: '12px', color: '#65676B', marginTop: '1px' }}>{formatTimeAgo(post.created_at, post.time_label)} · {parsedAudio ? <span onClick={() => setAudioSheetOpen(true)} style={{ color: "#050505", fontWeight: 600, cursor: "pointer" }}>🎵 {parsedAudio.title} · </span> : null}🌐</div>
+            <div style={{ fontSize: '12px', color: '#65676B', marginTop: '1px' }}>{fCount > 0 && <>{fCount >= 1000 ? (fCount/1000).toFixed(1).replace(/\.0$/,"") + "K" : fCount} followers • </>}{formatTimeAgo(post.created_at, post.time_label)} · {parsedAudio ? <span onClick={() => setAudioSheetOpen(true)} style={{ color: "#050505", fontWeight: 600, cursor: "pointer" }}>🎵 {parsedAudio.title} · </span> : null}🌐</div>
           </div>
         </div>
 
