@@ -24,9 +24,9 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
   const [myNote, setMyNote] = useState('');
   const [noteModal, setNoteModal] = useState(false);
   const [noteDraft, setNoteDraft] = useState('');
-  const [aiHistory, setAiHistory] = useState([
-    { id: 'ai-welcome', sender_id: 'zuka-ai', content: 'Hello! I am ZUKA AI. Ask me anything about news, business, coding, or life.', created_at: new Date().toISOString() }
-  ]);
+  const AI_DEF = [{ id: 'ai-welcome', sender_id: 'zuka-ai', content: 'Hello! I am ZUKA AI. Ask me anything about news, business, coding, or life.', created_at: new Date().toISOString() }];
+  const [aiHistory, setAiHistory] = useState(() => { try { const s = localStorage.getItem("zuka_ai_history"); const p = s ? JSON.parse(s) : null; return Array.isArray(p) && p.length ? p : AI_DEF; } catch (_) { return AI_DEF; } });
+  useEffect(() => { try { localStorage.setItem("zuka_ai_history", JSON.stringify(aiHistory.slice(-40))); } catch (_) {} }, [aiHistory]);
   const [aiTyping, setAiTyping] = useState(false);
   const [callBanner, setCallBanner] = useState("");
   const [activeCall, setActiveCall] = useState(null);
@@ -57,7 +57,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     setPeers(list);
   }
 
-  useEffect(() => { if (!activePeer || activePeer.is_ai || !currentUser?.id) return; loadThread(); const iv = setInterval(loadThread, 4000); return () => clearInterval(iv); }, [activePeer?.id, currentUser?.id]);
+  useEffect(() => { if (!activePeer || activePeer.is_ai || !currentUser?.id) return; try { const c = JSON.parse(localStorage.getItem(`zuka_chat_${currentUser.id}_${activePeer.id}`) || "[]"); if (Array.isArray(c) && c.length) setMessages(c); } catch (_) {} loadThread(); const iv = setInterval(loadThread, 4000); return () => clearInterval(iv); }, [activePeer?.id, currentUser?.id]);
 
   async function loadThread() {
     try {
@@ -66,7 +66,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
         .select('*')
         .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${activePeer.id}),and(sender_id.eq.${activePeer.id},receiver_id.eq.${currentUser.id})`)
         .order('created_at', { ascending: true });
-      if (Array.isArray(data)) setMessages(data);
+      if (Array.isArray(data) && data.length) { setMessages(data); try { localStorage.setItem(`zuka_chat_${currentUser.id}_${activePeer.id}`, JSON.stringify(data.slice(-80))); } catch (_) {} }
     } catch (_) {}
   }
 
@@ -96,7 +96,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     }
 
     const tempMsg = { id: `tmp-${Date.now()}`, sender_id: currentUser?.id, receiver_id: activePeer.id, content: contentToSend, created_at: new Date().toISOString() };
-    setMessages((prev) => [...prev, tempMsg]);
+    setMessages((prev) => { const next = [...prev, tempMsg]; try { if (currentUser?.id && activePeer?.id) localStorage.setItem(`zuka_chat_${currentUser.id}_${activePeer.id}`, JSON.stringify(next.slice(-80))); } catch (_) {} return next; });
     if (currentUser?.id && activePeer.id !== 'zuka-official') {
       try {
         await supabase.from('messages').insert({ sender_id: currentUser.id, receiver_id: activePeer.id, content: contentToSend });
