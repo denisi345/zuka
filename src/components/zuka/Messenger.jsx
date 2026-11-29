@@ -24,7 +24,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     const prevBody = document.body.style.overflow;
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
-    const onVp = () => { if (window.visualViewport) setVpBox({ top: window.visualViewport.offsetTop, height: window.visualViewport.height }); };
+    const onVp = () => { window.scrollTo(0, 0); if (window.visualViewport) setVpBox({ top: 0, height: window.visualViewport.height }); };
     onVp();
     window.visualViewport?.addEventListener("resize", onVp);
     window.visualViewport?.addEventListener("scroll", onVp);
@@ -280,7 +280,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
           <div ref={bottomRef} />
         </div>
 
-        <form onSubmit={(e) => { e.preventDefault(); sendTextOrThumbs(); }} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', borderTop: '1px solid #E4E6EB', backgroundColor: '#FFFFFF', flexShrink: 0, paddingBottom: 'max(8px, env(safe-area-inset-bottom))' }}>
+        <form onSubmit={(e) => { e.preventDefault(); sendTextOrThumbs(); }} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', borderTop: '1px solid #E4E6EB', backgroundColor: '#FFFFFF', flexShrink: 0, padding: '6px 10px', boxSizing: 'border-box' }}>
           <input ref={fileRef} type="file" accept="image/*" onChange={handleImagePick} style={{ display: 'none' }} />
           <button type="button" onClick={() => fileRef.current?.click()} style={{ background: 'none', border: 'none', color: '#0084FF', padding: '4px', cursor: 'pointer' }}>
             <ImageIcon size={22} />
