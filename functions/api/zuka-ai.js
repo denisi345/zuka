@@ -22,3 +22,22 @@ export async function onRequestPost(context) {
         if (r.ok && reply) return new Response(JSON.stringify({ reply }), { headers });
       }
     }
+    if (!gemKey) return new Response(JSON.stringify({ reply: "Weka GROQ_API_KEY kwenye Cloudflare Settings." }), { headers });
+    const contents = raw.map((m) => ({
+      role: m.sender_id === "zuka-ai" ? "model" : "user",
+      parts: m.imageBase64 ? [{ inlineData: { mimeType: m.imageMime || "image/jpeg", data: m.imageBase64 } }, { text: m.content || "Analyze" }] : [{ text: String(m.content || "Habari") }]
+    }));
+    if (contents.at(0)?.role === "model") contents.shift();
+    const base = atob("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRh");
+    const gr = await fetch(`${base}/models/gemini-3.8-flash:generateContent?key=${gemKey}`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ contents })
+    });
+    const gdata = await gr.json();
+    const txt = gdata?.candidates?.at(0)?.content?.parts?.at(0)?.text;
+    return new Response(JSON.stringify({ reply: txt || ("ZUKA AI note: " + (gdata?.error?.message || "Try again")) }), { headers });
+  } catch (e) {
+    return new Response(JSON.stringify({ reply: "ZUKA AI error: " + String(e?.message || e) }), { headers });
+  }
+}
