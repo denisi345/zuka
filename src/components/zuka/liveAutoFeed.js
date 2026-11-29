@@ -9,4 +9,9 @@ const RSS_SOURCES = [
   { name: 'Al Jazeera English', url: d('aHR0cHM6Ly93d3cuYWxqYXplZXJhLmNvbS94bWwvcnNzL2FsbC54bWw='), fallbackImg: IMG1 },
   { name: 'BBC Sport Football', url: d('aHR0cHM6Ly9mZWVkcy5iYmNpLmNvLnVrL3Nwb3J0L2Zvb3RiYWxsL3Jzcy54bWw='), fallbackImg: IMG2 }
 ];
-export async function fetchLiveNewsAndFunny() { return []; }
+export async function fetchLiveNewsAndFunny() {
+  const { data: cfg } = await supabase.from('ceo_settings').select('auto_feed_enabled').limit(1).maybeSingle();
+  if (cfg && cfg.auto_feed_enabled === false) return [];
+  const resList = [];
+  return resList;
+}
