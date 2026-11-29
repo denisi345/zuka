@@ -213,9 +213,9 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
                 {authorName}
               </span>
               {post.is_verified && <ZukaBadge size={16} />}
-              {!isOwner && (
-                <button type="button" onClick={() => setFollowed(!followed)} style={{ background: 'none', border: 'none', color: followed ? '#65676B' : '#1877F2', fontWeight: 700, fontSize: '14px', padding: '0 2px', cursor: 'pointer' }}>
-                  · {followed ? 'Following' : 'Follow'}
+              {!isOwner && currentUserId && !followed && (
+                <button type="button" onClick={async () => { setFollowed(true); if (post.group_id) await supabase.from("group_members").insert({ group_id: post.group_id, user_id: currentUserId }); else await supabase.from("follows").insert({ follower_id: currentUserId, following_id: post.user_id }); }} style={{ background: "none", border: "none", color: "#1877F2", fontWeight: 700, fontSize: "14px", padding: "0 2px", cursor: "pointer" }}>
+                  • {post.group_id ? "Join" : "Follow"}
                 </button>
               )}
             </div>
