@@ -292,7 +292,7 @@ export default function Stories({
         privacy,
         expires_at: exp
       };
-      const { error: insErr } = await supabase.from('stories').insert(payload);
+      const { data: insData, error: insErr } = await supabase.from('stories').insert(payload).select();
       if (insErr) throw insErr;
       if (draftPreview) URL.revokeObjectURL(draftPreview);
       setCreateOpen(false);
@@ -301,7 +301,7 @@ export default function Stories({
       setDraftText('');
       setStickers([]);
       setSelectedTrack(null); setDraftAudioFile(null); if (window.__zukaDraftAudio) { try { window.__zukaDraftAudio.pause(); window.__zukaDraftAudio = null; } catch (_) {} }
-      await loadStories();
+      if (Array.isArray(insData) && insData) { setStories((prev) => [insData, ...prev]); } await loadStories();
     } catch (e) {
       alert(e?.message || 'Failed to share story');
     } finally {
@@ -411,8 +411,7 @@ export default function Stories({
   const timeAgo = formatAge;
   const openCreator = () => { resetDraft(); setCreateOpen(true); };
   const handleFileChange = pickMedia;
-  const loadStories = async () => {};
-
+  
   const isOwnStory = Boolean(user && activeGroup && activeGroup.user_id === user.id);
 
   return (
