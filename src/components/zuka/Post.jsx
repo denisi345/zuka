@@ -36,6 +36,7 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
   useEffect(() => { if (!currentUserId || !post?.user_id || String(currentUserId) === String(post.user_id)) return; const q = post.group_id ? supabase.from("group_members").select("id").eq("group_id", post.group_id).eq("user_id", currentUserId).maybeSingle() : supabase.from("follows").select("id").eq("follower_id", currentUserId).eq("following_id", post.user_id).maybeSingle(); q.then(({ data }) => setFollowed(Boolean(data))).catch(() => setFollowed(false)); }, [currentUserId, post?.user_id, post?.group_id]);
   const [photoOpen, setPhotoOpen] = useState(false);
   const [editingPost, setEditingPost] = useState(false);
+  const [textExpanded, setTextExpanded] = useState(false);
   const [contentText, setContentText] = useState(post.content || '');
   const [pinned, setPinned] = useState(false);
   const [audioSheetOpen, setAudioSheetOpen] = useState(false);
@@ -244,7 +245,31 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
           </div>
         </form>
       ) : (
-        cleanText && <div style={{ padding: '4px 12px 10px', fontSize: '15px', color: '#050505', lineHeight: '1.4', whiteSpace: 'pre-line' }}>{cleanText}</div>
+        cleanText && (() => {
+          const lines = cleanText.split("\n");
+          const isLong = cleanText.length > 250 || lines.length > 4;
+          const shortText = isLong && !textExpanded
+            ? (lines.length > 4 ? lines.slice(0, 4).join("\n") : cleanText.slice(0, 250).trimEnd())
+            : cleanText;
+          return (
+            <div style={{ padding: "4px 12px 10px", fontSize: "15px", color: "#050505", lineHeight: "1.4", whiteSpace: "pre-line", wordBreak: "break-word" }}>
+              {shortText}
+              {isLong && !textExpanded && (
+                <>
+                  {"... "}
+                  <span
+                    role="button"
+                    tabIndex={0}
+                    onClick={(e) => { e.stopPropagation(); setTextExpanded(true); }}
+                    style={{ color: "#65676B", fontWeight: 600, cursor: "pointer" }}
+                  >
+                    See more
+                  </span>
+                </>
+              )}
+            </div>
+          );
+        })()
       )}
       {Number(post.fundraiser_goal) > 0 && (() => {
         const goal = Number(post.fundraiser_goal || 0);
