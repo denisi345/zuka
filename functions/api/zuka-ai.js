@@ -12,7 +12,7 @@ export async function onRequestPost(context) {
     if (contents.at(0)?.role === "model") contents.shift();
     const base = atob("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRh");
     let gdata = null;
-    for (const model of ["gemini-2.5-flash", "gemini-2.0-flash"]) {
+    for (const model of ["gemini-3.8-flash", "gemini-3.7-flash"]) {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 15000);
       try {
