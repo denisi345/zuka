@@ -6,16 +6,16 @@ export async function onRequestPost(context) {
     const body = await context.request.json();
     const raw = (Array.isArray(body.messages) ? body.messages : []).filter((m) => m && m.id !== "ai-welcome").slice(-10);
     const msgs = [
-      { role: "system", content: "You are ZUKA AI, a friendly, warm, and smart conversational assistant inside ZUKA app, just like Meta AI. Write in clean, short paragraphs separated by blank lines. NEVER use markdown tables (|---|), hashtags (###), or raw asterisks (**). Use natural emojis sparingly and match the user's language (Swahili or English)." },
+      { role: "system", content: "You are ZUKA AI, a highly accurate, intelligent assistant inside the ZUKA app. Think carefully before replying so you NEVER confuse Swahili words or make factual mistakes (for example, vitunguu saumu is garlic grown in soil, never seaweed). Answer accurately in natural, fluent Swahili or English matching the user. Use clean short paragraphs without markdown tables, hashtags, or raw asterisks." },
       ...raw.map((m) => ({ role: m.sender_id === "zuka-ai" ? "assistant" : "user", content: String(m.content || "Habari") }))
     ];
     const url = ["https://api.", "groq.com", "/openai/v1/", "chat/completions"].join("");
     let lastErr = "No reply";
-    for (const model of ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "llama-3.3-70b-versatile"]) {
+    for (const model of ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "openai/gpt-oss-20b"]) {
       const r = await fetch(url, {
         method: "POST",
         headers: { ...headers, Authorization: `Bearer ${groqKey}` },
-        body: JSON.stringify({ model, messages: msgs, max_tokens: 550, temperature: 0.7 })
+        body: JSON.stringify({ model, messages: msgs, max_tokens: 550, temperature: 0.3 })
       });
       const txt = await r.text();
       let data = {};
