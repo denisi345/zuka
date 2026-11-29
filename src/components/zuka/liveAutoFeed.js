@@ -1,14 +1,14 @@
 import { supabase } from '@/integrations/supabase/client';
-
+const H = 'https://';
+const IMG1 = H + '://unsplash.com';
+const IMG2 = H + '://unsplash.com';
+const VID1 = H + '://googleapis.com';
 const RSS_SOURCES = [
-  { name: 'BBC News Swahili', url: 'https://bbci.co.uk', fallbackImg: 'https://unsplash.com' },
-  { name: 'Millard Ayo', url: 'https://millardayo.com', fallbackImg: 'https://unsplash.com' },
-  { name: 'Al Jazeera English', url: 'https://aljazeera.com', fallbackImg: 'https://unsplash.com' }
+  { name: 'BBC News Swahili', url: H + 'feeds.bbci.co.uk/swahili/rss.xml', fallbackImg: IMG1 },
+  { name: 'Millard Ayo', url: H + '://millardayo.com', fallbackImg: IMG2 },
+  { name: 'Al Jazeera English', url: H + '://aljazeera.com', fallbackImg: IMG1 },
+  { name: 'CNN Top Stories', url: H + '://cnn.com', fallbackImg: IMG2 },
+  { name: 'BBC Sport Football', url: H + 'feeds.bbci.co.uk/sport/football/rss.xml', fallbackImg: IMG1 },
+  { name: 'TechCrunch News', url: H + '://techcrunch.com', fallbackImg: IMG2 }
 ];
-
-const FUNNY_CURATED = [
-  { id: 'funny-pic-1', author_name: 'Tanzania Comedy Hub', is_verified: false, content: 'Bosi akisema "leo tunatoka mapema saa kumi" halafu saa tisa na dakika hamsini anakuja na mafaili mapya matatu 😂🤦‍♂️', image_url: 'https://unsplash.com', media_type: 'image', time_label: 'Trending Comedy', likes_count: 14 },
-  { id: 'funny-vid-2', author_name: 'Vichekesho Vya Bongo', is_verified: false, content: 'Pale unapoingia duka la simu kuulizia bei ya iPhone 16 Pro Max halafu muuzaji anakwambia "chukua tu kaka tutaelewana" wakati mfukoni una nauli ya daladala tu 😅📱', image_url: 'https://googleapis.com', media_type: 'video', time_label: 'Funny Video', likes_count: 23 }
-];
-
 export async function fetchLiveNewsAndFunny() { return []; }
