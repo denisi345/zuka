@@ -169,7 +169,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
   if (activePeer) {
     const peerName = activePeer.full_name || activePeer.username || 'ZUKA Member';
     return (
-      <div style={{ display: "flex", flexDirection: "column", height: "calc(100vh - 98px)", backgroundColor: "#FFFFFF", position: "relative" }}>
+      <div style={{ display: "flex", flexDirection: "column", position: "fixed", inset: 0, height: "100dvh", zIndex: 9999, backgroundColor: "#FFFFFF", overflow: "hidden" }}>
         {activeCall && <ZukaCallModal currentUser={currentUser} peer={activeCall.peer} mode={activeCall.mode} onClose={() => setActiveCall(null)} />}
         {callBanner && (
           <div style={{ position: 'fixed', top: '112px', left: '50%', transform: 'translateX(-50%)', zIndex: 80, backgroundColor: '#1877F2', color: '#FFFFFF', padding: '8px 16px', borderRadius: '20px', fontSize: '13px', fontWeight: 700, whiteSpace: 'nowrap' }}>
@@ -252,7 +252,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
                   <img src={photoSrc} alt="" style={{ maxWidth: '220px', borderRadius: '16px' }} />
                 ) : (
                   <div style={{ backgroundColor: mine ? '#0084FF' : '#F0F2F5', color: mine ? '#FFFFFF' : '#050505', padding: '9px 14px', borderRadius: '18px', fontSize: '15px', lineHeight: '1.35' }}>
-                    {m.content}
+                    <span style={{ whiteSpace: "pre-wrap" }}>{m.content}</span>
                   </div>
                 )}
               </div>
@@ -262,7 +262,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
           <div ref={bottomRef} />
         </div>
 
-        <form onSubmit={(e) => { e.preventDefault(); sendTextOrThumbs(); }} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', borderTop: '1px solid #E4E6EB', backgroundColor: '#FFFFFF' }}>
+        <form onSubmit={(e) => { e.preventDefault(); sendTextOrThumbs(); }} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', borderTop: '1px solid #E4E6EB', backgroundColor: '#FFFFFF', flexShrink: 0, paddingBottom: 'max(8px, env(safe-area-inset-bottom))' }}>
           <input ref={fileRef} type="file" accept="image/*" onChange={handleImagePick} style={{ display: 'none' }} />
           <button type="button" onClick={() => fileRef.current?.click()} style={{ background: 'none', border: 'none', color: '#0084FF', padding: '4px', cursor: 'pointer' }}>
             <ImageIcon size={22} />
