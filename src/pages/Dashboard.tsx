@@ -98,9 +98,11 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
 
         <main style={{ flex: 1, maxWidth: "680px", margin: "0 auto", width: "100%" }}>
         <ZukaDiagPanel />
-        {activeTab === "feed" && (
+        {(() => { if (typeof window !== "undefined") { (window as any).__ZUKA_OPEN_PROFILE__ = openAnyProfile; } return null; })()}
+          {activeTab === "feed" && (
             <ZukaErrorBoundary name="Feed"><Feed
               userProfile={profile}
+              onOpenUserProfile={openAnyProfile}
               onOpenProfile={() => { setViewedProfile(null); setActiveTab("profile"); }}
               /></ZukaErrorBoundary>
           )}
@@ -125,9 +127,9 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
           <Suspense fallback={<div style={{ padding: "32px", textAlign: "center", color: "#65676B", fontWeight: 600 }}>Loading...</div>}>
         {activeTab === "messenger" && <ZukaErrorBoundary name="Messenger"><Messenger currentUser={profile} initialPeer={chatTarget} /></ZukaErrorBoundary>}
           {activeTab === "reels" && (<div style={{ position: "fixed", inset: 0, zIndex: 9999, backgroundColor: "#000" }}><ZukaErrorBoundary name="Reels"><Reels userProfile={profile} initialReel={initialReel} onBackToFeed={() => setActiveTab("feed")} onOpenUserProfile={(uid: any) => { setActiveTab("feed"); setViewedProfile(uid); }} /></ZukaErrorBoundary></div>)}
-          {activeTab === "notifications" && <NotificationsView userProfile={profile} onOpenTab={(tab) => setActiveTab(tab)} />}
+          {activeTab === "notifications" && <NotificationsView userProfile={profile} onOpenTab={(tab) => setActiveTab(tab)} onOpenUserProfile={openAnyProfile} />}
           {activeTab === "marketplace" && (
-          <ZukaErrorBoundary name="Marketplace"><Marketplace userProfile={profile}
+          <ZukaErrorBoundary name="Marketplace"><Marketplace userProfile={profile} onOpenUserProfile={openAnyProfile}
             onMessageSeller={(sellerId, sellerName, msg) => {
               if (sellerId) setChatTarget({ id: sellerId, full_name: sellerName, prefill: msg });
               setActiveTab("messenger");
