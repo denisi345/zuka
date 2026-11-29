@@ -125,7 +125,7 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
             />
           )}
           <Suspense fallback={<div style={{ padding: "32px", textAlign: "center", color: "#65676B", fontWeight: 600 }}>Loading...</div>}>
-        {activeTab === "messenger" && <ZukaErrorBoundary name="Messenger"><Messenger currentUser={profile} initialPeer={chatTarget} /></ZukaErrorBoundary>}
+        {activeTab === "messenger" && <ZukaErrorBoundary name="Messenger"><Messenger currentUser={profile} initialPeer={chatTarget} onOpenUserProfile={openAnyProfile} /></ZukaErrorBoundary>}
           {activeTab === "reels" && (<div style={{ position: "fixed", inset: 0, zIndex: 9999, backgroundColor: "#000" }}><ZukaErrorBoundary name="Reels"><Reels userProfile={profile} initialReel={initialReel} onBackToFeed={() => setActiveTab("feed")} onOpenUserProfile={(uid: any) => { setActiveTab("feed"); setViewedProfile(uid); }} /></ZukaErrorBoundary></div>)}
           {activeTab === "notifications" && <NotificationsView userProfile={profile} onOpenTab={(tab) => setActiveTab(tab)} onOpenUserProfile={openAnyProfile} />}
           {activeTab === "marketplace" && (
