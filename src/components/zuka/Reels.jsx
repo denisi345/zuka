@@ -464,7 +464,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
             </div>
           ) : (
             <>
-              <span style={{ color: '#FFF', fontSize: '21px', fontWeight: 800, letterSpacing: '-0.3px', textShadow: '0 1px 3px rgba(0,0,0,0.5)' }}>Reels</span>
+              <button type="button" onClick={() => { if (onBackToFeed) onBackToFeed(); else if (typeof window !== "undefined") window.history.back(); }} style={{ background: 'none', border: 'none', color: '#FFF', display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', padding: 0, textShadow: '0 1px 3px rgba(0,0,0,0.6)' }}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"/></svg><span style={{ fontSize: '21px', fontWeight: 800, letterSpacing: '-0.3px' }}>Reels</span></button>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <button type="button" onClick={() => setSearchOpen(true)} style={{ width: '36px', height: '36px', borderRadius: '50%', border: 'none', backgroundColor: 'rgba(255,255,255,0.16)', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}><Search size={19} /></button>
                 <button type="button" onClick={() => setCreateOpen(true)} style={{ padding: '0 12px', height: '36px', borderRadius: '18px', border: 'none', backgroundColor: 'rgba(255,255,255,0.16)', color: '#FFF', display: 'flex', alignItems: 'center', gap: '5px', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}>
