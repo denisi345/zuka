@@ -14,7 +14,7 @@ export async function onRequestPost(context) {
     let lastErr = "No reply";
     for (const model of ["gemini-3.8-flash", "gemini-3.7-flash"]) {
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 12000);
+      const t = setTimeout(() => ctrl.abort(), 35000);
       try {
         const r = await fetch(`${base}/models/${model}:generateContent?key=${key}`, {
           method: "POST",
