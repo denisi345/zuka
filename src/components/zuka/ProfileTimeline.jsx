@@ -1,3 +1,4 @@
+import PhotoViewer from "./PhotoViewer";
 import ZukaBadge from './ZukaBadge';
 import React, { useEffect, useState } from 'react';
 import { Briefcase, MapPin, ShieldCheck, Globe } from 'lucide-react';
@@ -158,15 +159,15 @@ export default function ProfileTimeline({ profile, isOwnProfile }) {
       )}
 
       {modalPost && (
-        <div onClick={() => setModalPost(null)} style={{ position: 'fixed', inset: 0, zIndex: 9999, backgroundColor: 'rgba(0,0,0,0.88)', overflowY: 'auto', padding: '12px' }}>
-          <div onClick={(e) => e.stopPropagation()} style={{ maxWidth: '520px', margin: '0 auto', paddingBottom: '28px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-              <span style={{ color: '#FFF', fontWeight: 700, fontSize: '15px' }}>{profile.full_name || profile.username || 'ZUKA'}</span>
-              <button type="button" onClick={() => setModalPost(null)} style={{ backgroundColor: '#FFF', color: '#050505', border: 'none', borderRadius: '20px', padding: '6px 14px', fontWeight: 700, cursor: 'pointer' }}>✕ Close</button>
-            </div>
-            <Post post={modalPost} currentUserId={profile?.id} />
-          </div>
-        </div>
+        <PhotoViewer
+          post={{ ...modalPost, author_name: modalPost.author_name || profile?.full_name || profile?.username || "ZUKA", is_verified: modalPost.is_verified ?? profile?.is_verified }}
+          likesCount={modalPost.likes_count || 0}
+          commentsCount={modalPost.comments_count || 0}
+          onClose={() => setModalPost(null)}
+          onLike={() => {}}
+          onComment={() => {}}
+          onShare={() => { try { navigator.share && navigator.share({ url: modalPost.image_url }); } catch (_) {} }}
+        />
       )}
       {activeReel && (
         <div onClick={() => setActiveReel(null)} style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.96)', zIndex: 150, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '14px' }}>
