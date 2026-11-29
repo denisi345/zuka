@@ -8,7 +8,8 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "verify": "npx esbuild src/App.tsx src/pages/Dashboard.tsx src/components/zuka/*.jsx src/components/zuka/*.tsx --bundle --format=esm --external:react --external:react-dom --define:import.meta.env='{}' --log-level=error --outdir=/tmp/zuka-esbuild-check && npm run build"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
