@@ -17,14 +17,14 @@ const ZUKA_AI_PEER = {
 export default function Messenger({ currentUser, initialPeer, onOpenUserProfile }) {
   const [peers, setPeers] = useState([]);
   const [activePeer, setActivePeer] = useState(initialPeer || null);
-  const [vpHeight, setVpHeight] = useState(() => (typeof window !== "undefined" && window.visualViewport ? window.visualViewport.height : 0));
+  const [vpBox, setVpBox] = useState({ top: 0, height: 0 });
   useEffect(() => {
     if (!activePeer) return;
     const prevHtml = document.documentElement.style.overflow;
     const prevBody = document.body.style.overflow;
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
-    const onVp = () => { if (window.visualViewport) setVpHeight(window.visualViewport.height); window.scrollTo(0, 0); };
+    const onVp = () => { if (window.visualViewport) setVpBox({ top: window.visualViewport.offsetTop, height: window.visualViewport.height }); };
     onVp();
     window.visualViewport?.addEventListener("resize", onVp);
     window.visualViewport?.addEventListener("scroll", onVp);
@@ -187,7 +187,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
   if (activePeer) {
     const peerName = activePeer.full_name || activePeer.username || 'ZUKA Member';
     return (
-      <div style={{ display: "flex", flexDirection: "column", position: "fixed", top: 0, left: 0, right: 0, height: vpHeight ? `${vpHeight}px` : "100dvh", zIndex: 9999, backgroundColor: "#FFFFFF", overflow: "hidden", touchAction: "none" }}>
+      <div style={{ display: "flex", flexDirection: "column", position: "fixed", top: `${vpBox.top}px`, left: 0, right: 0, height: vpBox.height ? `${vpBox.height}px` : "100dvh", zIndex: 9999, backgroundColor: "#FFFFFF", overflow: "hidden" }}>
         {activeCall && <ZukaCallModal currentUser={currentUser} peer={activeCall.peer} mode={activeCall.mode} onClose={() => setActiveCall(null)} />}
         {callBanner && (
           <div style={{ position: 'fixed', top: '112px', left: '50%', transform: 'translateX(-50%)', zIndex: 80, backgroundColor: '#1877F2', color: '#FFFFFF', padding: '8px 16px', borderRadius: '20px', fontSize: '13px', fontWeight: 700, whiteSpace: 'nowrap' }}>
@@ -228,7 +228,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
           </div>
         </div>
 
-        <div style={{ flex: 1, overflowY: 'auto', padding: '14px 12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        <div style={{ flex: 1, overflowY: 'auto', overscrollBehavior: 'contain', WebkitOverflowScrolling: 'touch', padding: '14px 12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '14px 16px 18px' }}>
             <div style={{ width: '82px', height: '82px', borderRadius: '50%', backgroundColor: '#1877F2', color: '#FFFFFF', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '30px', marginBottom: '10px', border: '2px solid #E4E6EB' }}>
               {activePeer.is_ai ? <Sparkles size={36} /> : activePeer.avatar_url ? <img src={activePeer.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : peerName.charAt(0).toUpperCase()}
