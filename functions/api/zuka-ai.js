@@ -11,7 +11,7 @@ export async function onRequestPost(context) {
     ];
     const url = ["https://api.", "groq.com", "/openai/v1/", "chat/completions"].join("");
     let lastErr = "No reply";
-    for (const model of ["llama-3.3-70b-versatile", "meta-llama/llama-4-scout-17b-16e-instruct", "qwen/qwen3-32b"]) {
+    for (const model of ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "llama-3.3-70b-versatile"]) {
       const r = await fetch(url, {
         method: "POST",
         headers: { ...headers, Authorization: `Bearer ${groqKey}` },
