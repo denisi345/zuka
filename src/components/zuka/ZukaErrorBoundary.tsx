@@ -1,10 +1,22 @@
 import React from "react";
-interface Props { name: string; children: React.ReactNode; }
+import { isGateOpen } from "@/lib/gatekeeper";
+
+interface Props { name: string; gate?: string; children: React.ReactNode; }
 interface State { hasError: boolean; errorMsg: string; }
+
 export class ZukaErrorBoundary extends React.Component<Props, State> {
   constructor(props: Props) { super(props); this.state = { hasError: false, errorMsg: "" }; }
   static getDerivedStateFromError(error: Error): State { return { hasError: true, errorMsg: error?.message || "Unexpected error" }; }
+  componentDidCatch(error: Error) {
+    try {
+      const logs = JSON.parse(localStorage.getItem("zuka_flytrap_logs") || "[]");
+      logs.unshift({ module: this.props.name, error: error?.message || "Unknown", time: new Date().toISOString() });
+      localStorage.setItem("zuka_flytrap_logs", JSON.stringify(logs.slice(0, 30)));
+    } catch {}
+  }
   render() {
+    const gateKey = this.props.gate || `${this.props.name.toLowerCase()}_enabled`;
+    if (!isGateOpen(gateKey)) return null;
     if (this.state.hasError) {
       return (
         <div className="m-3 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-center justify-between gap-2">
