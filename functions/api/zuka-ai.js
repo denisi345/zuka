@@ -10,7 +10,7 @@ export async function onRequestPost(context) {
       ...raw.map((m) => ({ role: m.sender_id === "zuka-ai" ? "assistant" : "user", content: String(m.content || "Habari") }))
     ];
     let lastErr = "No reply";
-    for (const model of ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]) {
+    for (const model of ["llama-3.3-70b-versatile", "meta-llama/llama-4-scout-17b-16e-instruct", "qwen/qwen3-32b", "openai/gpt-oss-20b"]) {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 10000);
       try {
