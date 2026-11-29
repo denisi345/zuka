@@ -23,7 +23,7 @@ export default function PhotoViewer({ post, liked, likesCount, commentsCount, on
 
   function handleSavePhoto() { setOptionsOpen(false); downloadImageToDevice(post.image_url, showNotice); }
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 70, backgroundColor: '#000000', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', color: '#FFFFFF' }}>
+    <div style={{ position: 'fixed', inset: 0, zIndex: 9999, backgroundColor: '#000000', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', color: '#FFFFFF' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 14px', zIndex: 10 }}>
         <button type="button" onClick={onClose} aria-label="Close" style={{ background: 'none', border: 'none', color: '#FFFFFF', cursor: 'pointer', padding: '4px' }}>
           <X size={26} />
@@ -80,7 +80,7 @@ export default function PhotoViewer({ post, liked, likesCount, commentsCount, on
         </div>
       </div>
       {optionsOpen && (
-        <div onClick={() => setOptionsOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 80, backgroundColor: 'rgba(0,0,0,0.55)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+        <div onClick={() => setOptionsOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 10000, backgroundColor: 'rgba(0,0,0,0.55)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
           <div onClick={(e) => e.stopPropagation()} style={{ backgroundColor: '#FFFFFF', color: '#050505', width: '100%', maxWidth: '680px', borderTopLeftRadius: '16px', borderTopRightRadius: '16px', padding: '10px 14px 20px', display: 'flex', flexDirection: 'column' }}>
             <div style={{ width: '40px', height: '4px', backgroundColor: '#CED0D4', borderRadius: '2px', margin: '0 auto 10px' }} />
             <button type="button" onClick={handleSavePhoto} style={{ padding: '14px 6px', background: 'none', border: 'none', borderBottom: '1px solid #F0F2F5', fontWeight: 600, fontSize: '16px', color: '#050505', display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', textAlign: 'left' }}>
