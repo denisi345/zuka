@@ -513,7 +513,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
                   onClick={() => handleVideoTap(reel)}
                   onTimeUpdate={(e) => { if (idx === activeIdx && e.currentTarget.duration > 0) setProgress((e.currentTarget.currentTime / e.currentTarget.duration) * 100); }}
                   onEnded={() => { if (autoScroll && idx + 1 < visibleReels.length && containerRef.current) containerRef.current.scrollTo({ top: (idx + 1) * containerRef.current.clientHeight, behavior: 'smooth' }); }}
-                  style={{ width: '100%', height: '100%', objectFit: 'contain', cursor: 'pointer' }}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', cursor: 'pointer' }}
                 />
 
                 {paused && idx === activeIdx && (
