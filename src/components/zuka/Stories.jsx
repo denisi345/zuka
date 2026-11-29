@@ -125,7 +125,7 @@ export default function Stories({
           author_name: pf.full_name || pf.username || raw.replace(/\s*\[🎵[^\${uploadedAudioUrl ? "|" + uploadedAudioUrl : ""}]]+\]/g, '') || myName,
           author_avatar: pf.avatar_url || myAvatar,
           verified: Boolean(pf.is_verified),
-          music_title: mm ? mm[1].trim() : "", audio_url: (mm && mm[2] ? mm[2].trim() : "") || r.audio_url || meta.audio_url || "",
+          music_title: r.music_title || (mm ? mm[1].trim() : ""), audio_url: r.music_url || (mm && mm[2] ? mm[2].trim() : "") || r.audio_url || meta.audio_url || "",
           meta
         };
       }));
