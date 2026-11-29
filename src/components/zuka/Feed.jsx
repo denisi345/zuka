@@ -1,3 +1,4 @@
+import { ZukaErrorBoundary } from "./ZukaErrorBoundary";
 import { useRef } from "react";
 import PeopleYouMayKnow from "./PeopleYouMayKnow";
 import ZukaBadge from './ZukaBadge';
@@ -186,7 +187,7 @@ export default function Feed({ userProfile, onOpenProfile, onOpenUserProfile }) 
   return (
     <FeedGuard><div style={{ width: '100%', paddingBottom: '48px' }}>
       <CreatePost userProfile={userProfile} onCreatePost={handleCreatePost} onOpenProfile={() => openUserProfileSafe(userProfile)} />
-      <Stories userProfile={userProfile} stories={stories} onUploadStory={handleUploadStory} onDeleteStory={(id) => setStories((prev) => prev.filter((x) => x.id !== id))} />
+      <ZukaErrorBoundary name="Stories"><Stories userProfile={userProfile} stories={stories} onUploadStory={handleUploadStory} onDeleteStory={(id) => setStories((prev) => prev.filter((x) => x.id !== id))} /></ZukaErrorBoundary>
       <div>
         {posts.length === 0 ? (
           <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E4E6EB', borderRadius: '8px', padding: '24px', margin: '0 8px', textAlign: 'center', color: '#65676B', fontSize: '15px' }}>

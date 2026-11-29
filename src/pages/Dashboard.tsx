@@ -1,3 +1,4 @@
+import { ZukaErrorBoundary } from "@/components/zuka/ZukaErrorBoundary";
 import GlobalSearch from "@/components/zuka/GlobalSearch";
 import ZukaBackNav from "../components/zuka/ZukaBackNav";
 const ZukaEvents = lazy(() => import("@/components/zuka/ZukaEvents"));
@@ -96,13 +97,13 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
 
         <main style={{ flex: 1, maxWidth: "680px", margin: "0 auto", width: "100%" }}>
         {activeTab === "feed" && (
-            <Feed
+            <ZukaErrorBoundary name="Feed"><Feed
               userProfile={profile}
               onOpenProfile={() => { setViewedProfile(null); setActiveTab("profile"); }}
-              />
+              /></ZukaErrorBoundary>
           )}
 {activeTab === "profile" && (
-            <Profile
+            <ZukaErrorBoundary name="Profile"><Profile
               currentUser={profile}
               targetProfile={viewedProfile}
               onBack={() => setActiveTab("feed")}
@@ -111,7 +112,7 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
                 setActiveTab("messenger");
               }}
               onProfileUpdated={(updated) => setLocalProfile(updated)}
-            />
+            /></ZukaErrorBoundary>
           )}
           {activeTab === "friends" && (
             <FriendsView
@@ -120,16 +121,16 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
             />
           )}
           <Suspense fallback={<div style={{ padding: "32px", textAlign: "center", color: "#65676B", fontWeight: 600 }}>Loading...</div>}>
-        {activeTab === "messenger" && <Messenger currentUser={profile} initialPeer={chatTarget} />}
-          {activeTab === "reels" && <Reels userProfile={profile} initialReel={initialReel} onBackToFeed={undefined} />}
+        {activeTab === "messenger" && <ZukaErrorBoundary name="Messenger"><Messenger currentUser={profile} initialPeer={chatTarget} /></ZukaErrorBoundary>}
+          {activeTab === "reels" && <ZukaErrorBoundary name="Reels"><Reels userProfile={profile} initialReel={initialReel} onBackToFeed={undefined} /></ZukaErrorBoundary>}
           {activeTab === "notifications" && <NotificationsView userProfile={profile} onOpenTab={(tab) => setActiveTab(tab)} />}
           {activeTab === "marketplace" && (
-          <Marketplace userProfile={profile}
+          <ZukaErrorBoundary name="Marketplace"><Marketplace userProfile={profile}
             onMessageSeller={(sellerId, sellerName, msg) => {
               if (sellerId) setChatTarget({ id: sellerId, full_name: sellerName, prefill: msg });
               setActiveTab("messenger");
             }}
-          />
+          /></ZukaErrorBoundary>
         )}
         {activeTab === "saved" && <SavedItems currentUserId={profile?.id} onBack={() => setActiveTab("feed")} />}
         {activeTab === "groups" && <ZukaGroups currentUser={profile} onBack={() => setActiveTab("feed")} />}
