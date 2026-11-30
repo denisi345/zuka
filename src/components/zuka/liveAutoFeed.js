@@ -10,7 +10,7 @@ export async function fetchLiveNewsAndFunny() {
     const r = await fetch('/api/zuka-news?t=' + Date.now(), { cache: 'no-store' });
     if (r.ok) {
       const j = await r.json();
-      if (Array.isArray(j?.items) && j.items.length > 0) return j.items;
+      if (Array.isArray(j?.items) && j.items.length > 0) { const k = j.items.slice(0,3).map(x=>x.id).join(","); if (localStorage.getItem("zuka_ai_last") !== k) { localStorage.setItem("zuka_ai_last", k); window.dispatchEvent(new CustomEvent("zuka:ai-badge", { detail: j.items.length })); } return j.items; }
     }
   } catch (_) {}
 
