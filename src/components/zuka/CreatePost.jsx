@@ -58,7 +58,7 @@ export default function CreatePost({ userProfile, onCreatePost }) {
       setFundOpen(false); setFundTitle(''); setFundGoal('');
       if (onCreatePost) await onCreatePost(finalText, uMedia, mTypeSnap, fObj); } catch (_) {} finally { clearInterval(pctTimer); setUploadPct(100); setTimeout(() => { setBgUploading(false); setUploadPct(0); }, 450); } }
   return (
-    <div style={{ backgroundColor: '#FFFFFF', borderBottom: '1px solid #E4E6EB', padding: '12px' }}>{bgUploading && (<div style={{ backgroundColor: "#E7F3FF", color: "#1877F2", padding: "8px 12px", borderRadius: "8px", marginBottom: "8px", fontSize: "13px", fontWeight: 700, display: "flex", alignItems: "center", gap: "8px" }}><span>⏳</span><span>Uploading media in background...</span></div>)}
+    <div style={{ backgroundColor: '#FFFFFF', borderBottom: '1px solid #E4E6EB', padding: '12px' }}>{bgUploading && (<div style={{ backgroundColor: "#F0F2F5", padding: "10px 12px", borderRadius: "10px", marginBottom: "10px", border: "1px solid #E4E6EB" }}><div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", fontWeight: 700, color: "#050505", marginBottom: "6px" }}><span>Posting...</span><span style={{ color: "#1877F2" }}>{uploadPct}%</span></div><div style={{ width: "100%", height: "6px", backgroundColor: "#D8DADF", borderRadius: "99px", overflow: "hidden" }}><div style={{ width: uploadPct + "%", height: "100%", backgroundColor: "#1877F2", transition: "width 0.25s ease" }} /></div></div>)}
       <input ref={photoInputRef} type="file" accept="image/*" onChange={(e) => handlePickMedia(e, 'image')} style={{ display: 'none' }} />
       <input ref={videoInputRef} type="file" accept="video/*" onChange={(e) => handlePickMedia(e, 'video')} style={{ display: 'none' }} />
       <input ref={audioInputRef} type="file" accept="audio/*" onChange={handlePickAudio} style={{ display: 'none' }} />
@@ -95,7 +95,7 @@ export default function CreatePost({ userProfile, onCreatePost }) {
         <div style={{ position: 'fixed', inset: 0, zIndex: 65, backgroundColor: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '14px' }}>
           <form onSubmit={handleSubmit} style={{ backgroundColor: '#FFFFFF', borderRadius: '14px', padding: '16px', width: '100%', maxWidth: '420px', display: 'flex', flexDirection: 'column', gap: '10px', maxHeight: '90vh', overflowY: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #E4E6EB', paddingBottom: '8px' }}>
-              <strong style={{ fontSize: '17px', color: '#050505' }}>Create post</strong>
+              <span style={{ width: '32px' }} /><strong style={{ fontSize: '17px', color: '#050505' }}>Create post</strong>
               <button type="button" onClick={() => setOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#050505' }}><X size={20} /></button>
             </div>
             <textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder={`What's on your mind, ${name}?`} style={{ width: '100%', border: 'none', outline: 'none', fontSize: '16px', resize: 'none', boxSizing: 'border-box' }} />
