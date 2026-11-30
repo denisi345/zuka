@@ -1,3 +1,4 @@
+import { uploadToR2 } from "../../lib/r2Upload";
 import { Square, Mic } from "lucide-react";
 import { useMemo } from "react";
 import ZukaBadge from './ZukaBadge';
@@ -17,7 +18,7 @@ function formatCount(n) {
   return String(num);
 }
 
-async function uploadFast(bucket, path, file, ms = 35000) {
+async function uploadFast(bucket, path, file, ms = 35000) { try { const r2 = await uploadToR2(file, "reels"); if (r2) return r2; } catch (_) {}
   const up = (async () => {
     const { error } = await supabase.storage.from(bucket).upload(path, file, {
       contentType: file.type || 'video/mp4',
@@ -287,9 +288,10 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
         stream.getTracks().forEach((t) => t.stop());
         const blob = new Blob(chunks, { type: "audio/webm" });
         const path = `reels/${commentReelId}/${Date.now()}.webm`;
-        const { error } = await supabase.storage.from("voice-comments").upload(path, blob);
+        let r2Voice = ""; try { r2Voice = await uploadToR2(new File([blob], "voice.webm", { type: "audio/webm" }), "voice-comments"); } catch (_) {}
+      const { error } = r2Voice ? { error: null } : await supabase.storage.from("voice-comments").upload(path, blob);
         if (!error) {
-          const { data } = supabase.storage.from("voice-comments").getPublicUrl(path);
+          const data = r2Voice ? { publicUrl: r2Voice } : supabase.storage.from("voice-comments").getPublicUrl(path).data;
           const item = { id: `c-${Date.now()}`, user_id: userProfile?.id || null, user: myName, avatar: myAvatar, verified: Boolean(userProfile?.is_verified), text: "Voice note", audio_url: data.publicUrl };
           setReels((prev) => prev.map((r) => (String(r.id) === String(commentReelId) ? { ...r, commentsList: [...r.commentsList, item] } : r)));
           if (userProfile?.id) await supabase.from("reel_comments").insert({ reel_id: commentReelId, user_id: userProfile.id, content: "Voice note", audio_url: data.publicUrl });

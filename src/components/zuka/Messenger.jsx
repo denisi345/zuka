@@ -1,3 +1,4 @@
+import { uploadToR2 } from "../../lib/r2Upload";
 import { createPortal } from "react-dom";
 import ZukaCallModal from "./ZukaCallModal";
 import React, { useEffect, useState, useRef } from 'react';
@@ -164,7 +165,8 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     let url = URL.createObjectURL(file);
     const clean = (file.name || "chat.jpg").replace(/[^a-zA-Z0-9._-]/g, "");
     const path = `chat/${Date.now()}_${clean}`;
-    for (const bucket of ["media", "posts", "public"]) {
+    try { const r2Chat = await uploadToR2(file, "chat"); if (r2Chat) { await sendTextOrThumbs(`[photo]${r2Chat}`); return; } } catch (_) {}
+      for (const bucket of ["media", "posts", "public"]) {
       const { error } = await supabase.storage.from(bucket).upload(path, file, { upsert: true });
       if (!error) {
         const { data: pub } = supabase.storage.from(bucket).getPublicUrl(path);

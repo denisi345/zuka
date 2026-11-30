@@ -1,3 +1,4 @@
+import { uploadToR2 } from "../../lib/r2Upload";
 import { Square, Mic } from "lucide-react";
 import { useEffect, useRef } from "react";
 import CreatorGiftModal from "./CreatorGiftModal";
@@ -74,9 +75,10 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
         stream.getTracks().forEach((t) => t.stop());
         const blob = new Blob(chunks, { type: "audio/webm" });
         const path = `${post.id}/${Date.now()}.webm`;
-        const { error } = await supabase.storage.from("voice-comments").upload(path, blob);
+        let r2Voice = ""; try { r2Voice = await uploadToR2(new File([blob], "voice.webm", { type: "audio/webm" }), "voice-comments"); } catch (_) {}
+      const { error } = r2Voice ? { error: null } : await supabase.storage.from("voice-comments").upload(path, blob);
         if (!error) {
-          const { data } = supabase.storage.from("voice-comments").getPublicUrl(path);
+          const data = r2Voice ? { publicUrl: r2Voice } : supabase.storage.from("voice-comments").getPublicUrl(path).data;
           const row = { post_id: post.id, user_id: currentUserId || null, author_name: "Member", content: "Voice note", audio_url: data.publicUrl };
           const { data: ins } = await supabase.from("comments").insert(row).select("*").single();
           setComments((prev) => [...prev, ins || { ...row, id: Date.now() }]);
