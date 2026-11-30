@@ -758,7 +758,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
 
       {createOpen && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 10000, backgroundColor: '#000', display: 'flex', flexDirection: 'column', height: '100dvh', overflowY: 'auto' }}>
-          <div style={{ padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.12)', flexShrink: 0 }}>
+          <div style={{ padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.12)', flexShrink: 0, position: 'relative' }}>{uploading && <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '3px', backgroundColor: '#1877F2', animation: 'pulse 1s infinite' }} />}
             <button type="button" onClick={() => { if (!uploading) { if (draftVideo?.previewUrl) URL.revokeObjectURL(draftVideo.previewUrl); setDraftVideo(null); setCreateOpen(false); } }} style={{ width: '36px', height: '36px', borderRadius: '50%', border: 'none', backgroundColor: 'rgba(255,255,255,0.16)', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}><X size={20} /></button>
             <span style={{ color: '#FFF', fontWeight: 700, fontSize: '16px' }}>New Reel</span>
             <button type="button" onClick={handlePublishReel} disabled={!draftVideo || uploading} style={{ padding: '7px 16px', borderRadius: '8px', border: 'none', backgroundColor: '#1877F2', color: '#FFF', fontWeight: 700, fontSize: '14px', cursor: uploading ? 'wait' : 'pointer', opacity: !draftVideo || uploading ? 0.5 : 1 }}>
