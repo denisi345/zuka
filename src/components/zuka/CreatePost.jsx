@@ -101,7 +101,7 @@ export default function CreatePost({ userProfile, onCreatePost }) {
 
             {mediaPreview && (
               <div style={{ position: 'relative', borderRadius: '10px', overflow: 'hidden', border: '1px solid #E4E6EB' }}>
-                {mediaType === 'video' ? <video src={mediaPreview} controls style={{ width: '100%', maxHeight: '220px' }} /> : <img src={mediaPreview} alt="" style={{ width: '100%', maxHeight: '220px', objectFit: 'cover' }} />}
+                {mediaType === 'video' ? <video src={mediaPreview} controls playsInline style={{ width: '100%', maxHeight: '380px', backgroundColor: '#000', display: 'block' }} /> : <img src={mediaPreview} alt="" style={{ width: '100%', height: 'auto', maxHeight: '380px', objectFit: 'contain', backgroundColor: '#F0F2F5', display: 'block' }} />}
                 <button type="button" onClick={() => { setMediaFile(null); setMediaPreview(''); }} style={{ position: 'absolute', top: '8px', right: '8px', width: '28px', height: '28px', borderRadius: '50%', backgroundColor: 'rgba(0,0,0,0.7)', color: '#FFFFFF', border: 'none', cursor: 'pointer' }}><X size={15} /></button>
               </div>
             )}
