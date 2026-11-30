@@ -37,7 +37,7 @@ export async function onRequest(context) {
     ["Tanzania News", ["https:", "", "news.google.com", "rss?hl=sw&gl=TZ&ceid=TZ:sw"].join("/")],
     ["BBC Sport", ["https:", "", "feeds.bbci.co.uk", "sport", "football", "rss.xml"].join("/")]
   ];
-  const clean = (s) => String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]*>?/gm, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
+  const clean = (s) => String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]*>?/gm, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#0*39;|&#8217;/g, "'").replace(/&#8220;|&#8221;|&quot;/g, "\"").replace(/\s+/g, " ").trim();
   for (const [author, url] of rssUrls) {
     try {
       const r = await fetch(url, { headers: { "User-Agent": ua } });
@@ -47,7 +47,7 @@ export async function onRequest(context) {
         const b = m.at(1) || "";
         const t = clean(b.match(/<title>([\s\S]*?)<\/title>/)?.at(1));
         const d = clean(b.match(/<description>([\s\S]*?)<\/description>/)?.at(1));
-        const img = b.match(/url=["'](https?:\/\/[^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/i)?.at(1) || "";
+        const img = (b.match(/url=["'](https?:\/\/[^"']+)["']/i)?.at(1) || "").replace(/\/240\//, "/1024/").replace(/w=\d+/, "w=1080");
         if (t) items.push({ id: "live-news-" + author.replace(/\s+/g, "") + "-" + i + "-" + Date.now(), user_id: null, author_name: author, author_avatar: "", is_verified: false, content: d.length > 35 ? t + "\n\n" + d : t, image_url: img, media_type: "image", created_at: nowIso });
       });
     } catch (_) {}
