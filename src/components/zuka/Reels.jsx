@@ -410,7 +410,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
     const f = (e.target.files && e.target.files.item(0)) || null;
     e.target.value = '';
     if (!f) return;
-    if (f.size > 4 * 1024 * 1024) { showToast('Video exceeds 4MB limit'); return; }
+    if (f.size > 500 * 1024 * 1024) { showToast('Video exceeds 500MB limit'); return; }
     setDraftVideo({ file: f, previewUrl: URL.createObjectURL(f) });
   }
 
@@ -769,7 +769,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
             {draftVideo?.previewUrl ? (
               <video src={draftVideo.previewUrl} autoPlay loop playsInline style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: '10px' }} />
             ) : (
-              <button type="button" onClick={() => fileInputRef.current?.click()} style={{ padding: '18px 26px', borderRadius: '14px', border: '1.5px dashed rgba(255,255,255,0.45)', backgroundColor: 'rgba(255,255,255,0.08)', color: '#FFF', fontSize: '15px', fontWeight: 700, cursor: 'pointer' }}>+ Select Video (Max 4MB)</button>
+              <button type="button" onClick={() => fileInputRef.current?.click()} style={{ padding: '18px 26px', borderRadius: '14px', border: '1.5px dashed rgba(255,255,255,0.45)', backgroundColor: 'rgba(255,255,255,0.08)', color: '#FFF', fontSize: '15px', fontWeight: 700, cursor: 'pointer' }}>+ Select Video (Up to 500MB)</button>
             )}
           </div>
           <div style={{ padding: '12px 16px 20px', display: 'flex', flexDirection: 'column', gap: '10px', flexShrink: 0, backgroundColor: '#111' }}>
