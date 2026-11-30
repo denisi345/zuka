@@ -43,13 +43,17 @@ export async function onRequest(context) {
       const r = await fetch(url, { headers: { "User-Agent": ua } });
       if (!r.ok) continue;
       const xml = await r.text();
-      [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 3).forEach((m, i) => {
+      for (const [i, m] of [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 3).entries()) {
         const b = m.at(1) || "";
         const t = clean(b.match(/<title>([\s\S]*?)<\/title>/)?.at(1));
         const d = clean(b.match(/<description>([\s\S]*?)<\/description>/)?.at(1));
-        const img = (b.match(/url=["'](https?:\/\/[^"']+)["']/i)?.at(1) || "").replace(/\/240\//, "/1024/").replace(/w=\d+/, "w=1080");
+        const link = clean(b.match(/<link>([\s\S]*?)<\/link>/)?.at(1));
+        let img = (b.match(/url=["'](https?:\/\/[^"']+)["']/i)?.at(1) || "").replace(/\/240\//, "/1024/").replace(/w=\d+/, "w=1080");
+        if (!img && link.startsWith("http")) {
+          try { const pr = await fetch(link, { headers: { "User-Agent": ua } }); const ht = await pr.text(); img = (ht.match(/property=["']og:image["'][^>]+content=["'](https?:\/\/[^"']+)["']/i)?.at(1) || ht.match(/content=["'](https?:\/\/[^"']+)["'][^>]+property=["']og:image["']/i)?.at(1) || "").replace(/w=\d+/, "w=1080"); } catch (_) {}
+        }
         if (t) items.push({ id: "live-news-" + author.replace(/\s+/g, "") + "-" + i + "-" + Date.now(), user_id: null, author_name: author, author_avatar: "", is_verified: false, content: d.length > 35 ? t + "\n\n" + d : t, image_url: img, media_type: "image", created_at: nowIso });
-      });
+      }
     } catch (_) {}
   }
 
