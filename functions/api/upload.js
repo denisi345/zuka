@@ -15,7 +15,24 @@ export async function onRequestPost({ request, env }) {
       });
       return new Response(JSON.stringify({ uploadId: mpu.uploadId, key }), { status: 200, headers: { "Content-Type": "application/json" } });
     }
-    return new Response(JSON.stringify({ error: "Pending part 1B" }), { status: 400 });
+        if (action === "mpu-part") {
+      const mpu = env.MEDIA_BUCKET.resumeMultipartUpload(urlObj.searchParams.get("key"), urlObj.searchParams.get("uploadId"));
+      const p = await mpu.uploadPart(Number(urlObj.searchParams.get("partNumber")), await request.arrayBuffer());
+      return new Response(JSON.stringify({ partNumber: p.partNumber, etag: p.etag }), { status: 200, headers: { "Content-Type": "application/json" } });
+    }
+    if (action === "mpu-complete") {
+      const { uploadId, key, parts } = await request.json();
+      await env.MEDIA_BUCKET.resumeMultipartUpload(key, uploadId).complete(parts);
+      return new Response(JSON.stringify({ url: baseUrl ? `${baseUrl}/${key}` : `/api/media/${key}`, key }), { status: 200, headers: { "Content-Type": "application/json" } });
+    }
+    const fd = await request.formData();
+    const file = fd.get("file");
+    const folder = String(fd.get("folder") || "uploads").replace(/[^a-zA-Z0-9_-]/g, "");
+    if (!file || typeof file === "string") return new Response(JSON.stringify({ error: "No file" }), { status: 400 });
+    const ext = (file.name && file.name.includes(".")) ? file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") : "bin";
+    const key = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 10)}.${ext}`;
+    await env.MEDIA_BUCKET.put(key, await file.arrayBuffer(), { httpMetadata: { contentType: file.type || "application/octet-stream", cacheControl: "public, max-age=31536000, immutable" } });
+    return new Response(JSON.stringify({ url: baseUrl ? `${baseUrl}/${key}` : `/api/media/${key}`, key }), { status: 200, headers: { "Content-Type": "application/json" } });
   } catch (err) {
     return new Response(JSON.stringify({ error: err?.message || "Failed" }), { status: 500 });
   }
