@@ -1,3 +1,4 @@
+import { uploadToR2 } from "../../lib/r2Upload";
 import MarketplaceOrdersEscrow from "./MarketplaceOrdersEscrow";
 import SellerPayoutSettings from "./SellerPayoutSettings";
 import MarketplaceCheckoutAndControl from './MarketplaceCheckoutAndControl';
@@ -98,9 +99,10 @@ export default function Marketplace({ userProfile, onMessageSeller, onOpenUserPr
       const cleanName = form.file.name.replace(/[^a-zA-Z0-9._-]/g, '');
       const path = `marketplace/${Date.now()}_${cleanName}`;
       for (const bucket of ['media', 'marketplace', 'public']) {
-        const { error: upErr } = await supabase.storage.from(bucket).upload(path, form.file);
+        let r2Url = ""; try { r2Url = await uploadToR2(form.file, "marketplace"); } catch (_) {}
+        const { error: upErr } = r2Url ? { error: null } : await supabase.storage.from(bucket).upload(path, form.file);
         if (!upErr) {
-          const { data: pub } = supabase.storage.from(bucket).getPublicUrl(path);
+          const pub = r2Url ? { publicUrl: r2Url } : supabase.storage.from(bucket).getPublicUrl(path).data;
           if (pub?.publicUrl) { finalImage = pub.publicUrl; break; }
         }
       }

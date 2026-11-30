@@ -1,3 +1,4 @@
+import { uploadToR2 } from "../../lib/r2Upload";
 import ProfileTimeline from "./ProfileTimeline";
 import React, { useState, useRef, useEffect } from 'react';
 import { Camera, Edit3, MessageCircle, ArrowLeft, Check, UserPlus } from 'lucide-react';
@@ -64,9 +65,10 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
     const clean = (file.name || 'photo.jpg').replace(/[^a-zA-Z0-9._-]/g, '');
     const path = `${folder}/${Date.now()}_${clean}`;
     for (const bucket of ['media', 'avatars', 'posts', 'public']) {
-      const { error: upErr } = await supabase.storage.from(bucket).upload(path, file);
+      let r2Url = ""; try { r2Url = await uploadToR2(file, "avatars"); } catch (_) {}
+        const { error: upErr } = r2Url ? { error: null } : await supabase.storage.from(bucket).upload(path, file);
       if (!upErr) {
-        const { data: pub } = supabase.storage.from(bucket).getPublicUrl(path);
+        const pub = r2Url ? { publicUrl: r2Url } : supabase.storage.from(bucket).getPublicUrl(path).data;
         if (pub?.publicUrl) { finalUrl = pub.publicUrl; break; }
       }
     }
