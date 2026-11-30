@@ -8,7 +8,29 @@ export async function onRequest(context) {
   const nowIso = new Date().toISOString();
   const ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36";
 
-  // PART_2_PLACEHOLDER
+  
+  const videoFeeds = [
+    { url: "https://reddit.com", author: "Funny Videos" },
+    { url: "https://reddit.com", author: "Comedy Clips" },
+    { url: "https://reddit.com", author: "World News Video" }
+  ];
+  for (const vf of videoFeeds) {
+    try {
+      const r = await fetch(vf.url, { headers: { "User-Agent": "ZukaBot/1.0" } });
+      if (!r.ok) continue;
+      const j = await r.json();
+      let added = 0;
+      for (const ch of (j?.data?.children || [])) {
+        if (added >= 2) break;
+        const d = ch?.data;
+        const rawVid = d?.secure_media?.reddit_video?.fallback_url || d?.media?.reddit_video?.fallback_url || "";
+        if (!d || d.over_18 || !rawVid.includes(".mp4")) continue;
+        items.push({ id: "funny-vid-" + d.id, user_id: null, author_name: vf.author, author_avatar: "", is_verified: false, content: String(d.title || "").trim(), image_url: rawVid.split("?")[0], media_type: "video", created_at: d.created_utc ? new Date(d.created_utc * 1000).toISOString() : nowIso });
+        added++;
+      }
+    } catch (_) {}
+  }
+  // PART_3_PLACEHOLDER
 
   return new Response(JSON.stringify({ ok: true, items }), { status: 200, headers });
 }
