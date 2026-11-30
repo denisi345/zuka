@@ -1,3 +1,4 @@
+import { uploadToR2 } from "../../lib/r2Upload";
 import { compressImageFile } from "./imageCompressor";
 import React, { useState, useRef, useEffect } from 'react';
 import { Image, Video, Music, X } from 'lucide-react';
@@ -51,7 +52,7 @@ export default function CreatePost({ userProfile, onCreatePost }) {
   }
 
   const [bgUploading, setBgUploading] = useState(false);
-  async function uploadToStorage(file, folder) { const clean = (file.name || "file").replace(/[^a-zA-Z0-9._-]/g, ""); const path = `${folder}/${Date.now()}_${clean}`; for (const bucket of ["media", "post-media", "stories", "public"]) { const { error } = await supabase.storage.from(bucket).upload(path, file, { upsert: true, cacheControl: "3600" }); if (!error) { const { data: pub } = supabase.storage.from(bucket).getPublicUrl(path); if (pub?.publicUrl) return pub.publicUrl; } } return URL.createObjectURL(file); }
+  async function uploadToStorage(file, folder) { try { const r2 = await uploadToR2(file, folder || "posts"); if (r2) return r2; } catch (_) {} const clean = (file.name || "file").replace(/[^a-zA-Z0-9._-]/g, ""); const path = `${folder}/${Date.now()}_${clean}`; for (const bucket of ["media", "post-media", "stories", "public"]) { const { error } = await supabase.storage.from(bucket).upload(path, file, { upsert: true, cacheControl: "3600" }); if (!error) { const { data: pub } = supabase.storage.from(bucket).getPublicUrl(path); if (pub?.publicUrl) return pub.publicUrl; } } return URL.createObjectURL(file); }
   async function handleSubmit(e) { e.preventDefault(); if (!text.trim() && !mediaFile && !audioFile) return; const tSnap = text.trim(); const mSnap = mediaFile; const mTypeSnap = mediaType; const aSnap = audioFile; const aTitleSnap = audioTitle; setText(""); setMediaFile(null); setMediaPreview(""); setAudioFile(null); setAudioTitle(""); setPosting(false); setOpen(false); if (mSnap || aSnap) setBgUploading(true); try { const [uMedia, uAudio] = await Promise.all([mSnap ? (async () => uploadToStorage(mTypeSnap === "image" ? await compressImageFile(mSnap) : mSnap, mTypeSnap === "video" ? "videos" : "images"))() : Promise.resolve(""), aSnap ? uploadToStorage(aSnap, "audio") : Promise.resolve("")]); const finalText = uAudio ? `${tSnap}\n[zuka_audio:${aTitleSnap || "Audio Track"}|${uAudio}]` : tSnap; const fObj = fundOpen && Number(fundGoal) > 0 ? { fundraiser_title: fundTitle.trim() || "Fundraiser", fundraiser_goal: Number(fundGoal), fundraiser_raised: 0 } : null;
       setFundOpen(false); setFundTitle(''); setFundGoal('');
       if (onCreatePost) await onCreatePost(finalText, uMedia, mTypeSnap, fObj); } catch (_) {} finally { setBgUploading(false); } }
