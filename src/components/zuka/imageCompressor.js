@@ -1,4 +1,4 @@
-export async function compressImageFile(file, maxWidth = 1080, quality = 0.78) {
+export async function compressImageFile(file, maxWidth = 2048, quality = 0.92) {
   if (!file || !String(file.type || '').startsWith('image/')) return file;
   return new Promise((resolve) => {
     const img = new Image();
@@ -15,6 +15,8 @@ export async function compressImageFile(file, maxWidth = 1080, quality = 0.78) {
       canvas.height = height;
       const ctx = canvas.getContext('2d');
       if (!ctx) return resolve(file);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(img, 0, 0, width, height);
       canvas.toBlob(
         (blob) => {
