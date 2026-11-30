@@ -10,9 +10,9 @@ export async function onRequest(context) {
 
   
   const videoFeeds = [
-    { url: "https://reddit.com", author: "Funny Videos" },
-    { url: "https://reddit.com", author: "Comedy Clips" },
-    { url: "https://reddit.com", author: "World News Video" }
+    { url: "https://://reddit.com/r/ContagiousLaughter/hot.json?limit=8", author: "Funny Videos" },
+    { url: "https://://reddit.com/r/funny/hot.json?limit=8", author: "Comedy Clips" },
+    { url: "https://://reddit.com/r/Damnthatsinteresting/hot.json?limit=8", author: "World News Video" }
   ];
   for (const vf of videoFeeds) {
     try {
