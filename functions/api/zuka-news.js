@@ -10,7 +10,7 @@ export async function onRequest(context) {
 
   
   const videoFeeds = [
-    { url: "https://://reddit.com/r/ContagiousLaughter/hot.json?limit=8", author: "Funny Videos" },
+    { url: "https://reddit.com/r/ContagiousLaughter/hot.json?limit=8", author: "Funny Videos" },
     { url: "https://://reddit.com/r/funny/hot.json?limit=8", author: "Comedy Clips" },
     { url: "https://://reddit.com/r/Damnthatsinteresting/hot.json?limit=8", author: "World News Video" }
   ];
@@ -30,7 +30,28 @@ export async function onRequest(context) {
       }
     } catch (_) {}
   }
-  // PART_3_PLACEHOLDER
+  
+  const rssUrls = [
+    ["BBC News Swahili", ["https:", "", "feeds.bbci.co.uk", "swahili", "rss.xml"].join("/")],
+    ["Al Jazeera", ["https:", "", "aljazeera.com", "xml", "rss", "all.xml"].join("/")],
+    ["Tanzania News", ["https:", "", "news.google.com", "rss?hl=sw&gl=TZ&ceid=TZ:sw"].join("/")],
+    ["BBC Sport", ["https:", "", "feeds.bbci.co.uk", "sport", "football", "rss.xml"].join("/")]
+  ];
+  const clean = (s) => String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]*>?/gm, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
+  for (const [author, url] of rssUrls) {
+    try {
+      const r = await fetch(url, { headers: { "User-Agent": ua } });
+      if (!r.ok) continue;
+      const xml = await r.text();
+      [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 3).forEach((m, i) => {
+        const b = m.at(1) || "";
+        const t = clean(b.match(/<title>([\s\S]*?)<\/title>/)?.at(1));
+        const d = clean(b.match(/<description>([\s\S]*?)<\/description>/)?.at(1));
+        const img = b.match(/url=["'](https?:\/\/[^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/i)?.at(1) || "";
+        if (t) items.push({ id: "live-news-" + author.replace(/\s+/g, "") + "-" + i + "-" + Date.now(), user_id: null, author_name: author, author_avatar: "", is_verified: false, content: d.length > 35 ? t + "\n\n" + d : t, image_url: img, media_type: "image", created_at: nowIso });
+      });
+    } catch (_) {}
+  }
 
   return new Response(JSON.stringify({ ok: true, items }), { status: 200, headers });
 }
