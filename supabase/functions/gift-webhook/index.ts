@@ -15,7 +15,8 @@ Deno.serve(async (req) => {
       const pct = Number(isFnd ? (setArr?.[0]?.foundation_commission_percent ?? 0) : (setArr?.[0]?.gift_commission_percent ?? 0));
       const net = Math.max(0, Number((gross * (1 - pct / 100)).toFixed(2)));
       await fetch(`${u}/rest/v1/creator_tips?id=eq.${id}`, { method: "PATCH", headers: h, body: JSON.stringify({ payment_status: ok ? "paid" : "failed", creator_net: ok ? net : 0, transaction_ref: String(body?.data?.id || "") }) });
-    } else if (txRef.startsWith("zuka_req_") && ok) {
+      if (ok && isFnd) { const fId = encodeURIComponent(String(tipArr?.at(0)?.post_id || "").replace("foundation:", "")); const fArr = await (await fetch(`${u}/rest/v1/zuka_foundations?id=eq.${fId}&select=raised_amount`, { headers: h })).json(); if (Array.isArray(fArr) && fArr.at(0)) await fetch(`${u}/rest/v1/zuka_foundations?id=eq.${fId}`, { method: 'PATCH', headers: h, body: JSON.stringify({ raised_amount: Number(((Number(fArr.at(0).raised_amount || 0)) + net).toFixed(2)) }) }); }
+          } else if (txRef.startsWith("zuka_req_") && ok) {
       const id = encodeURIComponent(txRef.replace("zuka_req_", ""));
       const rArr = await (await fetch(`${u}/rest/v1/payment_requests?id=eq.${id}&select=*`, { headers: h })).json();
       const r = Array.isArray(rArr) ? (rArr[0] || {}) : {};
