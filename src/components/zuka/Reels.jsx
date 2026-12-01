@@ -148,7 +148,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
       } catch (_) {}
 
       try {
-        const { data: cData } = await supabase.from('reel_comments').select('id, reel_id, user_id, content, created_at').order('created_at', { ascending: true });
+        const { data: cData } = await supabase.from('reel_comments').select('id, reel_id, user_id, content, audio_url, created_at').order('created_at', { ascending: true });
         if (Array.isArray(cData)) allComments = cData;
       } catch (_) {}
 
@@ -183,8 +183,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
               user: cp.full_name || 'Zuka User',
               avatar: cp.avatar_url || `https://ui-avatars.com{encodeURIComponent(cp.full_name || 'Z')}&background=1877F2&color=fff`,
               verified: Boolean(cp.is_verified),
-              text: c.content || '',
-              created_at: c.created_at
+              text: c.content || '', audio_url: c.audio_url || '', created_at: c.created_at
             };
           });
           return {
@@ -203,7 +202,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
             created_at: r.created_at
           };
       });
-      const activeInit = initialReel || window.__ZUKA_OPEN_REEL__; if (activeInit && activeInit.video_url) { const rawPid = String(activeInit.post_id || activeInit.id || '').replace(/^post-/, ''); let syncedInit = { ...activeInit, _postId: rawPid }; try { if (rawPid) { const [{ data: pLikes }, { data: pComms }] = await Promise.all([supabase.from('post_likes').select('user_id').eq('post_id', rawPid), supabase.from('comments').select('id, user_id, content, created_at').eq('post_id', rawPid).order('created_at', { ascending: true })]); if (Array.isArray(pLikes)) { const mLikes = pLikes.map((l) => { const lp = profMap[String(l.user_id)] || {}; return { user_id: l.user_id, name: lp.full_name || 'Zuka User', avatar: lp.avatar_url || '', verified: Boolean(lp.is_verified) }; }); syncedInit.likes = Math.max(Number(activeInit.likes || 0), mLikes.length); syncedInit.liked = Boolean(userProfile?.id && mLikes.some((l) => String(l.user_id) === String(userProfile.id))); syncedInit.likesList = mLikes; } if (Array.isArray(pComms)) { syncedInit.commentsList = pComms.map((c) => { const cp = profMap[String(c.user_id)] || {}; return { id: c.id, user_id: c.user_id, user: cp.full_name || 'Zuka User', avatar: cp.avatar_url || '', verified: Boolean(cp.is_verified), text: c.content || c.text || '', time: 'Just now' }; }); } } } catch (_) {} const rest = mapped.filter((x) => String(x.video_url) !== String(syncedInit.video_url)); setReels([syncedInit, ...rest]); setActiveIdx(0); setMuted(false); } else { setReels(mapped); }
+      const activeInit = initialReel || window.__ZUKA_OPEN_REEL__; if (activeInit && activeInit.video_url) { const rawPid = String(activeInit.post_id || activeInit.id || '').replace(/^post-/, ''); let syncedInit = { ...activeInit, _postId: rawPid }; try { if (rawPid) { const [{ data: pLikes }, { data: pComms }] = await Promise.all([supabase.from('post_likes').select('user_id').eq('post_id', rawPid), supabase.from('comments').select('id, user_id, content, audio_url, created_at').eq('post_id', rawPid).order('created_at', { ascending: true })]); if (Array.isArray(pLikes)) { const mLikes = pLikes.map((l) => { const lp = profMap[String(l.user_id)] || {}; return { user_id: l.user_id, name: lp.full_name || 'Zuka User', avatar: lp.avatar_url || '', verified: Boolean(lp.is_verified) }; }); syncedInit.likes = Math.max(Number(activeInit.likes || 0), mLikes.length); syncedInit.liked = Boolean(userProfile?.id && mLikes.some((l) => String(l.user_id) === String(userProfile.id))); syncedInit.likesList = mLikes; } if (Array.isArray(pComms)) { syncedInit.commentsList = pComms.map((c) => { const cp = profMap[String(c.user_id)] || {}; return { id: c.id, user_id: c.user_id, user: cp.full_name || 'Zuka User', avatar: cp.avatar_url || '', verified: Boolean(cp.is_verified), text: c.content || c.text || '', audio_url: c.audio_url || '', time: 'Just now' }; }); } } } catch (_) {} const rest = mapped.filter((x) => String(x.video_url) !== String(syncedInit.video_url)); setReels([syncedInit, ...rest]); setActiveIdx(0); setMuted(false); } else { setReels(mapped); }
     } catch (_) { const fbInit = initialReel || window.__ZUKA_OPEN_REEL__; if (fbInit) { setReels([fbInit]); setActiveIdx(0); setMuted(false); } }
       if (alive) setLoading(false);
     }
