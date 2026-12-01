@@ -1,3 +1,4 @@
+import { enablePushNotifications } from "./lib/pushNotifications";
 import React from "react";
 
 import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
@@ -62,6 +63,7 @@ const AppInitializer = () => {
   useEffect(() => {
     if (isAuthenticated && user) {
       console.log("🌐 [APP] User is authenticated, initializing friends data");
+      enablePushNotifications(user.id);
       refreshFriends().catch(err => {
         console.error("🌐 [APP] Failed to load initial friends data:", err);
       });
