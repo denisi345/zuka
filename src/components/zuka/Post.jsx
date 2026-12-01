@@ -64,6 +64,8 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
   const [likedCommentIds, setLikedCommentIds] = useState({});
   const commentInputRef = React.useRef(null);
   const [recording, setRecording] = useState(false);
+  const [pendingVoiceAudio, setPendingVoiceAudio] = useState(null);
+  const clearPendingVoiceAudio = () => { if (pendingVoiceAudio?.url) { try { URL.revokeObjectURL(pendingVoiceAudio.url); } catch (_) {} } setPendingVoiceAudio(null); };
   const recRef = React.useRef(null);
   const toggleVoiceComment = async () => {
     if (recording && recRef.current) { recRef.current.stop(); setRecording(false); return; }
