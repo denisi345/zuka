@@ -234,8 +234,7 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
           <textarea rows={3} value={cleanText} onChange={(e) => setContentText(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #CED0D4', fontSize: '15px', boxSizing: 'border-box' }} />
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
             <button type="button" onClick={() => setEditingPost(false)} style={{ padding: '7px 14px', borderRadius: '6px', border: 'none', backgroundColor: '#E4E6EB', fontWeight: 700, cursor: 'pointer' }}>Cancel</button>
-            <button type="button" onClick={toggleVoiceComment} style={{ width: "36px", height: "36px", borderRadius: "50%", border: "none", backgroundColor: recording ? "#DC2626" : "#F0F2F5", color: recording ? "#FFF" : "#050505", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>{recording ? <Square size={14} /> : <Mic size={16} />}</button>
-                    <button type="submit" style={{ padding: '7px 14px', borderRadius: '6px', border: 'none', backgroundColor: '#1877F2', color: '#FFFFFF', fontWeight: 700, cursor: 'pointer' }}>Save</button>
+            <button type="submit" style={{ padding: '7px 14px', borderRadius: '6px', border: 'none', backgroundColor: '#1877F2', color: '#FFFFFF', fontWeight: 700, cursor: 'pointer' }}>Save</button>
           </div>
         </form>
       ) : (
