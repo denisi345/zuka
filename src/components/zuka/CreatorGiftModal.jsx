@@ -77,7 +77,7 @@ export default function CreatorGiftModal({ post, currentUserId, isOwner, hideGif
       <div onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: '400px', backgroundColor: '#FFF', borderRadius: '16px', padding: '16px', boxSizing: 'border-box', boxShadow: '0 10px 30px rgba(0,0,0,0.2)', maxHeight: '90vh', overflowY: 'auto' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '16px', color: '#050505' }}>
-            <Sparkles size={18} color="#F59E0B" /><span>Send Creator Gift</span>
+            <Sparkles size={18} color="#F59E0B" /><span>{String(post?.id || "").startsWith("foundation:") ? "Donate to Foundation" : "Send Creator Gift"}</span>
           </div>
           <button type="button" onClick={onClose} style={{ border: 'none', background: '#F0F2F5', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}><X size={16} /></button>
         </div>
@@ -127,7 +127,7 @@ export default function CreatorGiftModal({ post, currentUserId, isOwner, hideGif
             <input type="text" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={isCardOrGlobal ? "Your Email for Payment Receipt" : "Mobile Money Number (e.g. 07XXXXXXXX)"} style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid #CCD0D5', fontSize: '14px', boxSizing: 'border-box' }} />
             <input type="text" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Add a note (optional)" style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid #CCD0D5', fontSize: '14px', boxSizing: 'border-box' }} />
             <button type="submit" disabled={sending} style={{ width: '100%', padding: '12px', borderRadius: '10px', border: 'none', backgroundColor: '#F59E0B', color: '#FFF', fontWeight: 700, fontSize: '15px', cursor: 'pointer' }}>
-              {sending ? 'Sending...' : `Send Gift (${curr.symbol}${Number(amount || 0).toLocaleString()}) ✨`}
+              {sending ? 'Sending...' : `{String(post?.id || "").startsWith("foundation:") ? "Donate Now ($" : "Send Gift ($"}{curr.symbol}${Number(amount || 0).toLocaleString()}) ✨`}
             </button>
           {err && <div style={{ color: "#DC2626", fontSize: "12px", fontWeight: 700 }}>{err}</div>}
           </form>
