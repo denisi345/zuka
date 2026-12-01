@@ -33,7 +33,7 @@ export default function CreatorWalletModal({ currentUser, onClose }) {
   const minPayout = Number(policy.min_payout_tzs || 5000);
   const canWithdraw = !loading && balance >= minPayout && balance > 0;
   const supportUrl = `${window.location.origin}/?support=${currentUser?.id || ''}`;
-  const whatsappUrl = `https://wa.me{encodeURIComponent('Support me on ZUKA: ' + supportUrl)}`;
+  const whatsappUrl = `https://wa.me${encodeURIComponent('Support me on ZUKA: ' + supportUrl)}`;
   const handleRequest = async (e) => {
     e.preventDefault();
     const val = Number(amount);
