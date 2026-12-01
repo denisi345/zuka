@@ -3,6 +3,7 @@ import { ZukaErrorBoundary } from "@/components/zuka/ZukaErrorBoundary";
 import GlobalSearch from "@/components/zuka/GlobalSearch";
 import ZukaBackNav from "../components/zuka/ZukaBackNav";
 const ZukaEvents = lazy(() => import("@/components/zuka/ZukaEvents"));
+const ZukaFoundations = lazy(() => import("@/components/zuka/ZukaFoundations"));
 const ZukaPages = lazy(() => import("@/components/zuka/ZukaPages"));
 const ZukaGroups = lazy(() => import("@/components/zuka/ZukaGroups"));
 const SavedItems = lazy(() => import("@/components/zuka/SavedItems"));
@@ -27,7 +28,7 @@ const Dashboard = (props: any) => {
   const profile = localProfile || storeProfile;
   React.useEffect(() => { if (!storeProfile?.id) return; import("@/integrations/supabase/client").then(({ supabase }) => { supabase.from("profiles").select("*").eq("id", storeProfile.id).maybeSingle().then(({ data }) => { if (data) setLocalProfile(data); }); }); }, [storeProfile?.id]);
   const [incomingCall, setIncomingCall] = useState<any>(null);
-  const [activeTab, setActiveTab] = useState("feed"); (window as any).__ZUKA_SET_TAB__ = setActiveTab;
+  const [activeTab, setActiveTab] = useState(() => new URLSearchParams(window.location.search).get("foundation") ? "foundations" : "feed"); (window as any).__ZUKA_SET_TAB__ = setActiveTab;
   const [menuOpen, setMenuOpen] = useState(false);
   const [chatTarget, setChatTarget] = useState(null);
   const [viewedProfile, setViewedProfile] = useState(null);
@@ -140,7 +141,8 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
         {activeTab === "groups" && <ZukaGroups currentUser={profile} onBack={() => setActiveTab("feed")} />}
         {activeTab === "pages" && <ZukaPages currentUser={profile} onBack={() => setActiveTab("feed")} />}
               {activeTab === "search" && <GlobalSearch currentUser={profile} onBack={() => setActiveTab("feed")} onOpenMessenger={(person: any) => { if (person) setChatTarget(person); setActiveTab("messenger"); }} onOpenReel={(r: any) => setInitialReel(r)} onOpenTab={(t: string) => setActiveTab(t)} />}
-              {activeTab === "events" && <ZukaEvents currentUser={profile} onBack={() => setActiveTab("feed")} />}
+              {activeTab === "foundations" && <ZukaFoundations profile={profile} initialId={new URLSearchParams(window.location.search).get("foundation")} onClose={() => setActiveTab("feed")} />}
+      {activeTab === "events" && <ZukaEvents currentUser={profile} onBack={() => setActiveTab("feed")} />}
         </Suspense>
       </main>
 
