@@ -87,3 +87,13 @@ export default function ZukaFoundations({ profile, onClose, initialId }) {
           </div>
         );
       })}
+      {payItem && (
+        <CreatorGiftModal
+          post={{ id: "foundation:" + payItem.id, user_id: payItem.user_id, profiles: { full_name: payItem.title } }}
+          currentUserId={profile?.id}
+          onClose={() => { setPayItem(null); load(); }}
+        />
+      )}
+    </div>
+  );
+}
