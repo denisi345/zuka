@@ -300,18 +300,36 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
   };
   async function handleAddComment(e) {
     e.preventDefault();
+    if (!commentReelId || sendingComment) return;
     const raw = commentInput.trim();
-    const text = replyTarget && !raw.startsWith("@" + replyTarget.user) ? `@${replyTarget.user} ${raw}` : raw;
-    if (!text || !commentReelId || sendingComment) return;
+    const audioDraft = pendingReelAudio;
+    if (!raw && !audioDraft) return;
+    const text = raw ? (replyTarget && !raw.startsWith("@" + replyTarget.user) ? `@${replyTarget.user} ${raw}` : raw) : "Voice note";
     setSendingComment(true);
-    const optimistic = { id: `c-${Date.now()}`, user_id: userProfile?.id || null, user: myName, avatar: myAvatar, verified: Boolean(userProfile?.is_verified), text, created_at: new Date().toISOString() };
+    let finalAudioUrl = "";
+    if (audioDraft?.blob) {
+      const ext = (audioDraft.mime || "").includes("mp4") ? "m4a" : "webm";
+      const path = `reels/${commentReelId}/${Date.now()}.${ext}`;
+      try { finalAudioUrl = await uploadToR2(new File([audioDraft.blob], `voice.${ext}`, { type: audioDraft.mime || "audio/webm" }), "voice-comments"); } catch (_) {}
+      if (!finalAudioUrl) {
+        const { error } = await supabase.storage.from("voice-comments").upload(path, audioDraft.blob, { contentType: audioDraft.mime || "audio/webm" });
+        if (!error) finalAudioUrl = supabase.storage.from("voice-comments").getPublicUrl(path).data?.publicUrl || "";
+      }
+      if (!finalAudioUrl) finalAudioUrl = audioDraft.url;
+    }
+    const optimistic = { id: `c-${Date.now()}`, user_id: userProfile?.id || null, user: myName, avatar: myAvatar, verified: Boolean(userProfile?.is_verified), text, audio_url: finalAudioUrl, created_at: new Date().toISOString() };
     const currentReel = reels.find((r) => String(r.id) === String(commentReelId));
     const nextCount = (currentReel?.commentsList?.length || 0) + 1;
     setReels((prev) => prev.map((r) => (String(r.id) === String(commentReelId) ? { ...r, commentsList: [...r.commentsList, optimistic] } : r)));
     setCommentInput('');
     setReplyTarget(null);
+    setPendingReelAudio(null);
     try {
-      if (userProfile?.id) await supabase.from('reel_comments').insert({ reel_id: commentReelId, user_id: userProfile.id, content: text });
+      if (userProfile?.id) {
+        const row = { reel_id: commentReelId, user_id: userProfile.id, content: text };
+        if (finalAudioUrl && !finalAudioUrl.startsWith("blob:")) row.audio_url = finalAudioUrl;
+        await supabase.from('reel_comments').insert(row);
+      }
       await supabase.from('reels').update({ comments_count: nextCount }).eq('id', commentReelId);
     } catch (_) {}
     setSendingComment(false);
