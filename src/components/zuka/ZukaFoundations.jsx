@@ -18,6 +18,11 @@ export default function ZukaFoundations({ profile, onClose, initialId }) {
         <button onClick={onClose}>← Rudi</button><b>ZUKA Foundations</b>
         <button onClick={() => setOpen(!open)} style={{ background: "#1877F2", color: "#fff", border: 0, borderRadius: 8, padding: "6px 12px" }}>+ Anzisha</button>
       </div>
+  );
+}
+      {open && <form onSubmit={create} style={{ background: "#fff", padding: 12, borderRadius: 12, marginBottom: 12, display: "grid", gap: 8 }}>
+        <input placeholder="Kichwa" value={f.title} onChange={e => setF({ ...f, title: e.target.value })} required />
+      </form>}
     </div>
   );
 }
