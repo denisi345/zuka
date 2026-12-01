@@ -27,7 +27,7 @@ export default function ZukaFoundations({ profile, onClose, initialId }) {
     if (!profile?.id) return;
     const url = `${window.location.origin}/?foundation=${it.id}`;
     const body = `🤝 ${it.title}\n\n${it.description || ""}\n\n🎯 Goal: ${Number(it.goal_amount || 0).toLocaleString()}\n👉 Support & Donate here: ${url}`;
-    const { error } = await supabase.from("posts").insert({ user_id: profile.id, content: body, image_url: it.image_url || null, media_url: it.image_url || null, media_type: it.image_url ? "image" : null, visibility: "public" });
+    const { error } = await supabase.from("posts").insert({ user_id: profile.id, content: body, image_url: it.image_url || null });
     if (error) alert("Failed to share: " + error.message); else alert("Posted to News Feed!");
   };
 
@@ -42,7 +42,7 @@ export default function ZukaFoundations({ profile, onClose, initialId }) {
     setOpen(false); setBusy(false); load();
   };
 
-  const shareWa = (it) => { const url = `${window.location.origin}/?foundation=${it.id}`; window.open(`https://wa.me{encodeURIComponent(it.title + "\n" + (it.description || "") + "\nSupport & donate here: " + url)}`, "_blank"); };
+  const shareWa = (it) => { const url = `${window.location.origin}/?foundation=${it.id}`; window.open(`https://wa.me${encodeURIComponent(it.title + "\n" + (it.description || "") + "\nSupport & donate here: " + url)}`, "_blank"); };
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 13000, background: "#F0F2F5", overflowY: "auto", padding: 14 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: "#fff", padding: 12, borderRadius: 12, marginBottom: 12 }}>
@@ -82,7 +82,7 @@ export default function ZukaFoundations({ profile, onClose, initialId }) {
             <div style={{ display: "flex", gap: 6, marginTop: 10, flexWrap: "wrap" }}>
               <button onClick={() => setPayItem(it)} style={{ flex: 1, background: "#1877F2", color: "#fff", border: 0, padding: "9px 10px", borderRadius: 8, fontWeight: 700 }}>Donate Now</button>
               <button onClick={() => postToFeed(it)} style={{ background: "#E7F3FF", color: "#1877F2", border: 0, padding: "9px 10px", borderRadius: 8, fontWeight: 600 }}>Post to Feed</button>
-              <button onClick={() => shareWa(it)} style={{ background: "#25D366", color: "#fff", border: 0, padding: "9px 10px", borderRadius: 8, fontWeight: 600 }}>WhatsApp</button>
+              <button onClick={() => shareWa(it)} style={{ background: "#25D366", color: "#fff", border: 0, padding: "9px 10px", borderRadius: 8, fontWeight: 600 }}>Share Link WhatsApp</button>
             </div>
           </div>
         );
