@@ -25,6 +25,7 @@ export default function ZukaFoundations({ profile, onClose, initialId }) {
         <input type="number" placeholder="Goal Amount" value={f.goal} onChange={e => setF({ ...f, goal: e.target.value })} required />
         <button type="submit" style={{ background: "#42B72A", color: "#fff", border: 0, padding: 10, borderRadius: 8 }}>Publish Foundation</button>
       </form>}
+      {[...items].sort((a, b) => (b.id === initialId) - (a.id === initialId)).map(it => { const pct = Math.min(100, Math.round(((it.raised_amount || 0) / (it.goal_amount || 1)) * 100)); return (<div key={it.id} style={{ background: "#fff", padding: 14, borderRadius: 12, marginBottom: 12, border: initialId === it.id ? "2px solid #1877F2" : "0" }}><b>{it.title}</b><p style={{ fontSize: 13 }}>{it.description}</p><div style={{ height: 8, background: "#E4E6EB", borderRadius: 9, margin: "8px 0" }}><div style={{ width: pct + "%", height: "100%", background: "#42B72A", borderRadius: 9 }} /></div><small>Raised: {Number(it.raised_amount || 0).toLocaleString()} / {Number(it.goal_amount || 0).toLocaleString()} ({pct}%)</small></div>); })}
     </div>
   );
 }
