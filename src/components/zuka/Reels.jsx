@@ -275,26 +275,25 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
   const [replyTarget, setReplyTarget] = useState(null);
   const toggleCommentLike = (cid) => setLikedComments((p) => ({ ...p, [cid]: !p[cid] }));
   const [reelRec, setReelRec] = useState(false);
+  const [pendingReelAudio, setPendingReelAudio] = useState(null);
   const reelRecRef = React.useRef(null);
+  const clearPendingReelAudio = () => {
+    if (pendingReelAudio?.url) { try { URL.revokeObjectURL(pendingReelAudio.url); } catch (_) {} }
+    setPendingReelAudio(null);
+  };
   const toggleReelVoice = async () => {
     if (reelRec && reelRecRef.current) { reelRecRef.current.stop(); setReelRec(false); return; }
     if (!commentReelId) return;
+    clearPendingReelAudio();
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const mr = new MediaRecorder(stream); const chunks = [];
       mr.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
-      mr.onstop = async () => {
+      mr.onstop = () => {
         stream.getTracks().forEach((t) => t.stop());
-        const blob = new Blob(chunks, { type: "audio/webm" });
-        const path = `reels/${commentReelId}/${Date.now()}.webm`;
-        let r2Voice = ""; try { r2Voice = await uploadToR2(new File([blob], "voice.webm", { type: "audio/webm" }), "voice-comments"); } catch (_) {}
-      const { error } = r2Voice ? { error: null } : await supabase.storage.from("voice-comments").upload(path, blob);
-        if (!error) {
-          const data = r2Voice ? { publicUrl: r2Voice } : supabase.storage.from("voice-comments").getPublicUrl(path).data;
-          const item = { id: `c-${Date.now()}`, user_id: userProfile?.id || null, user: myName, avatar: myAvatar, verified: Boolean(userProfile?.is_verified), text: "Voice note", audio_url: data.publicUrl };
-          setReels((prev) => prev.map((r) => (String(r.id) === String(commentReelId) ? { ...r, commentsList: [...r.commentsList, item] } : r)));
-          if (userProfile?.id) await supabase.from("reel_comments").insert({ reel_id: commentReelId, user_id: userProfile.id, content: "Voice note", audio_url: data.publicUrl });
-        }
+        const mime = mr.mimeType || "audio/webm";
+        const blob = new Blob(chunks, { type: mime });
+        if (blob.size > 0) setPendingReelAudio({ blob, url: URL.createObjectURL(blob), mime });
       };
       reelRecRef.current = mr; mr.start(); setReelRec(true);
     } catch (_) {}
