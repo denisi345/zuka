@@ -668,7 +668,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
                         {c.user}
                         {c.verified && <span style={{ width: '13px', height: '13px', borderRadius: '50%', backgroundColor: '#1877F2', color: '#FFF', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><Check size={9} strokeWidth={3} /></span>}
                       </div>
-                      <div style={{ fontSize: '14px', color: '#050505', marginTop: '2px' }}>{c.audio_url ? <audio controls src={c.audio_url} style={{ height: "30px", maxWidth: "210px", marginTop: "4px" }} /> : c.text}</div>
+                      <div style={{ fontSize: '14px', color: '#050505', marginTop: '2px' }}>{c.audio_url ? (<div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "4px" }}>{c.text && c.text !== "Voice note" && <span>{c.text}</span>}<audio controls preload="metadata" src={c.audio_url} style={{ height: "32px", width: "220px", maxWidth: "100%" }} /></div>) : c.text}</div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: '4px', paddingLeft: '8px', fontSize: '12px', fontWeight: 700, color: '#65676B' }}>
                       <button type="button" onClick={() => toggleCommentLike(c.id)} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontWeight: 700, color: likedComments[c.id] ? '#1877F2' : '#65676B' }}>Like{likedComments[c.id] ? ' · 1' : ''}</button>
