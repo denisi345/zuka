@@ -46,6 +46,7 @@ export default function FacebookMenu({ profile, onClose, onNavigateTab, onOpenPr
     { label: "Saved", desc: "Saved posts & photos", icon: <Bookmark size={22} color="#A033FF" />, action: () => { onNavigateTab("saved"); onClose(); } },
     { label: "Groups", desc: "Connect with communities", icon: <Users size={22} color="#1877F2" />, action: () => { onNavigateTab("groups"); onClose(); } },
     { label: "Pages", desc: "Business & creator pages", icon: <Flag size={22} color="#F3425F" />, action: () => { onNavigateTab("pages"); onClose(); } },
+    { label: "Foundations", desc: "Global fundraisers & support", icon: <Heart size={22} color="#E41E3F" />, action: () => { onNavigateTab("foundations"); onClose(); } },
     { label: "Events", desc: "Upcoming events & meetups", icon: <Calendar size={22} color="#F3425F" />, action: () => { onNavigateTab("events"); onClose(); } }
   ];
 
