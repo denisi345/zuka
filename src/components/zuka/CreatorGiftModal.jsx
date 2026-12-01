@@ -127,7 +127,7 @@ export default function CreatorGiftModal({ post, currentUserId, isOwner, hideGif
             <input type="text" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={isCardOrGlobal ? "Your Email for Payment Receipt" : "Mobile Money Number (e.g. 07XXXXXXXX)"} style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid #CCD0D5', fontSize: '14px', boxSizing: 'border-box' }} />
             <input type="text" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Add a note (optional)" style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid #CCD0D5', fontSize: '14px', boxSizing: 'border-box' }} />
             <button type="submit" disabled={sending} style={{ width: '100%', padding: '12px', borderRadius: '10px', border: 'none', backgroundColor: '#F59E0B', color: '#FFF', fontWeight: 700, fontSize: '15px', cursor: 'pointer' }}>
-              {sending ? 'Sending...' : `{String(post?.id || "").startsWith("foundation:") ? "Donate Now ($" : "Send Gift ($"}{curr.symbol}${Number(amount || 0).toLocaleString()}) ✨`}
+              {sending ? 'Sending...' : `${String(post?.id || "").startsWith("foundation:") ? "Donate Now (" : "Send Gift ("}${curr.symbol}${Number(amount || 0).toLocaleString()}) ✨`}
             </button>
           {err && <div style={{ color: "#DC2626", fontSize: "12px", fontWeight: 700 }}>{err}</div>}
           </form>
