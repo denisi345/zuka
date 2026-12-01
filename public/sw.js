@@ -8,3 +8,12 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   e.respondWith(fetch(e.request));
 });
+self.addEventListener('push', (event) => {
+  let data = { title: 'ZUKA', body: 'New notification', url: '/' };
+  if (event.data) {
+    try { data = { ...data, ...event.data.json() }; } catch { data.body = event.data.text(); }
+  }
+  event.waitUntil(self.registration.showNotification(data.title, {
+    body: data.body, icon: '/zuka-192.png', badge: '/zuka-192.png', data: { url: data.url || '/' }
+  }));
+});
