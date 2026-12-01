@@ -68,3 +68,22 @@ export default function ZukaFoundations({ profile, onClose, initialId }) {
           <button type="submit" disabled={busy} style={{ background: "#42B72A", color: "#fff", border: 0, padding: 10, borderRadius: 8, fontWeight: 700 }}>{busy ? "Publishing..." : "Publish Foundation"}</button>
         </form>
       )}
+      {[...items].sort((a, b) => (b.id === initialId) - (a.id === initialId)).map(it => {
+        const pct = Math.min(100, Math.round(((it.raised_amount || 0) / (it.goal_amount || 1)) * 100));
+        return (
+          <div key={it.id} style={{ background: "#fff", padding: 14, borderRadius: 12, marginBottom: 12, border: initialId === it.id ? "2px solid #1877F2" : "0" }}>
+            {it.image_url && <img src={it.image_url} alt={it.title} style={{ width: "100%", maxHeight: 240, objectFit: "cover", borderRadius: 10, marginBottom: 10 }} />}
+            <b style={{ fontSize: 16 }}>{it.title}</b>
+            <p style={{ fontSize: 13, color: "#4B4F56", margin: "6px 0" }}>{it.description}</p>
+            <div style={{ height: 8, background: "#E4E6EB", borderRadius: 9, margin: "8px 0" }}>
+              <div style={{ width: pct + "%", height: "100%", background: "#42B72A", borderRadius: 9 }} />
+            </div>
+            <small style={{ color: "#65676B" }}>Raised: {Number(it.raised_amount || 0).toLocaleString()} / {Number(it.goal_amount || 0).toLocaleString()} ({pct}%)</small>
+            <div style={{ display: "flex", gap: 6, marginTop: 10, flexWrap: "wrap" }}>
+              <button onClick={() => setPayItem(it)} style={{ flex: 1, background: "#1877F2", color: "#fff", border: 0, padding: "9px 10px", borderRadius: 8, fontWeight: 700 }}>Donate Now</button>
+              <button onClick={() => postToFeed(it)} style={{ background: "#E7F3FF", color: "#1877F2", border: 0, padding: "9px 10px", borderRadius: 8, fontWeight: 600 }}>Post to Feed</button>
+              <button onClick={() => shareWa(it)} style={{ background: "#25D366", color: "#fff", border: 0, padding: "9px 10px", borderRadius: 8, fontWeight: 600 }}>WhatsApp</button>
+            </div>
+          </div>
+        );
+      })}
