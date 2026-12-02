@@ -68,7 +68,7 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
   const [pendingVoiceAudio, setPendingVoiceAudio] = useState(null);
   const clearPendingVoiceAudio = () => { if (pendingVoiceAudio?.url) { try { URL.revokeObjectURL(pendingVoiceAudio.url); } catch (_) {} } setPendingVoiceAudio(null); };
   const recRef = React.useRef(null);
-  const toggleVoiceComment = async () => {
+  const toggleVoiceComment = async () => { document.querySelectorAll("video").forEach(v => v.pause());
     if (recording && recRef.current) { recRef.current.stop(); setRecording(false); return; }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -146,12 +146,12 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
   async function handleAddComment(e) {
     e.preventDefault();
     const txt = commentText.trim();
-    if (!txt) return;
+    if (!txt && !pendingVoiceAudio) return;
     setCommentText('');
-    setCommentsCount((c) => c + 1); setComments((prev) => [...prev, { id: `c-${Date.now()}`, author_name: 'You', content: txt }]);
+    setCommentsCount((c) => c + 1); setComments((prev) => [...prev, { id: `c-${Date.now()}`, author_name: 'You', content: txt || "Voice note", audio_url: pendingVoiceAudio?.url || null }]); const vBlob = pendingVoiceAudio?.blob; clearPendingVoiceAudio();
     if (!isLiveOrDemo) {
       try {
-        await supabase.from('comments').insert({ post_id: post.id, user_id: currentUserId, content: txt });
+        let aUrl = null; if (vBlob) { const fn = `post_${post.id}_${Date.now()}.webm`; const up = await supabase.storage.from("voice-comments").upload(fn, vBlob); if (!up.error) aUrl = supabase.storage.from("voice-comments").getPublicUrl(fn).data.publicUrl; } await supabase.from('comments').insert({ post_id: post.id, user_id: currentUserId, content: txt || "Voice note", audio_url: aUrl });
         sendZukaNotification({ receiverId: post.user_id, senderId: currentUserId, type: 'comment', message: `New comment on your post: "${txt.slice(0, 60)}"` });
       } catch (_) {}
     }
