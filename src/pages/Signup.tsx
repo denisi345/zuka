@@ -51,9 +51,8 @@ const Signup = () => {
           </div>
           <input type="email" placeholder="Email address" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-3 py-2.5 bg-[#F5F6F7] border border-[#CCD0D5] rounded-[5px] text-[15px]" />
           <input type="password" placeholder="New password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full px-3 py-2.5 bg-[#F5F6F7] border border-[#CCD0D5] rounded-[5px] text-[15px]" />
-        </form>
-      </div>
-    </div>
-  );
-};
-export default Signup;
+          <div className="grid grid-cols-3 gap-2">
+            <select value={month} onChange={(e) => setMonth(e.target.value)} className="p-2 border rounded">{MONTHS.map((m, i) => <option key={m} value={String(i + 1).padStart(2, "0")}>{m}</option>)}</select>
+            <select value={day} onChange={(e) => setDay(e.target.value)} className="p-2 border rounded">{DAYS.map((d) => <option key={d} value={String(d).padStart(2, "0")}>{d}</option>)}</select>
+          </div>
+        </form></div></div>);};export default Signup;
