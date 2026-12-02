@@ -60,3 +60,36 @@ async function sendBirthdayPushes(supabase: any) {
   }
   return total;
 }
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const body = await req.json().catch(() => ({}));
+
+  if (body.mode === "birthdays") {
+    const sent = await sendBirthdayPushes(supabase);
+    return new Response(JSON.stringify({ ok: true, sent }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  }
+
+  const rec = body.record;
+  if (!rec) return new Response(JSON.stringify({ ok: false }), { headers: corsHeaders });
+
+  if (body.table === "messages" && rec.receiver_id && rec.sender_id !== rec.receiver_id) {
+    const { data: s } = await supabase.from("profiles").select("full_name").eq("id", rec.sender_id).single();
+    await pushToUser(supabase, rec.receiver_id, {
+      title: s?.full_name || "New Message on ZUKA",
+      body: rec.content || "📷 Sent an attachment",
+      url: "/messages",
+    });
+  } else if (body.table === "notifications" && rec.user_id && rec.from_user_id !== rec.user_id) {
+    const { data: s } = await supabase.from("profiles").select("full_name").eq("id", rec.from_user_id).single();
+    const who = s?.full_name || "Someone";
+    const text = rec.type === "like" ? `${who} liked your post.`
+      : rec.type === "comment" ? `${who} commented on your post.`
+      : rec.type === "friend_request" ? `${who} sent you a friend request.`
+      : `${who} interacted with you on ZUKA.`;
+    await pushToUser(supabase, rec.user_id, { title: "ZUKA", body: text, url: "/" });
+  }
+
+  return new Response(JSON.stringify({ ok: true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+});
