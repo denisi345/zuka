@@ -14,7 +14,7 @@ self.addEventListener('push', (event) => {
     try { data = { ...data, ...event.data.json() }; } catch { data.body = event.data.text(); }
   }
   event.waitUntil(self.registration.showNotification(data.title, {
-    body: data.body, icon: '/zuka-192.png', badge: '/zuka-192.png', data: { url: data.url || '/' }
+    body: data.body, icon: '/zuka-192.png', badge: '/zuka-192.png', actions: data.actions || [], data: { url: data.url || '/' }
   }));
 });
 self.addEventListener('notificationclick', (event) => {
