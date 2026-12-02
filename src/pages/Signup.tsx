@@ -54,5 +54,7 @@ const Signup = () => {
           <div className="grid grid-cols-3 gap-2">
             <select value={month} onChange={(e) => setMonth(e.target.value)} className="p-2 border rounded">{MONTHS.map((m, i) => <option key={m} value={String(i + 1).padStart(2, "0")}>{m}</option>)}</select>
             <select value={day} onChange={(e) => setDay(e.target.value)} className="p-2 border rounded">{DAYS.map((d) => <option key={d} value={String(d).padStart(2, "0")}>{d}</option>)}</select>
-          </div>
-        </form></div></div>);};export default Signup;
+        <select value={year} onChange={(e) => setYear(e.target.value)} className="p-2 border rounded">{YEARS.map((y) => <option key={y} value={y}>{y}</option>)}</select>
+      </div>
+      <button type="submit" className="w-full bg-blue-600 text-white py-2 rounded font-semibold">Next</button>
+    </form></div></div>);};export default Signup;
