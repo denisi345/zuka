@@ -56,5 +56,18 @@ const Signup = () => {
             <select value={day} onChange={(e) => setDay(e.target.value)} className="p-2 border rounded">{DAYS.map((d) => <option key={d} value={String(d).padStart(2, "0")}>{d}</option>)}</select>
         <select value={year} onChange={(e) => setYear(e.target.value)} className="p-2 border rounded">{YEARS.map((y) => <option key={y} value={y}>{y}</option>)}</select>
       </div>
-      <button type="submit" className="w-full bg-blue-600 text-white py-2 rounded font-semibold">Next</button>
+      <div className="grid grid-cols-3 gap-2">
+        {["Female", "Male", "Custom"].map((g) => (
+          <label key={g} className="flex items-center justify-between px-3 py-2 border border-[#CCD0D5] rounded-[5px] text-[15px] cursor-pointer">
+            <span>{g}</span>
+            <input type="radio" name="gender" value={g} checked={gender === g} onChange={() => setGender(g)} />
+          </label>
+        ))}
+      </div>
+      <button type="submit" disabled={loading} className="w-full bg-[#00A400] hover:bg-[#008f00] text-white py-2.5 rounded-[6px] font-bold text-[18px] disabled:opacity-50">
+        {loading ? "Signing Up..." : "Sign Up"}
+      </button>
+      <div className="text-center pt-1">
+        <Link to="/login" className="text-[#1877F2] text-[15px] hover:underline">Already have an account?</Link>
+      </div>
     </form></div></div>);};export default Signup;
