@@ -36,6 +36,24 @@ const Signup = () => {
       navigate("/dashboard");
     } catch (err: any) { toast({ title: "Signup failed", description: err.message, variant: "destructive" }); } finally { setLoading(false); }
   };
-  return null;
+  return (
+    <div className="min-h-screen bg-[#F0F2F5] flex flex-col items-center justify-center px-4 py-8">
+      <h1 className="text-[42px] font-bold text-[#1877F2] tracking-tight mb-4">zuka</h1>
+      <div className="w-full max-w-[432px] bg-white rounded-lg shadow-md border border-[#DADDE1] overflow-hidden">
+        <div className="px-4 py-3 border-b border-[#DADDE1] text-center">
+          <h2 className="text-[24px] font-bold text-[#1C1E21]">Create a new account</h2>
+          <p className="text-[15px] text-[#606770]">It's quick and easy.</p>
+        </div>
+        <form onSubmit={handleSignup} className="p-4 space-y-3">
+          <div className="grid grid-cols-2 gap-2.5">
+            <input type="text" placeholder="First name" required value={firstName} onChange={(e) => setFirstName(e.target.value)} className="w-full px-3 py-2.5 bg-[#F5F6F7] border border-[#CCD0D5] rounded-[5px] text-[15px]" />
+            <input type="text" placeholder="Last name" required value={lastName} onChange={(e) => setLastName(e.target.value)} className="w-full px-3 py-2.5 bg-[#F5F6F7] border border-[#CCD0D5] rounded-[5px] text-[15px]" />
+          </div>
+          <input type="email" placeholder="Email address" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-3 py-2.5 bg-[#F5F6F7] border border-[#CCD0D5] rounded-[5px] text-[15px]" />
+          <input type="password" placeholder="New password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full px-3 py-2.5 bg-[#F5F6F7] border border-[#CCD0D5] rounded-[5px] text-[15px]" />
+        </form>
+      </div>
+    </div>
+  );
 };
 export default Signup;
