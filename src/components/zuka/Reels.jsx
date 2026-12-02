@@ -1,3 +1,4 @@
+import ZukaVoicePlayer from "./ZukaVoicePlayer";
 import { uploadToR2 } from "../../lib/r2Upload";
 import { Square, Mic } from "lucide-react";
 import { useMemo } from "react";
@@ -284,7 +285,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
   const toggleReelVoice = async () => {
     if (reelRec && reelRecRef.current) { reelRecRef.current.stop(); setReelRec(false); return; }
     if (!commentReelId) return;
-    clearPendingReelAudio();
+    document.querySelectorAll("video").forEach(v => v.pause()); clearPendingReelAudio();
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const mr = new MediaRecorder(stream); const chunks = [];
@@ -668,7 +669,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
                         {c.user}
                         {c.verified && <span style={{ width: '13px', height: '13px', borderRadius: '50%', backgroundColor: '#1877F2', color: '#FFF', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><Check size={9} strokeWidth={3} /></span>}
                       </div>
-                      <div style={{ fontSize: '14px', color: '#050505', marginTop: '2px' }}>{c.audio_url ? (<div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "4px" }}>{c.text && c.text !== "Voice note" && <span>{c.text}</span>}<audio controls preload="metadata" src={c.audio_url} style={{ height: "32px", width: "220px", maxWidth: "100%" }} /></div>) : c.text}</div>
+                      <div style={{ fontSize: '14px', color: '#050505', marginTop: '2px' }}>{c.audio_url ? (<div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "4px" }}>{c.text && c.text !== "Voice note" && <span>{c.text}</span>}<ZukaVoicePlayer src={c.audio_url} /></div>) : c.text}</div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: '4px', paddingLeft: '8px', fontSize: '12px', fontWeight: 700, color: '#65676B' }}>
                       <button type="button" onClick={() => toggleCommentLike(c.id)} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontWeight: 700, color: likedComments[c.id] ? '#1877F2' : '#65676B' }}>Like{likedComments[c.id] ? ' · 1' : ''}</button>
@@ -678,7 +679,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
                 ))
               )}
             </div>
-            {pendingReelAudio && (<div style={{ padding: "8px 12px", borderTop: "1px solid #E4E6EB", backgroundColor: "#F0F2F5", display: "flex", alignItems: "center", gap: "8px" }}><audio controls src={pendingReelAudio.url} style={{ height: "32px", flex: 1 }} /><button type="button" onClick={clearPendingReelAudio} style={{ width: "28px", height: "28px", borderRadius: "50%", border: "none", backgroundColor: "#E4E6EB", color: "#050505", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}><X size={15} /></button></div>)}
+            {pendingReelAudio && (<div style={{ padding: "8px 12px", borderTop: "1px solid #E4E6EB", backgroundColor: "#F0F2F5", display: "flex", alignItems: "center", gap: "8px" }}><ZukaVoicePlayer src={pendingReelAudio.url} /><button type="button" onClick={clearPendingReelAudio} style={{ width: "28px", height: "28px", borderRadius: "50%", border: "none", backgroundColor: "#E4E6EB", color: "#050505", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}><X size={15} /></button></div>)}
             <form onSubmit={handleAddComment} style={{ padding: '10px 12px', borderTop: '1px solid #E4E6EB', display: 'flex', alignItems: 'center', gap: '8px', backgroundColor: '#FFF' }}>
               <img src={myAvatar} alt={myName} style={{ width: '34px', height: '34px', borderRadius: '50%', objectFit: 'cover' }} />
               <input type="text" value={commentInput} onChange={(e) => setCommentInput(e.target.value)} placeholder="Add a comment..." style={{ flex: 1, padding: '9px 14px', borderRadius: '20px', border: 'none', backgroundColor: '#F0F2F5', fontSize: '14px', outline: 'none', color: '#050505' }} />
