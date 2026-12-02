@@ -1,3 +1,4 @@
+import { reportZukaError } from "../../lib/errorLogger";
 import { uploadToR2 } from "../../lib/r2Upload";
 import { ZukaErrorBoundary } from "./ZukaErrorBoundary";
 import { useRef } from "react";
