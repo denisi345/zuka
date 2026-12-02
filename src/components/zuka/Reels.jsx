@@ -282,7 +282,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
     if (pendingReelAudio?.url) { try { URL.revokeObjectURL(pendingReelAudio.url); } catch (_) {} }
     setPendingReelAudio(null);
   };
-  const toggleReelVoice = async () => {
+  const toggleReelVoice = async () => { document.querySelectorAll("video").forEach(v => v.pause());
     if (reelRec && reelRecRef.current) { reelRecRef.current.stop(); setReelRec(false); return; }
     if (!commentReelId) return;
     document.querySelectorAll("video").forEach(v => v.pause()); clearPendingReelAudio();
