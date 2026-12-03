@@ -91,7 +91,8 @@ const Login = () => {
         <div className="flex items-center justify-center h-64">
           <p className="text-lg">Loading your account...</p>
         </div>
-      </AuthLayout>
+      <div className="mt-3 text-center text-xs text-gray-500"><a href="/privacy.html" className="hover:underline">Privacy Policy</a> · <a href="/terms.html" className="hover:underline">Terms of Service</a></div>
+    </AuthLayout>
     );
   }
 
