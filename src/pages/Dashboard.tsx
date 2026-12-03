@@ -16,9 +16,9 @@ import Header from "@/components/zuka/Header";
 import LeftSidebar from "@/components/zuka/LeftSidebar";
 import Feed from "@/components/zuka/Feed";
 import { FriendsView, NotificationsView } from "@/components/zuka/FriendsAndNotifs";
-const Messenger = lazy(() => import("@/components/zuka/Messenger"));
+import Messenger from "@/components/zuka/Messenger";
 import Reels from "@/components/zuka/Reels";
-const Marketplace = lazy(() => import("@/components/zuka/Marketplace"));
+import Marketplace from "@/components/zuka/Marketplace";
 import Profile from "@/components/zuka/Profile";
 import RightSidebar from "@/components/zuka/RightSidebar";
 
