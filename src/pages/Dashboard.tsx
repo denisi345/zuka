@@ -84,7 +84,7 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
         onOpenMenu={() => setMenuOpen(!menuOpen)}
       />
 
-      <ZukaBackNav activeTab={activeTab} menuOpen={menuOpen} initialReel={!!initialReel} onBack={()=>{if(initialReel)setInitialReel(null);else if(menuOpen)setMenuOpen(false);else if(["saved","groups","pages","foundations","events"].includes(activeTab))setActiveTab("menu");else setActiveTab("feed")}}/>{menuOpen && (
+      <ZukaBackNav activeTab={activeTab} menuOpen={menuOpen} initialReel={!!initialReel} onBack={goBackStep}/>{menuOpen && (
     <FacebookMenu
       profile={profile}
       onClose={() => setMenuOpen(false)}
@@ -115,7 +115,7 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
             <ZukaErrorBoundary name="Profile"><Profile
               currentUser={profile}
               targetProfile={viewedProfile}
-              onBack={() => setActiveTab("menu")}
+              onBack={goBackStep}
               onOpenMessenger={(person) => {
                 if (person) setChatTarget(person);
                 setActiveTab("messenger");
@@ -131,7 +131,7 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
           )}
           <Suspense fallback={<div style={{ padding: "32px", textAlign: "center", color: "#65676B", fontWeight: 600 }}>Loading...</div>}>
         {activeTab === "messenger" && <ZukaErrorBoundary name="Messenger"><Messenger currentUser={profile} initialPeer={chatTarget} onOpenUserProfile={openAnyProfile} /></ZukaErrorBoundary>}
-          {activeTab === "reels" && (<div style={{ position: "fixed", inset: 0, zIndex: 9999, backgroundColor: "#000" }}><ZukaErrorBoundary name="Reels"><Reels userProfile={profile} initialReel={initialReel} onBackToFeed={() => setActiveTab("feed")} onOpenUserProfile={(uid: any) => { setActiveTab("feed"); setViewedProfile(uid); }} /></ZukaErrorBoundary></div>)}
+          {activeTab === "reels" && (<div style={{ position: "fixed", inset: 0, zIndex: 9999, backgroundColor: "#000" }}><ZukaErrorBoundary name="Reels"><Reels userProfile={profile} initialReel={initialReel} onBackToFeed={goBackStep} onOpenUserProfile={(uid: any) => { setActiveTab("feed"); setViewedProfile(uid); }} /></ZukaErrorBoundary></div>)}
           {activeTab === "notifications" && <NotificationsView userProfile={profile} onOpenTab={(tab) => setActiveTab(tab)} onOpenUserProfile={openAnyProfile} />}
           {activeTab === "marketplace" && (
           <ZukaErrorBoundary name="Marketplace"><Marketplace userProfile={profile} onOpenUserProfile={openAnyProfile}
@@ -141,12 +141,12 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
             }}
           /></ZukaErrorBoundary>
         )}
-        {activeTab === "saved" && <SavedItems currentUserId={profile?.id} onBack={() => setActiveTab("menu")} />}
-        {activeTab === "groups" && <ZukaGroups currentUser={profile} onBack={() => setActiveTab("menu")} />}
-        {activeTab === "pages" && <ZukaPages currentUser={profile} onBack={() => setActiveTab("menu")} />}
-              {activeTab === "search" && <GlobalSearch currentUser={profile} onBack={() => setActiveTab("feed")} onOpenMessenger={(person: any) => { if (person) setChatTarget(person); setActiveTab("messenger"); }} onOpenReel={(r: any) => setInitialReel(r)} onOpenTab={(t: string) => setActiveTab(t)} />}
-              {activeTab === "foundations" && <ZukaFoundations profile={profile} initialId={new URLSearchParams(window.location.search).get("foundation")} onClose={() => setActiveTab("menu")} />}
-      {activeTab === "events" && <ZukaEvents currentUser={profile} onBack={() => setActiveTab("menu")} />}
+        {activeTab === "saved" && <SavedItems currentUserId={profile?.id} onBack={goBackStep} />}
+        {activeTab === "groups" && <ZukaGroups currentUser={profile} onBack={goBackStep} />}
+        {activeTab === "pages" && <ZukaPages currentUser={profile} onBack={goBackStep} />}
+              {activeTab === "search" && <GlobalSearch currentUser={profile} onBack={goBackStep} onOpenMessenger={(person: any) => { if (person) setChatTarget(person); setActiveTab("messenger"); }} onOpenReel={(r: any) => setInitialReel(r)} onOpenTab={(t: string) => setActiveTab(t)} />}
+              {activeTab === "foundations" && <ZukaFoundations profile={profile} initialId={new URLSearchParams(window.location.search).get("foundation")} onClose={goBackStep} />}
+      {activeTab === "events" && <ZukaEvents currentUser={profile} onBack={goBackStep} />}
         </Suspense>
       </main>
 
