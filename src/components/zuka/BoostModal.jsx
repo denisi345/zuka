@@ -51,6 +51,10 @@ export default function BoostModal({ targetType = 'post', targetId, currentUserI
       const isCard = !/M-Pesa|Mixx|Airtel|HaloPesa|T-Pesa|AzamPesa/i.test(provider);
       const { data: fw, error: fwErr } = await supabase.functions.invoke('gift-stk-push', { body: { reqId: reqRow?.id, payType: `ZUKA AI Boost (${goal})`, amount, currency, provider, phone: account.trim(), isCard } });
       if (fwErr) throw fwErr;
+      const until = new Date(Date.now() + Number(days || 1) * 86400000).toISOString();
+      const tbl = targetType === 'reel' ? 'reels' : 'posts';
+      if (reqRow?.id) await supabase.from('payment_requests').update({ status: 'approved' }).eq('id', reqRow.id);
+      if (targetId) await supabase.from(tbl).update({ is_boosted: true, boosted_until: until, boost_location: location, boost_age_group: ageGroup, boost_goal: goal, boost_daily_budget: unit }).eq('id', targetId);
       if (fw?.checkoutUrl) { window.location.href = fw.checkoutUrl; return; }
       setSubmitted(true);
     } catch (_) {} finally { setSubmitting(false); }
