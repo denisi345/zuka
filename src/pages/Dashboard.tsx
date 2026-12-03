@@ -111,7 +111,7 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
             <ZukaErrorBoundary name="Profile"><Profile
               currentUser={profile}
               targetProfile={viewedProfile}
-              onBack={() => setActiveTab("feed")}
+              onBack={() => setActiveTab("menu")}
               onOpenMessenger={(person) => {
                 if (person) setChatTarget(person);
                 setActiveTab("messenger");
@@ -137,12 +137,12 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
             }}
           /></ZukaErrorBoundary>
         )}
-        {activeTab === "saved" && <SavedItems currentUserId={profile?.id} onBack={() => setActiveTab("feed")} />}
-        {activeTab === "groups" && <ZukaGroups currentUser={profile} onBack={() => setActiveTab("feed")} />}
-        {activeTab === "pages" && <ZukaPages currentUser={profile} onBack={() => setActiveTab("feed")} />}
+        {activeTab === "saved" && <SavedItems currentUserId={profile?.id} onBack={() => setActiveTab("menu")} />}
+        {activeTab === "groups" && <ZukaGroups currentUser={profile} onBack={() => setActiveTab("menu")} />}
+        {activeTab === "pages" && <ZukaPages currentUser={profile} onBack={() => setActiveTab("menu")} />}
               {activeTab === "search" && <GlobalSearch currentUser={profile} onBack={() => setActiveTab("feed")} onOpenMessenger={(person: any) => { if (person) setChatTarget(person); setActiveTab("messenger"); }} onOpenReel={(r: any) => setInitialReel(r)} onOpenTab={(t: string) => setActiveTab(t)} />}
-              {activeTab === "foundations" && <ZukaFoundations profile={profile} initialId={new URLSearchParams(window.location.search).get("foundation")} onClose={() => setActiveTab("feed")} />}
-      {activeTab === "events" && <ZukaEvents currentUser={profile} onBack={() => setActiveTab("feed")} />}
+              {activeTab === "foundations" && <ZukaFoundations profile={profile} initialId={new URLSearchParams(window.location.search).get("foundation")} onClose={() => setActiveTab("menu")} />}
+      {activeTab === "events" && <ZukaEvents currentUser={profile} onBack={() => setActiveTab("menu")} />}
         </Suspense>
       </main>
 
