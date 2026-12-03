@@ -80,7 +80,7 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
         onOpenMenu={() => setMenuOpen(!menuOpen)}
       />
 
-      <ZukaBackNav activeTab={activeTab} menuOpen={menuOpen} initialReel={!!initialReel} onBack={()=>{if(initialReel)setInitialReel(null);else if(menuOpen)setMenuOpen(false);else setActiveTab("feed")}}/>{menuOpen && (
+      <ZukaBackNav activeTab={activeTab} menuOpen={menuOpen} initialReel={!!initialReel} onBack={()=>{if(initialReel)setInitialReel(null);else if(menuOpen)setMenuOpen(false);else if(["saved","groups","pages","foundations","events"].includes(activeTab))setActiveTab("menu");else setActiveTab("feed")}}/>{menuOpen && (
     <FacebookMenu
       profile={profile}
       onClose={() => setMenuOpen(false)}
