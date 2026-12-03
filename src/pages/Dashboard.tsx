@@ -28,7 +28,11 @@ const Dashboard = (props: any) => {
   const profile = localProfile || storeProfile;
   React.useEffect(() => { if (!storeProfile?.id) return; import("@/integrations/supabase/client").then(({ supabase }) => { supabase.from("profiles").select("*").eq("id", storeProfile.id).maybeSingle().then(({ data }) => { if (data) setLocalProfile(data); }); }); }, [storeProfile?.id]);
   const [incomingCall, setIncomingCall] = useState<any>(null);
-  const [activeTab, setActiveTab] = useState(() => new URLSearchParams(window.location.search).get("foundation") ? "foundations" : "feed"); (window as any).__ZUKA_SET_TAB__ = setActiveTab;
+  const [activeTab, _setActiveTab] = useState(() => new URLSearchParams(window.location.search).get("foundation") ? "foundations" : "feed");
+  const [tabHistory, setTabHistory] = useState<string[]>([]);
+  const setActiveTab = (next: any) => _setActiveTab((prev) => { const t = typeof next === "function" ? next(prev) : next; if (t && t !== prev) setTabHistory((x) => [...x.slice(-15), prev]); return t; });
+  const goBackStep = () => { if (initialReel) return setInitialReel(null); if (menuOpen) return setMenuOpen(false); if (viewedProfile) setViewedProfile(null); setTabHistory((x) => { if (x.length) { _setActiveTab(x[x.length - 1]); return x.slice(0, -1); } _setActiveTab("feed"); return []; }); };
+  (window as any).__ZUKA_SET_TAB__ = setActiveTab;
   const [menuOpen, setMenuOpen] = useState(false);
   const [chatTarget, setChatTarget] = useState(null);
   const [viewedProfile, setViewedProfile] = useState(null);
