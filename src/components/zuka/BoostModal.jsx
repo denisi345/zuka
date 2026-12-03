@@ -25,7 +25,8 @@ export default function BoostModal({ targetType = 'post', targetId, currentUserI
   const [currency, setCurrency] = useState('USD');
   const [days, setDays] = useState(3);
   const [goal, setGoal] = useState('Reach & Engagement');
-  const [audience, setAudience] = useState('AI Advantage+ (Tanzania & Global)');
+  const [location, setLocation] = useState('Tanzania (All Regions)');
+  const [ageGroup, setAgeGroup] = useState('18 - 65+ (All)');
   const [provider, setProvider] = useState('M-Pesa');
   const [account, setAccount] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -46,7 +47,7 @@ export default function BoostModal({ targetType = 'post', targetId, currentUserI
     if (!currentUserId || !account.trim() || submitting) return;
     setSubmitting(true);
     try {
-      const { data: reqRow } = await supabase.from('payment_requests').insert({ user_id: currentUserId, request_type: 'boost', target_type: targetType, target_id: String(targetId || ''), duration_days: Number(days), amount, currency, payment_provider: provider, payer_account: account.trim() }).select('id').single();
+      const { data: reqRow } = await supabase.from('payment_requests').insert({ user_id: currentUserId, request_type: 'boost', target_type: targetType, target_id: String(targetId || ''), duration_days: Number(days), amount, currency, payment_provider: provider, payer_account: account.trim(), boost_location: location, boost_age_group: ageGroup, boost_goal: goal, boost_daily_budget: unit }).select('id').single();
       const isCard = !/M-Pesa|Mixx|Airtel|HaloPesa|T-Pesa|AzamPesa/i.test(provider);
       const { data: fw, error: fwErr } = await supabase.functions.invoke('gift-stk-push', { body: { reqId: reqRow?.id, payType: `ZUKA AI Boost (${goal})`, amount, currency, provider, phone: account.trim(), isCard } });
       if (fwErr) throw fwErr;
@@ -71,7 +72,12 @@ export default function BoostModal({ targetType = 'post', targetId, currentUserI
           </div>
         ) : (
           <><div style={{ backgroundColor: '#F0F7FF', border: '1px solid #BFDBFE', borderRadius: '10px', padding: '10px', marginBottom: '10px', fontSize: '12px' }}><div style={{ fontWeight: 700, color: '#1877F2', marginBottom: '4px' }}>✨ ZUKA Ads AI (Advantage+)</div><div>Est. Reach: <b>{(days * 1850).toLocaleString()} – {(days * 4200).toLocaleString()} people</b> • Auto-Review: <b>Active</b></div></div><form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <div style={{ display: 'flex', gap: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                <select value={goal} onChange={(e) => setGoal(e.target.value)} style={{ padding: '9px', borderRadius: '10px', border: '1px solid #CCD0D5', fontSize: '13px' }}>{['Reach & Engagement','Profile Visits','WhatsApp / Messages','Store Sales'].map((g) => <option key={g} value={g}>{g}</option>)}</select>
+                <select value={ageGroup} onChange={(e) => setAgeGroup(e.target.value)} style={{ padding: '9px', borderRadius: '10px', border: '1px solid #CCD0D5', fontSize: '13px' }}>{['18 - 65+ (All)','18 - 24 (Youth)','25 - 34 (Young Adults)','35 - 54 (Professionals)'].map((a) => <option key={a} value={a}>{a}</option>)}</select>
+              </div>
+              <select value={location} onChange={(e) => setLocation(e.target.value)} style={{ padding: '9px', borderRadius: '10px', border: '1px solid #CCD0D5', fontSize: '13px' }}>{['Tanzania (All Regions)','Dar es Salaam','Kilimanjaro / Moshi','Arusha','Mwanza','Dodoma','Zanzibar','East Africa (TZ, KE, UG)','Global (Worldwide)'].map((l) => <option key={l} value={l}>{l}</option>)}</select>
+              <div style={{ display: 'flex', gap: '8px' }}>
               <select value={currency} onChange={(e) => setCurrency(e.target.value)} style={{ flex: 1, padding: '10px', borderRadius: '10px', border: '1px solid #CCD0D5', fontSize: '14px', fontWeight: 700 }}>{Object.keys(FX).map((c) => <option key={c} value={c}>{c}</option>)}</select>
               <select value={days} onChange={(e) => setDays(Number(e.target.value))} style={{ flex: 1, padding: '10px', borderRadius: '10px', border: '1px solid #CCD0D5', fontSize: '14px', fontWeight: 600 }}>{new Array(1, 3, 7, 14, 30).map((d) => <option key={d} value={d}>{d} {d === 1 ? 'Day' : 'Days'}</option>)}</select>
             </div>
