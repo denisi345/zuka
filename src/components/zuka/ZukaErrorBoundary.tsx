@@ -8,7 +8,7 @@ export class ZukaErrorBoundary extends React.Component<Props, State> {
   constructor(props: Props) { super(props); this.state = { hasError: false, errorMsg: "" }; }
   static getDerivedStateFromError(error: Error): State { return { hasError: true, errorMsg: error?.message || "Unexpected error" }; }
   componentDidCatch(error: Error) {
-    try {
+    if (/dynamically imported module|Loading chunk|Importing a module script failed/i.test(error?.message || "") && !sessionStorage.getItem("zuka_reload")) { sessionStorage.setItem("zuka_reload", "1"); window.location.reload(); return; } try {
       const logs = JSON.parse(localStorage.getItem("zuka_flytrap_logs") || "[]");
       logs.unshift({ module: this.props.name, error: error?.message || "Unknown", time: new Date().toISOString() });
       localStorage.setItem("zuka_flytrap_logs", JSON.stringify(logs.slice(0, 30)));
