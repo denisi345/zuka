@@ -218,7 +218,7 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
                 </button>
               )}
             </div>
-            <div style={{ fontSize: '12px', color: '#65676B', marginTop: '1px' }}>{fCount > 0 && <>{fCount >= 1000 ? (fCount/1000).toFixed(1).replace(/\.0$/,"") + "K" : fCount} followers • </>}{formatTimeAgo(post.created_at)} · {parsedAudio ? <span onClick={() => setAudioSheetOpen(true)} style={{ color: "#050505", fontWeight: 600, cursor: "pointer" }}>🎵 {parsedAudio.title} · </span> : null}🌐</div>
+            <div style={{ fontSize: '12px', color: '#65676B', marginTop: '1px' }}>{fCount > 0 && <>{fCount >= 1000 ? (fCount/1000).toFixed(1).replace(/\.0$/,"") + "K" : fCount} followers • </>}{post.is_boosted ? <span style={{ fontWeight: 600 }}>Sponsored{post.boost_location && post.boost_location !== 'All' ? ` • ${post.boost_location}` : ''}</span> : formatTimeAgo(post.created_at)} · {parsedAudio ? <span onClick={() => setAudioSheetOpen(true)} style={{ color: "#050505", fontWeight: 600, cursor: "pointer" }}>🎵 {parsedAudio.title} · </span> : null}🌐</div>
           </div>
         </div>
 
