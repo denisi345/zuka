@@ -1,3 +1,4 @@
+import { ZukaErrorBoundary } from "./ZukaErrorBoundary";
 import ZukaVoicePlayer from "./ZukaVoicePlayer";
 import { uploadToR2 } from "../../lib/r2Upload";
 import { Square, Mic } from "lucide-react";
@@ -650,7 +651,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
       )}
 
       {viewersReel && (<div onClick={() => setViewersReel(null)} style={{ position: 'fixed', inset: 0, zIndex: 13600, backgroundColor: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}><div onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: '500px', maxHeight: '70vh', backgroundColor: '#FFF', borderTopLeftRadius: '16px', borderTopRightRadius: '16px', padding: '14px 16px', overflowY: 'auto' }}><div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontWeight: 700 }}><span>Views ({formatCount(viewersReel.views || 0)})</span><button type="button" onClick={() => setViewersReel(null)} style={{ border: 'none', background: '#E4E6EB', borderRadius: '50%', width: '28px', height: '28px' }}>✕</button></div>{reelViewersList.length === 0 ? <p style={{ color: '#65676B', fontSize: '14px' }}>{formatCount(viewersReel.views || 0)} views</p> : reelViewersList.map((u) => (<div key={u.id} onClick={() => { setViewersReel(null); openCreatorProfile && openCreatorProfile(u.id); }} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 0', cursor: 'pointer' }}><img src={u.avatar_url || 'https://ui-avatars.com' + encodeURIComponent(u.full_name || 'Member')} alt="" style={{ width: '38px', height: '38px', borderRadius: '50%', objectFit: 'cover' }} /><span style={{ fontWeight: 600 }}>{u.full_name || u.username || 'Member'}</span></div>))}</div></div>)}
-      {activeCommentReel && (
+      <ZukaErrorBoundary name="ReelsInteractions">{activeCommentReel && (
         <div onClick={() => setCommentReelId(null)} style={{ position: 'fixed', inset: 0, zIndex: 10000, backgroundColor: 'rgba(0,0,0,0.55)', display: 'flex', alignItems: 'flex-end' }}>
           <div onClick={(e) => e.stopPropagation()} style={{ width: '100%', height: '65dvh', backgroundColor: '#FFF', borderTopLeftRadius: '16px', borderTopRightRadius: '16px', display: 'flex', flexDirection: 'column' }}>
             <div style={{ padding: '12px 16px', borderBottom: '1px solid #E4E6EB', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -797,6 +798,6 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
         </div>
       )}
     {boostReelId && <BoostModal targetType="reel" targetId={boostReelId} currentUserId={userProfile?.id} onClose={() => setBoostReelId(null)} />}
-    </div>
+    </ZukaErrorBoundary></div>
   );
 }
