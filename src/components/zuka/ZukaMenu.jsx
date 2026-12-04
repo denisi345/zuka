@@ -9,7 +9,7 @@ import BoostModal from './BoostModal';
 import { TrendingUp } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
-export default function FacebookMenu({ profile, onClose, onNavigateTab, onOpenProfile, onOpenAI, onLogout }) {
+export default function ZukaMenu({ profile, onClose, onNavigateTab, onOpenProfile, onOpenAI, onLogout }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => document.body.style.filter === 'invert(0.92) hue-rotate(180deg)');

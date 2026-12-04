@@ -8,7 +8,7 @@ const ZukaPages = lazy(() => import("@/components/zuka/ZukaPages"));
 const ZukaGroups = lazy(() => import("@/components/zuka/ZukaGroups"));
 const SavedItems = lazy(() => import("@/components/zuka/SavedItems"));
 const ZukaCallModal = lazy(() => import("@/components/zuka/ZukaCallModal"));
-const FacebookMenu = lazy(() => import("@/components/zuka/FacebookMenu"));
+const ZukaMenu = lazy(() => import("@/components/zuka/ZukaMenu"));
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import { useAuthStore } from "@/stores/authStore";
 import { supabase } from "@/integrations/supabase/client";
@@ -85,7 +85,7 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
       />
 
       <ZukaBackNav activeTab={activeTab} menuOpen={menuOpen} initialReel={!!initialReel} onBack={goBackStep}/>{menuOpen && (
-    <FacebookMenu
+    <ZukaMenu
       profile={profile}
       onClose={() => setMenuOpen(false)}
       onNavigateTab={(tab) => setActiveTab(tab)}
