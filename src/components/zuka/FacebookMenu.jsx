@@ -13,6 +13,8 @@ export default function FacebookMenu({ profile, onClose, onNavigateTab, onOpenPr
   const [helpOpen, setHelpOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => document.body.style.filter === 'invert(0.92) hue-rotate(180deg)');
   const [infoNotice, setInfoNotice] = useState('');
+  const [inviteCopied, setInviteCopied] = useState(false);
+  const inviteUrl = `${typeof window !== "undefined" ? window.location.origin : ""}/?ref=${profile?.id || ""}`;
   const [blueTickOpen, setBlueTickOpen] = useState(false);
   const [walletOpen, setWalletOpen] = useState(false);
   const [boostTarget, setBoostTarget] = useState(null);
@@ -77,6 +79,7 @@ export default function FacebookMenu({ profile, onClose, onNavigateTab, onOpenPr
           </div>
         </button>
 
+        <div style={{ backgroundColor: "#FFFFFF", borderRadius: "12px", padding: "12px", border: "1px solid #E4E6EB", marginBottom: "14px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}><div><div style={{ fontWeight: 800, fontSize: "14px", color: "#050505" }}>Invite Friends & Creators</div><div style={{ fontSize: "12px", color: "#65676B" }}>Share your ZUKA link & grow together</div></div><div style={{ display: "flex", gap: "6px", flexShrink: 0 }}><a href={`https://wa.me${encodeURIComponent("Jiunge nami kwenye ZUKA! " + inviteUrl)}`} target="_blank" rel="noreferrer" style={{ backgroundColor: "#25D366", color: "#FFFFFF", borderRadius: "8px", padding: "7px 11px", fontSize: "12px", fontWeight: 700, textDecoration: "none" }}>WhatsApp</a><button type="button" onClick={() => { navigator.clipboard?.writeText(inviteUrl); setInviteCopied(true); setTimeout(() => setInviteCopied(false), 2000); }} style={{ backgroundColor: "#E7F3FF", color: "#1877F2", border: "none", borderRadius: "8px", padding: "7px 11px", fontSize: "12px", fontWeight: 700, cursor: "pointer" }}>{inviteCopied ? "Copied!" : "Copy"}</button></div></div>
         <div style={{ fontSize: '14px', fontWeight: 700, color: '#65676B', marginBottom: '8px', paddingLeft: '2px' }}>All shortcuts</div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '16px' }}>
           {shortcuts.map((s) => (
