@@ -278,7 +278,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
           <div ref={bottomRef} />
         </div>
 
-        <form onSubmit={(e) => { e.preventDefault(); sendTextOrThumbs(); }} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', borderTop: '1px solid #E4E6EB', backgroundColor: '#FFFFFF', flexShrink: 0, padding: '6px 10px', boxSizing: 'border-box' }}>
+        <form onSubmit={(e) => { e.preventDefault(); sendTextOrThumbs(); }} style={{ display: 'flex', alignItems: 'center', gap: '8px', borderTop: '1px solid #E4E6EB', backgroundColor: '#FFFFFF', flexShrink: 0, padding: '6px 10px', boxSizing: 'border-box' }}>
           <input ref={fileRef} type="file" accept="image/*" onChange={handleImagePick} style={{ display: 'none' }} />
           <button type="button" onClick={() => fileRef.current?.click()} style={{ background: 'none', border: 'none', color: '#0084FF', padding: '4px', cursor: 'pointer' }}>
             <ImageIcon size={22} />
@@ -286,7 +286,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
           <button type="button" onClick={() => { setCallBanner('Voice message ready'); setTimeout(() => setCallBanner(''), 1800); }} style={{ background: 'none', border: 'none', color: '#0084FF', padding: '4px', cursor: 'pointer' }}>
             <Mic size={22} />
           </button>
-          <div style={{ flex: 1, display: 'flex', alignItems: 'center', backgroundColor: '#F0F2F5', borderRadius: '20px', padding: '0 10px 0 14px', minHeight: '38px', maxHeight: '110px', padding: '6px 10px 6px 14px', minWidth: 0 }}>
+          <div style={{ flex: 1, display: 'flex', alignItems: 'center', backgroundColor: '#F0F2F5', borderRadius: '20px', minHeight: '38px', maxHeight: '110px', padding: '6px 10px 6px 14px', minWidth: 0 }}>
             <textarea rows={1} value={text} onChange={(e) => { setText(e.target.value); e.target.style.height = "auto"; e.target.style.height = Math.min(e.target.scrollHeight, 96) + "px"; }} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendTextOrThumbs(); e.target.style.height = "auto"; } }} placeholder="Message" style={{ flex: 1, minWidth: 0, width: "100%", border: "none", background: "transparent", fontSize: "15px", lineHeight: "1.35", outline: "none", color: "#050505", resize: "none", maxHeight: "96px", overflowY: "auto", fontFamily: "inherit", padding: 0 }} />
             <button type="button" onClick={() => setText((prev) => `${prev}😊`)} style={{ background: 'none', border: 'none', color: '#0084FF', padding: '2px', cursor: 'pointer', display: 'flex' }}>
               <Smile size={20} />
