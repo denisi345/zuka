@@ -28,7 +28,7 @@ export async function uploadToR2(rawFile, folder = "uploads", onProgress) {
   }
   const init = await (await fetch("/api/upload?action=mpu-create", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ filename: file.name, contentType: file.type, folder }) })).json();
   const cs = 10 * 1024 * 1024, tot = Math.ceil(file.size / cs), parts = [];
-  for (let i = 0; i < tot; i++) { const b = await file.slice(i * cs, (i + 1) * cs).arrayBuffer(); parts.push(await (await fetch(`/api/upload?action=mpu-part&uploadId=${encodeURIComponent(init.uploadId)}&key=${encodeURIComponent(init.key)}&partNumber=${i + 1}`, { method: "POST", body: b })).json()); if (onProgress) onProgress(Math.round(((i + 1) / tot) * 95)); }
+  let idx = 0, cnt = 0; const w = async () => { while (idx < tot) { const i = idx++; const b = await file.slice(i * cs, (i + 1) * cs).arrayBuffer(); parts[i] = await (await fetch(`/api/upload?action=mpu-part&uploadId=${encodeURIComponent(init.uploadId)}&key=${encodeURIComponent(init.key)}&partNumber=${i + 1}`, { method: "POST", body: b })).json(); if (onProgress) onProgress(Math.round((++cnt / tot) * 95)); } }; await Promise.all([w(), w(), w()]);
   const done = await (await fetch("/api/upload?action=mpu-complete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ uploadId: init.uploadId, key: init.key, parts }) })).json();
   if (onProgress) onProgress(100); return done.url;
 }
