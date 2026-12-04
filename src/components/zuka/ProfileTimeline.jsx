@@ -114,7 +114,7 @@ export default function ProfileTimeline({ profile, isOwnProfile }) {
               )}
               {profile.is_verified && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#1877F2', fontWeight: 600 }}>
-                  <ShieldCheck size={17} /> <span>Verified ZUKA Account</span>
+                  <ZukaBadge size={17} /> <span>Verified ZUKA Account</span>
                 </div>
               )}
             </div>
