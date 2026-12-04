@@ -4,7 +4,7 @@ import { Bell, Heart, MessageCircle, UserPlus, CheckCheck } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
 export default function Notifications({ currentUser, onClearUnread }) {
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState(() => { try { const s = JSON.parse(localStorage.getItem("zuka_notifs_cache") || "[]"); return Array.isArray(s) ? s : []; } catch { return []; } });
   const [perm, setPerm] = useState(typeof Notification !== 'undefined' ? Notification.permission : 'default');
 
   useEffect(() => {
@@ -39,7 +39,7 @@ export default function Notifications({ currentUser, onClearUnread }) {
         .eq('user_id', currentUser.id)
         .order('created_at', { ascending: false })
         .limit(40);
-      if (Array.isArray(data)) setItems(data);
+      if (Array.isArray(data)) { setItems(data); try { localStorage.setItem("zuka_notifs_cache", JSON.stringify(data.slice(0, 25))); } catch {} }
     } catch (_) {}
   }
 
