@@ -1,3 +1,4 @@
+import { isGateOpen } from "../../lib/gatekeeper";
 import { uploadToR2 } from "../../lib/r2Upload";
 import { createPortal } from "react-dom";
 import ZukaCallModal from "./ZukaCallModal";
@@ -17,6 +18,7 @@ const ZUKA_AI_PEER = {
 };
 
 export default function Messenger({ currentUser, initialPeer, onOpenUserProfile }) {
+  if (!isGateOpen("messenger_enabled")) return <div style={{ padding: 24, textAlign: "center", color: "#65676B" }}>ZUKA Messenger imesimamishwa kwa muda na CEO.</div>;
   const [peers, setPeers] = useState([]);
   const [activePeer, setActivePeer] = useState(initialPeer || null);
   useEffect(() => {
