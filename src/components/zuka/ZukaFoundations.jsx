@@ -1,3 +1,5 @@
+import { isGateOpen } from "../../lib/gatekeeper";
+import { safeAmount, safeText } from "../../utils/guards";
 import React, { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { uploadToR2 } from "../../lib/r2Upload";
@@ -33,10 +35,13 @@ export default function ZukaFoundations({ profile, onClose, initialId }) {
 
   const create = async (e) => {
     e.preventDefault();
-    if (!f.title || !f.goal || !profile?.id || busy) return;
+    if (!isGateOpen("foundations_enabled")) return;
+    const cleanTitle = safeText(f.title);
+    const cleanGoal = safeAmount(f.goal);
+    if (!cleanTitle || cleanGoal <= 0 || !profile?.id || busy) return;
     setBusy(true);
     let imgUrl = f.file ? await uploadFoundationImg(f.file) : "";
-    const { data: created, error } = await supabase.from("zuka_foundations").insert({ user_id: profile.id, title: f.title, description: f.desc, goal_amount: Number(f.goal), image_url: imgUrl || null, whatsapp_phone: profile.phone || "" }).select().single();
+    const { data: created, error } = await supabase.from("zuka_foundations").insert({ user_id: profile.id, title: cleanTitle, description: safeText(f.desc), goal_amount: cleanGoal, image_url: imgUrl || null, whatsapp_phone: profile.phone || "" }).select().single();
     if (!error && created && f.shareFeed) await postToFeed(created);
     setF({ title: "", desc: "", goal: "", file: null, preview: "", shareFeed: true });
     setOpen(false); setBusy(false); load();
