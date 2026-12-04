@@ -1,3 +1,4 @@
+import { isGateOpen } from "./lib/gatekeeper";
 import { enablePushNotifications } from "./lib/pushNotifications";
 import React from "react";
 
@@ -73,7 +74,7 @@ const AppInitializer = () => {
   return null;
 };
 
-class RootGuard extends React.Component<any, { err: string | null }> { constructor(p: any) { super(p); this.state = { err: null }; } static getDerivedStateFromError(e: any) { return { err: String(e?.message || e) }; } render() { return this.state.err ? <div style={{ padding: 20, background: "#F0F2F5", color: "#050505", minHeight: "100vh" }}><button onClick={() => { window.location.href = "/dashboard"; }}>← Back</button><p>{this.state.err}</p></div> : this.props.children; } }
+class RootGuard extends React.Component<any, { err: string | null }> { constructor(p: any) { super(p); this.state = { err: null }; } static getDerivedStateFromError(e: any) { return { err: String(e?.message || e) }; } render() { if (isGateOpen("maintenance_mode")) return <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "#F0F2F5", color: "#050505", padding: 24, textAlign: "center" }}><h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 8 }}>ZUKA Maintenance Mode</h1><p style={{ color: "#65676B", maxWidth: 360, marginBottom: 16 }}>ZUKA ipo kwenye matengenezo mafupi ya kuboresha huduma. Tutarejea hivi punde.</p><button onClick={() => window.location.reload()} style={{ background: "#1877F2", color: "#fff", border: "none", borderRadius: 10, padding: "10px 20px", fontWeight: 700, cursor: "pointer" }}>Jaribu Tena</button></div>; return this.state.err ? <div style={{ padding: 20, background: "#F0F2F5", color: "#050505", minHeight: "100vh" }}><button onClick={() => { window.location.href = "/dashboard"; }}>← Back</button><p>{this.state.err}</p></div> : this.props.children; } }
 const FriendRoute = () => { const { friendId } = useParams(); return <Dashboard initialFriendId={friendId} />; };
 const App = () => (
   <QueryClientProvider client={queryClient}>
