@@ -1,3 +1,4 @@
+import { isGateOpen } from "../../lib/gatekeeper";
 import { uploadToR2 } from "../../lib/r2Upload";
 import ZukaBadge from './ZukaBadge';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
@@ -62,6 +63,7 @@ const BG_PRESETS = [
 export default function Stories({
   userProfile, stories: propStories, onUploadStory, onDeleteStory
 }) {
+  if (!isGateOpen("stories_enabled")) return null;
   const [stories, setStories] = useState([]);
   const [viewedIds, setViewedIds] = useState(() => new Set());
   const [mutedUsers, setMutedUsers] = useState(() => new Set());
