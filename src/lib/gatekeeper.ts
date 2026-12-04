@@ -7,6 +7,7 @@ const DEFAULTS: Record<string, boolean> = {
   gifts_enabled: true,
   reels_enabled: true,
   stories_enabled: true,
+  invites_enabled: true,
   messenger_enabled: true,
   ads_boost: true,
   maintenance_mode: false,
