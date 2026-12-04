@@ -5,6 +5,9 @@ export const DEFAULT_GATES: Record<string, boolean> = {
   marketplace_enabled: true,
   profile_view: true,
   ads_boost: true,
+  foundations_enabled: true,
+  messenger_enabled: true,
+  gifts_enabled: true,
 };
 
 export function isGateOpen(gate: string): boolean {
