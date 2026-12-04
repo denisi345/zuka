@@ -6,10 +6,12 @@ Deno.serve(async (req) => {
     const { payoutId, userId, amount, currency, provider, account, holder } = await req.json();
     const u = Deno.env.get("SUPABASE_URL")!;
     const k = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const flw = Deno.env.get("FLW_SECRET_KEY")!;
+    const flw = Deno.env.get("FLW_SECRET_KEY") || Deno.env.get("FLUTTERWAVE_SECRET_KEY");
+    if (!flw) return new Response(JSON.stringify({ error: "Missing FLUTTERWAVE_SECRET_KEY" }), { status: 400, headers: CORS });
     const h = { apikey: k, Authorization: "Bearer " + k, "Content-Type": "application/json" };
     const code = BANK_MAP[provider] || "MPS";
     const cleanAcc = String(account || "").replace(/\s+/g, "").replace(/^\+/, "");
+    if (!cleanAcc || !amount || Number(amount) <= 0) return new Response(JSON.stringify({ error: "Invalid payout details" }), { status: 400, headers: CORS });
     const res = await fetch("https://flutterwave.com", { method: "POST", headers: { Authorization: "Bearer " + flw, "Content-Type": "application/json" }, body: JSON.stringify({ account_bank: code, account_number: cleanAcc, amount: Number(amount), currency: currency || "TZS", narration: "ZUKA Creator Payout", reference: "zuka_out_" + (payoutId || Date.now()), beneficiary_name: holder || "ZUKA Creator" }) });
     const data = await res.json();
     const ok = data?.status === "success";
