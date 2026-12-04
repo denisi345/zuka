@@ -264,7 +264,7 @@ export default function Stories({
     try {
       let mediaUrl = null;
       let mediaType = createMode === 'text' ? 'text' : 'image';
-      let uploadedAudioUrl = ""; if (draftAudioFile) { try { uploadedAudioUrl = await uploadToR2(draftAudioFile, "stories-audio"); } catch (_) {} if (!uploadedAudioUrl) { const aExt = (draftAudioFile.name.split(".").pop() || "mp3").toLowerCase(); const aPath = `${user.id}/story_audio_${Date.now()}.${aExt}`; const { error: aErr } = await supabase.storage.from("stories").upload(aPath, draftAudioFile, { upsert: true }); if (!aErr) { const { data: aPub } = supabase.storage.from("stories").getPublicUrl(aPath); uploadedAudioUrl = aPub?.publicUrl || ""; } } } if (draftFile && createMode === 'media') {
+      let uploadedAudioUrl = ""; if (draftAudioFile) { try { uploadedAudioUrl = await uploadToR2(draftAudioFile, "stories-audio"); } catch (_) {} if (!uploadedAudioUrl) { const aExt = (draftAudioFile.name.split(".").pop() || "mp3").toLowerCase(); const aPath = `${user.id}/story_audio_${Date.now()}.${aExt}`; const { error: aErr } = await supabase.storage.from("stories").upload(aPath, draftAudioFile, { upsert: true }); if (!aErr) { const { data: aPub } = supabase.storage.from("stories").getPublicUrl(aPath); uploadedAudioUrl = aPub?.publicUrl || ""; } } } if (draftFile && createMode === 'media') { let mediaUrl = r2Media;
         const ext = (draftFile.name.split('.').pop() || 'jpg').toLowerCase();
         const path = `${user.id}/story_${Date.now()}.${ext}`;
         const { error: upErr } = await supabase.storage
