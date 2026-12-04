@@ -56,7 +56,7 @@ const ProtectedRoute = ({ children, path }: { children: JSX.Element, path: strin
 const queryClient = new QueryClient();
 
 // Global state initialization 
-const AppInitializer = () => { try { const r = new URLSearchParams(window.location.search).get("ref"); if (r) localStorage.setItem("zuka_ref", r); } catch {}
+const AppInitializer = () => { try { const r = new URLSearchParams(window.location.search).get("ref"); if (r && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(r)) localStorage.setItem("zuka_ref", r); } catch {}
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const user = useAuthStore((state) => state.user);
   const refreshFriends = useFriendsStore((state) => state.refreshFriends);
@@ -65,7 +65,7 @@ const AppInitializer = () => { try { const r = new URLSearchParams(window.locati
   useEffect(() => {
     if (isAuthenticated && user) {
       console.log("🌐 [APP] User is authenticated, initializing friends data");
-      enablePushNotifications(user.id); try { const r = localStorage.getItem("zuka_ref"); if (r && r !== user.id) { localStorage.removeItem("zuka_ref"); supabase.from("follows").upsert({ follower_id: user.id, following_id: r }).then(() => {}).catch(() => {}); } } catch {}
+      enablePushNotifications(user.id); try { const r = localStorage.getItem("zuka_ref"); const isNew = user?.created_at && (Date.now() - new Date(user.created_at).getTime()) < 900000; if (isGateOpen("invites_enabled") && isNew && r && r !== user.id) { localStorage.removeItem("zuka_ref"); supabase.from("follows").upsert({ follower_id: user.id, following_id: r }).then(() => {}).catch(() => {}); } } catch {}
       refreshFriends().catch(err => {
         console.error("🌐 [APP] Failed to load initial friends data:", err);
       });
