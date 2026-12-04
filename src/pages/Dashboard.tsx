@@ -2,13 +2,13 @@ import { ZukaDiagPanel } from "@/components/zuka/ZukaDiagPanel";
 import { ZukaErrorBoundary } from "@/components/zuka/ZukaErrorBoundary";
 import GlobalSearch from "@/components/zuka/GlobalSearch";
 import ZukaBackNav from "../components/zuka/ZukaBackNav";
-import ZukaEvents from "@/components/zuka/ZukaEvents";
-import ZukaFoundations from "@/components/zuka/ZukaFoundations";
-import ZukaPages from "@/components/zuka/ZukaPages";
-import ZukaGroups from "@/components/zuka/ZukaGroups";
-import SavedItems from "@/components/zuka/SavedItems";
-import ZukaCallModal from "@/components/zuka/ZukaCallModal";
-import FacebookMenu from "@/components/zuka/FacebookMenu";
+const ZukaEvents = lazy(() => import("@/components/zuka/ZukaEvents"));
+const ZukaFoundations = lazy(() => import("@/components/zuka/ZukaFoundations"));
+const ZukaPages = lazy(() => import("@/components/zuka/ZukaPages"));
+const ZukaGroups = lazy(() => import("@/components/zuka/ZukaGroups"));
+const SavedItems = lazy(() => import("@/components/zuka/SavedItems"));
+const ZukaCallModal = lazy(() => import("@/components/zuka/ZukaCallModal"));
+const FacebookMenu = lazy(() => import("@/components/zuka/FacebookMenu"));
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import { useAuthStore } from "@/stores/authStore";
 import { supabase } from "@/integrations/supabase/client";
@@ -16,10 +16,10 @@ import Header from "@/components/zuka/Header";
 import LeftSidebar from "@/components/zuka/LeftSidebar";
 import Feed from "@/components/zuka/Feed";
 import { FriendsView, NotificationsView } from "@/components/zuka/FriendsAndNotifs";
-import Messenger from "@/components/zuka/Messenger";
-import Reels from "@/components/zuka/Reels";
-import Marketplace from "@/components/zuka/Marketplace";
-import Profile from "@/components/zuka/Profile";
+const Messenger = lazy(() => import("@/components/zuka/Messenger"));
+const Reels = lazy(() => import("@/components/zuka/Reels"));
+const Marketplace = lazy(() => import("@/components/zuka/Marketplace"));
+const Profile = lazy(() => import("@/components/zuka/Profile"));
 import RightSidebar from "@/components/zuka/RightSidebar";
 
 const Dashboard = (props: any) => {
@@ -164,4 +164,4 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
   );
 };
 
-export default Dashboard;
+export default (p: any) => <Suspense fallback={null}><Dashboard {...p} /></Suspense>;
