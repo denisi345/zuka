@@ -1,3 +1,4 @@
+import { isGateOpen } from "../../lib/gatekeeper";
 import { uploadToR2 } from "../../lib/r2Upload";
 import MarketplaceOrdersEscrow from "./MarketplaceOrdersEscrow";
 import SellerPayoutSettings from "./SellerPayoutSettings";
@@ -14,6 +15,7 @@ const CATEGORIES = [
 const CONDITIONS = ['New', 'Used - Like New', 'Used - Good', 'Used - Fair'];
 
 export default function Marketplace({ userProfile, onMessageSeller, onOpenUserProfile }) {
+  if (!isGateOpen("marketplace_enabled")) return <div style={{ padding: 24, textAlign: "center", color: "#65676B" }}>ZUKA Marketplace imesimamishwa kwa muda na CEO.</div>;
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [tableName, setTableName] = useState('marketplace_listings');
