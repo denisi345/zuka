@@ -1,3 +1,4 @@
+import { isGateOpen } from "../../lib/gatekeeper";
 import React, { useState, useEffect } from 'react';
 import { X, Sparkles, EyeOff, Eye, CheckCircle2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -59,7 +60,7 @@ export default function CreatorGiftModal({ post, currentUserId, isOwner, hideGif
     e.preventDefault();
     setErr("");
     if (!phone.trim()) { setErr(isCardOrGlobal ? "Weka Email yako ya risiti ya malipo." : "Please enter your phone number."); return; }
-    if (policy.gifts_enabled === false || !amount || Number(amount) < curr.min || sending) return;
+    if ((policy.gifts_enabled === false || (isGateOpen("gifts_enabled") === false && String(post?.id || "").startsWith("foundation:") === false)) || !amount || Number(amount) < curr.min || sending) return;
     setSending(true);
     try {
       const { data: fnData } = await supabase.functions.invoke("gift-stk-push", { body: { amount: Number(amount), currency, provider, phone: phone.trim(), isCard: isCardOrGlobal } }).catch(() => ({ data: null }));
