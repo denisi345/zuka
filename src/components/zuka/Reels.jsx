@@ -1,3 +1,4 @@
+import { isGateOpen } from "../../lib/gatekeeper";
 import { ZukaErrorBoundary } from "./ZukaErrorBoundary";
 import ZukaVoicePlayer from "./ZukaVoicePlayer";
 import { uploadToR2 } from "../../lib/r2Upload";
@@ -34,6 +35,7 @@ async function uploadFast(bucket, path, file, ms = 35000) { try { const r2 = awa
 }
 
 export default function Reels({ userProfile, onOpenUserProfile, initialReel, onBackToFeed }) {
+  if (!isGateOpen("reels_enabled")) return <div style={{ padding: 24, textAlign: "center", color: "#65676B" }}>ZUKA Reels imesimamishwa kwa muda na CEO.</div>;
   const [reels, setReels] = useState(() => { const init = initialReel || window.__ZUKA_OPEN_REEL__; return init ? [init] : []; });
   const [loading, setLoading] = useState(true);
   const [activeIdx, setActiveIdx] = useState(0);
