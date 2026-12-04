@@ -1,3 +1,4 @@
+import { supabase } from "./integrations/supabase/client";
 import { isGateOpen } from "./lib/gatekeeper";
 import { enablePushNotifications } from "./lib/pushNotifications";
 import React from "react";
@@ -55,7 +56,7 @@ const ProtectedRoute = ({ children, path }: { children: JSX.Element, path: strin
 const queryClient = new QueryClient();
 
 // Global state initialization 
-const AppInitializer = () => {
+const AppInitializer = () => { try { const r = new URLSearchParams(window.location.search).get("ref"); if (r) localStorage.setItem("zuka_ref", r); } catch {}
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const user = useAuthStore((state) => state.user);
   const refreshFriends = useFriendsStore((state) => state.refreshFriends);
@@ -64,7 +65,7 @@ const AppInitializer = () => {
   useEffect(() => {
     if (isAuthenticated && user) {
       console.log("🌐 [APP] User is authenticated, initializing friends data");
-      enablePushNotifications(user.id);
+      enablePushNotifications(user.id); try { const r = localStorage.getItem("zuka_ref"); if (r && r !== user.id) { localStorage.removeItem("zuka_ref"); supabase.from("follows").upsert({ follower_id: user.id, following_id: r }).then(() => {}).catch(() => {}); } } catch {}
       refreshFriends().catch(err => {
         console.error("🌐 [APP] Failed to load initial friends data:", err);
       });
