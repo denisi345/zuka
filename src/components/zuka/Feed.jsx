@@ -21,8 +21,10 @@ class FeedGuard extends React.Component {
   }
 }
 export default function Feed({ userProfile, onOpenProfile, onOpenUserProfile }) {
-  const [posts, setPosts] = useState([]);
-  const [stories, setStories] = useState([]);
+  const [posts, setPosts] = useState(() => { try { const s = JSON.parse(localStorage.getItem("zuka_feed_cache") || "[]"); return Array.isArray(s) ? s : []; } catch { return []; } });
+  const [stories, setStories] = useState(() => { try { const s = JSON.parse(localStorage.getItem("zuka_stories_cache") || "[]"); return Array.isArray(s) ? s : []; } catch { return []; } });
+  useEffect(() => { if (posts.length) try { localStorage.setItem("zuka_feed_cache", JSON.stringify(posts.slice(0, 20))); } catch {} }, [posts]);
+  useEffect(() => { if (stories.length) try { localStorage.setItem("zuka_stories_cache", JSON.stringify(stories.slice(0, 15))); } catch {} }, [stories]);
   const [activeProfileView, setActiveProfileView] = useState(null);
   const [profileFollowing, setProfileFollowing] = useState(false);
   const [profileTab, setProfileTab] = useState("all");
