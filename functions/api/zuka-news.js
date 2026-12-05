@@ -28,20 +28,8 @@ export async function onRequest() {
       const r = await fetch(url, { headers: { "User-Agent": ua } });
       if (!r.ok) return out;
       const xml = await r.text();
-      const entries = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 8);
-      for (let i = 0; i < entries.length; i++) {
-        const b = entries[i][1] || "";
-        const t = clean(b.match(/<title>([\s\S]*?)<\/title>/)?.at(1));
-        const d = clean(b.match(/<description>([\s\S]*?)<\/description>/)?.at(1));
-        const link = clean(b.match(/<link>([\s\S]*?)<\/link>/)?.at(1));
-        let img = (b.match(/url=["'](https?:\/\/[^"']+)["']/i)?.at(1) || "").replace(/\/240\//, "/1024/");
-        const ex = link.startsWith("http") ? await readMore(link, d) : { img: "", txt: d };
-        if (!img && ex.img) img = ex.img;
-        if (t) out.push({ id: "live-news-" + author.replace(/\s+/g, "") + "-" + i + "-" + Date.now(), user_id: null, author_name: author, author_avatar: "", is_verified: true, content: ex.txt.length > 35 ? t + "\n\n" + ex.txt : t, image_url: img, media_type: "image", created_at: nowIso });
-      }
     } catch (_) {}
     return out;
   });
-  const items = (await Promise.all(newsTasks)).flat();
-  return new Response(JSON.stringify({ ok: true, items }), { status: 200, headers });
+  return new Response(JSON.stringify({ ok: true, items: [] }), { status: 200, headers });
 }
