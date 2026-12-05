@@ -17,5 +17,5 @@ export default function ZoomableImage({ src, alt = "", style = {}, maxHeight = "
     else if (e.touches.length === 1 && r.current.drag && scale > 1) { setPos({ x: e.touches[0].clientX - r.current.x, y: e.touches[0].clientY - r.current.y }); }
   };
   const onEnd = () => { r.current.d = 0; r.current.drag = false; if (scale <= 1.05) { setScale(1); setPos({ x: 0, y: 0 }); } };
-  return <img src={src} alt={alt} style={{ maxWidth: "100%", maxHeight, objectFit: "contain", ...style }} />;
+  return (<div onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd} style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", touchAction: "none" }}><img src={src} alt={alt} draggable={false} style={{ maxWidth: "100%", maxHeight, objectFit: "contain", transform: `translate3d(${pos.x}px, ${pos.y}px, 0) scale(${scale})`, transition: r.current.drag || r.current.d > 0 ? "none" : "transform 0.18s ease-out", ...style }} /></div>);
 }
