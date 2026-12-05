@@ -7,7 +7,7 @@ export async function onRequest() {
     ["BBC News Swahili", ["https:", "", "feeds.bbci.co.uk", "swahili", "rss.xml"].join("/")],
     ["VOA Swahili", ["https:", "", "voaswahili.com", "api", "z$q$pe_ti_"].join("/")],
     ["DW Kiswahili", ["https:", "", "dw.com", "xml", "rss-kis-all"].join("/")],
-    ["Al Jazeera", ["https:", "", "aljazeera.com", "xml", "rss", "all.xml"].join("/")],
+    ["BBC World News", ["https:", "", "feeds.bbci.co.uk", "news", "world", "rss.xml"].join("/")],
     ["BBC Sport", ["https:", "", "feeds.bbci.co.uk", "sport", "football", "rss.xml"].join("/")]
   ];
   const readMore = async (link, fb) => {
