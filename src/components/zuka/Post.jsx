@@ -246,9 +246,9 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
       ) : (
         cleanText && (() => {
           const lines = cleanText.split("\n");
-          const isLong = cleanText.length > 250 || lines.length > 4;
+          const isLong = cleanText.length > 160 || lines.length > 2;
           const shortText = isLong && !textExpanded
-            ? (lines.length > 4 ? lines.slice(0, 4).join("\n") : cleanText.slice(0, 250).trimEnd())
+            ? lines.slice(0, 2).join("\n").slice(0, 160).trimEnd()
             : cleanText;
           return (
             <div style={{ padding: "4px 12px 10px", fontSize: "15px", color: "#050505", lineHeight: "1.4", whiteSpace: "pre-line", wordBreak: "break-word" }}>
