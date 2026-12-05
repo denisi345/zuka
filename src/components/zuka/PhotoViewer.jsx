@@ -1,3 +1,4 @@
+import ZoomableImage from "./ZoomableImage";
 import { downloadImageToDevice } from "./downloadMedia";
 import { formatTimeAgo } from "./timeAgo";
 import React, { useState } from 'react';
@@ -40,7 +41,7 @@ export default function PhotoViewer({ post, liked, likesCount, commentsCount, on
       )}
 
       <div onClick={onClose} style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <img src={post.image_url} alt="" onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxHeight: '78vh', objectFit: 'contain' }} />
+        <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", height: "100%" }}><ZoomableImage src={post.image_url} maxHeight="78vh" /></div>
       </div>
 
       <div style={{ position: 'relative', zIndex: 10, padding: '14px 14px 18px', background: 'linear-gradient(to top, rgba(0,0,0,0.92), rgba(0,0,0,0.55), transparent)' }}>
