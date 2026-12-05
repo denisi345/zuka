@@ -32,6 +32,6 @@ const entries=[...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,8);for(let 
     } catch (_) {}
     return out;
   });
-  const vidTask=async()=>[{id:"vid-1-"+Date.now(),user_id:null,author_name:"ZUKA Global Video",author_avatar:"",is_verified:true,content:"Incredible Nature & Wildlife Moments in 4K\n\nExperience breathtaking wildlife and scenic landscapes captured in crisp high definition.",image_url:"https://googleapis.com",media_type:"video",created_at:nowIso},{id:"vid-2-"+Date.now(),user_id:null,author_name:"ZUKA Global Video",author_avatar:"",is_verified:true,content:"Adventure & Exploration Highlights\n\nWatch stunning aerial views and outdoor adventures from around the globe.",image_url:"https://googleapis.com",media_type:"video",created_at:nowIso},{id:"vid-3-"+Date.now(),user_id:null,author_name:"ZUKA Global Video",author_avatar:"",is_verified:true,content:"Tech & Innovation Spotlight\n\nDiscover the latest breakthroughs shaping our digital future today.",image_url:"https://googleapis.com",media_type:"video",created_at:nowIso}];
+  const vidTask=(async()=>{const v=[];try{const r=await fetch(["https:","","archive.org","advancedsearch.php?q=subject:(funny+OR+comedy)+AND+mediatype:(movies)&fl[]=identifier,title,description&rows=6&page=1&output=json"].join("/"),{headers:{"User-Agent":ua}});const j=await r.json();}catch(_){}return v;})();
   return new Response(JSON.stringify({ ok: true, items: [...(await Promise.all(newsTasks)).flat(),...(await vidTask)] }), { status: 200, headers });
 }
