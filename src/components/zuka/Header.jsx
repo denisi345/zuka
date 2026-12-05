@@ -102,7 +102,7 @@ export default function Header({ activeTab, setActiveTab, onOpenMenu, unreadCoun
           return (
             <button key={item.id} type="button" onClick={() => { setBadges((b) => ({ ...b, [item.id]: 0 })); setActiveTab(item.id); if (item.id === "feed") { window.scrollTo({ top: 0, behavior: "smooth" }); window.dispatchEvent(new CustomEvent("zuka:refresh-feed")); } }} aria-label={item.label} style={{ flex: 1, position: 'relative', background: 'none', border: 'none', borderBottom: isActive ? (isReelsDark ? "3px solid #FFFFFF" : "3px solid #1877F2") : "3px solid transparent", display: 'flex', alignItems: 'center', justifyContent: 'center', color: isActive ? (isReelsDark ? "#FFFFFF" : "#1877F2") : (isReelsDark ? "#B0B3B8" : "#65676B"), cursor: 'pointer' }}>
               <Icon size={23} strokeWidth={isActive ? 2.4 : 2} />
-              {item.badge > 0 && <span style={{ position: 'absolute', top: '6px', right: '18%', backgroundColor: '#E41E3F', color: '#FFFFFF', fontSize: '10px', fontWeight: 700, borderRadius: '10px', padding: '1px 5px', lineHeight: '14px' }}>{item.badge}</span>}
+              {item.badge > 0 && <span style={{ position: 'absolute', top: '6px', right: '18%', backgroundColor: '#E41E3F', color: '#FFFFFF', fontSize: '10px', fontWeight: 700, borderRadius: '10px', padding: '1px 5px', lineHeight: '14px' }}>{item.badge > 15 ? "15+" : item.badge}</span>}
             </button>
           );
         })}
