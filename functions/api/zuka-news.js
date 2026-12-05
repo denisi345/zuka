@@ -32,5 +32,6 @@ const entries=[...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,8);for(let 
     } catch (_) {}
     return out;
   });
+  const vidTask=(async()=>{const v=[];try{const r=await fetch(["https:","","images-api.nasa.gov","search?q=earth&media_type=video"].join("/"));const j=await r.json();}catch(_){}return v;})();
   return new Response(JSON.stringify({ ok: true, items: (await Promise.all(newsTasks)).flat() }), { status: 200, headers });
 }
