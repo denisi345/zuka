@@ -32,6 +32,6 @@ const entries=[...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,8);for(let 
     } catch (_) {}
     return out;
   });
-  const vidTask=(async()=>{const v=[];try{const r=await fetch(["https:","","images-api.nasa.gov","search?q=earth&media_type=video"].join("/"));const j=await r.json();}catch(_){}return v;})();
-  return new Response(JSON.stringify({ ok: true, items: (await Promise.all(newsTasks)).flat() }), { status: 200, headers });
+  const vidTask=(async()=>{const v=[];try{const r=await fetch(["https:","","images-api.nasa.gov","search?q=earth&media_type=video"].join("/"));const j=await r.json();for(const it of(j?.collection?.items||[]).slice(0,5)){const ar=await fetch(it.href);const as=await ar.json();const mp4=as.find(u=>u.endsWith("~mobile.mp4"));if(mp4)v.push({id:"vid-"+Date.now()+"-"+v.length,user_id:null,author_name:"ZUKA Global Video",author_avatar:"",is_verified:true,content:clean(it.data[0].title)+"\n\n"+clean(it.data[0].description).slice(0,350),image_url:mp4.replace("http://","https://"),media_type:"video",created_at:nowIso});}}catch(_){}return v;})();
+  return new Response(JSON.stringify({ ok: true, items: [...(await Promise.all(newsTasks)).flat(),...(await vidTask)] }), { status: 200, headers });
 }
