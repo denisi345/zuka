@@ -262,7 +262,7 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
                     onClick={(e) => { e.stopPropagation(); setTextExpanded(true); }}
                     style={{ color: "#65676B", fontWeight: 600, cursor: "pointer" }}
                   >
-                    See more</span></>)}{isLong && textExpanded && (<span role="button" tabIndex={0} onClick={(e) => { e.stopPropagation(); setTextExpanded(false); }} style={{ color: "#65676B", fontWeight: 600, cursor: "pointer", marginLeft: "6px" }}>See less</span>)}{isLong && textExpanded && (<span role="button" tabIndex={0} onClick={(e) => { e.stopPropagation(); setTextExpanded(false); }} style={{ color: "#65676B", fontWeight: 600, cursor: "pointer", marginLeft: "6px" }}>See less</span>)}
+                    See more</span></>)}{isLong && textExpanded && (<span role="button" tabIndex={0} onClick={(e) => { e.stopPropagation(); setTextExpanded(false); }} style={{ color: "#65676B", fontWeight: 600, cursor: "pointer", marginLeft: "6px" }}>See less</span>)}
             </div>
           );
         })()
