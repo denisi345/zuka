@@ -12,5 +12,10 @@ export default function ZoomableImage({ src, alt = "", style = {}, maxHeight = "
       if (scale > 1) { r.current.drag = true; r.current.x = e.touches[0].clientX - pos.x; r.current.y = e.touches[0].clientY - pos.y; }
     }
   };
+  const onMove = (e) => {
+    if (e.touches.length === 2 && r.current.d > 0) { const n = Math.min(4, Math.max(1, r.current.s * (dist(e.touches) / r.current.d))); setScale(n); if (n === 1) setPos({ x: 0, y: 0 }); }
+    else if (e.touches.length === 1 && r.current.drag && scale > 1) { setPos({ x: e.touches[0].clientX - r.current.x, y: e.touches[0].clientY - r.current.y }); }
+  };
+  const onEnd = () => { r.current.d = 0; r.current.drag = false; if (scale <= 1.05) { setScale(1); setPos({ x: 0, y: 0 }); } };
   return <img src={src} alt={alt} style={{ maxWidth: "100%", maxHeight, objectFit: "contain", ...style }} />;
 }
