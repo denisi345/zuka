@@ -22,8 +22,8 @@ export default function ZukaBadge({ size = 16, userId = null }) {
 
   return (
     <svg width={Math.round((Number(size) || 16) * 1.25) + 2} height={Math.round((Number(size) || 16) * 1.25) + 2} viewBox="0 0 24 24" fill="none" aria-label="ZUKA Verified" style={{ display: 'inline-block', verticalAlign: '-3px', marginLeft: '5px', flexShrink: 0 }}>
-      <path d="M12 1.6C13.7 1.6 15.1 2.8 15.5 4.4C17.1 3.9 18.9 4.6 19.7 6.1C20.5 7.5 20.2 9.4 18.9 10.6C20.2 11.8 20.5 13.7 19.7 15.1C18.9 16.6 17.1 17.3 15.5 16.8C15.1 18.4 13.7 19.6 12 19.6C10.3 19.6 8.9 18.4 8.5 16.8C6.9 17.3 5.1 16.6 4.3 15.1C3.5 13.7 3.8 11.8 5.1 10.6C3.8 9.4 3.5 7.5 4.3 6.1C5.1 4.6 6.9 3.9 8.5 4.4C8.9 2.8 10.3 1.6 12 1.6Z" transform="translate(0, 1.4)" fill="#1877F2" />
-      <path d="M8.4 12.1L10.9 14.6L15.8 9.5" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12 2L14.8 4.2L18.4 3.8L19.6 7.2L22.6 9.2L21.8 12.7L23.2 16L20.4 18.3L19.8 21.8L16.2 21.8L13.7 24L12 22.8L10.3 24L7.8 21.8L4.2 21.8L3.6 18.3L0.8 16L2.2 12.7L1.4 9.2L4.4 7.2L5.6 3.8L9.2 4.2L12 2Z" fill="#1877F2" />
+      <path d="M9.5 12.3L11.2 14L15 10.2" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
