@@ -17,7 +17,7 @@ export async function onRequest() {
       if (!pr.ok) return { img, txt };
       const raw = await pr.text(); const main = (raw.match(/<article[\s\S]*?<\/article>/i)?.[0] || raw.match(/<main[\s\S]*?<\/main>/i)?.[0] || raw).replace(/<(nav|header|aside|footer|script|style)[\s\S]*?<\/\1>/gi, ""); const ht = main;
       img = (ht.match(/property=["']og:image["'][^>]+content=["'](https?:\/\/[^"']+)["']/i)?.at(1) || "").replace(/\/w=\d+\//, "/w=1080/");
-      const ps = [...ht.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => clean(m[1])).filter((p) => p.length > 65).slice(0, 3);
+      const ps = [...ht.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => clean(m[1])).filter((p) => p.length > 75 && !/Skip to content|BBC Homepage|Image source|Image caption|Getty Images|All rights reserved/i.test(p)).slice(0, 3);
       if (ps.length >= 2) txt = ps.join("\n\n");
     } catch (_) {}
     return { img, txt };
