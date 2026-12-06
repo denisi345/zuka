@@ -53,6 +53,7 @@ export default function Feed({ userProfile, onOpenProfile, onOpenUserProfile }) 
   const [uploadingCover, setUploadingCover] = useState(false);
   const coverInputRef = React.useRef(null);
   const avatarInputRef = React.useRef(null);
+  useEffect(() => { if (!activeProfilePhoto) return; window.history.pushState({ zukaPhoto: true }, ""); const onPop = () => setActiveProfilePhoto(null); window.addEventListener("popstate", onPop); return () => window.removeEventListener("popstate", onPop); }, [activeProfilePhoto]);
   useEffect(() => {
     if (!activeProfileView) return;
     window.history.pushState({ zukaFeedProfile: true }, "");
