@@ -104,13 +104,11 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
         <main style={{ flex: 1, maxWidth: "680px", margin: "0 auto", width: "100%" }}>
         <ZukaDiagPanel />
         {(() => { if (typeof window !== "undefined") { (window as any).__ZUKA_OPEN_PROFILE__ = openAnyProfile; } return null; })()}
-          {activeTab === "feed" && (
-            <ZukaErrorBoundary name="Feed"><Feed
+          <div style={{ display: activeTab === "feed" ? "block" : "none" }}><ZukaErrorBoundary name="Feed"><Feed
               userProfile={profile}
               onOpenUserProfile={openAnyProfile}
               onOpenProfile={() => { setViewedProfile(null); setActiveTab("profile"); }}
-              /></ZukaErrorBoundary>
-          )}
+              /></ZukaErrorBoundary></div>
 {activeTab === "profile" && (
             <ZukaErrorBoundary name="Profile"><Profile
               currentUser={profile}
