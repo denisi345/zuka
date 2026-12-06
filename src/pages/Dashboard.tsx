@@ -24,9 +24,9 @@ import RightSidebar from "@/components/zuka/RightSidebar";
 
 const Dashboard = (props: any) => {
   const storeProfile = useAuthStore((s) => s.profile);
-  const [localProfile, setLocalProfile] = useState(null);
+  const [localProfile, setLocalProfile] = useState(() => { try { return JSON.parse(localStorage.getItem("zuka_profile_cache") || "null"); } catch { return null; } });
   const profile = localProfile || storeProfile;
-  React.useEffect(() => { if (!storeProfile?.id) return; import("@/integrations/supabase/client").then(({ supabase }) => { supabase.from("profiles").select("*").eq("id", storeProfile.id).maybeSingle().then(({ data }) => { if (data) setLocalProfile(data); }); }); }, [storeProfile?.id]);
+  React.useEffect(() => { if (!storeProfile?.id) return; import("@/integrations/supabase/client").then(({ supabase }) => { supabase.from("profiles").select("*").eq("id", storeProfile.id).maybeSingle().then(({ data }) => { if (data) setLocalProfile(data); try { localStorage.setItem("zuka_profile_cache", JSON.stringify(data)); } catch {} }); }); }, [storeProfile?.id]);
   const [incomingCall, setIncomingCall] = useState<any>(null);
   const [activeTab, _setActiveTab] = useState(() => new URLSearchParams(window.location.search).get("foundation") ? "foundations" : "feed");
   const [tabHistory, setTabHistory] = useState<string[]>([]);
