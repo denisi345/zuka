@@ -10,5 +10,11 @@ export default function ZukaBackNav({ activeTab = "feed", menuOpen = false, init
     else if (!isSub) { depth.current = 0; }
     prevKey.current = key;
   }, [activeTab, menuOpen, initialReel, isSub]);
+  useEffect(() => {
+    const onPop = () => { if (isSub && onBack) { popping.current = true; if (depth.current > 0) depth.current -= 1; onBack(); } };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [isSub, onBack]);
+  const handleUiBack = () => { if (depth.current > 0) window.history.back(); else if (onBack) onBack(); };
   return null;
 }
