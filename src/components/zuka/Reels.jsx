@@ -59,6 +59,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
   const [likesReelId, setLikesReelId] = useState(null);
   const [viewersReel, setViewersReel] = useState(null);
   const [giftReel, setGiftReel] = useState(null);
+  const [shareText, setShareText] = useState('');
   const [reelViewersList, setReelViewersList] = useState([]);
   const loggedReelViews = useRef({});
   const [shareReel, setShareReel] = useState(null);
