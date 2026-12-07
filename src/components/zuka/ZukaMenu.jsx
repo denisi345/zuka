@@ -109,7 +109,7 @@ export default function ZukaMenu({ profile, onClose, onNavigateTab, onOpenProfil
           {helpOpen && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', paddingBottom: '6px' }}>
               <button type="button" onClick={() => setInfoNotice('ZUKA Help Center: Kwa msaada wowote wasiliana na ZUKA AI au timu ya ZUKA Official.')} style={{ backgroundColor: '#FFFFFF', padding: '11px 14px', borderRadius: '10px', border: '1px solid #E4E6EB', textAlign: 'left', fontWeight: 600, fontSize: '14px', color: '#050505', cursor: 'pointer' }}>Help Center</button>
-              <button type="button" onClick={() => setInfoNotice('ZUKA Terms & Privacy: Data zako zinalindwa kwa usalama wa hali ya juu.')} style={{ backgroundColor: '#FFFFFF', padding: '11px 14px', borderRadius: '10px', border: '1px solid #E4E6EB', textAlign: 'left', fontWeight: 600, fontSize: '14px', color: '#050505', cursor: 'pointer' }}>Terms & Policies</button>
+              <button type="button" onClick={() => window.open('/privacy.html','_blank')} style={{ backgroundColor: '#FFFFFF', padding: '11px 14px', borderRadius: '10px', border: '1px solid #E4E6EB', textAlign: 'left', fontWeight: 600, fontSize: '14px', color: '#050505', cursor: 'pointer' }}>Terms & Policies</button>
             </div>
           )}
           <button type="button" onClick={() => setSettingsOpen(!settingsOpen)} style={{ width: '100%', padding: '12px 6px', borderTop: '1px solid #CED0D4', background: 'none', borderLeft: 'none', borderRight: 'none', borderBottom: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 700, fontSize: '16px', color: '#050505', cursor: 'pointer' }}>
