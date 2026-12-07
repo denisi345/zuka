@@ -710,7 +710,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
               <Sparkles size={20} color="#1877F2" /> Share to Your Story
             </button>
             <button type="button" onClick={() => { if (navigator.clipboard) navigator.clipboard.writeText(shareReel.video_url || window.location.href).catch(() => {}); setShareReel(null); showToast('Link copied to clipboard'); }} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 4px', background: 'none', border: 'none', fontSize: '15px', fontWeight: 600, color: '#050505', cursor: 'pointer', textAlign: 'left' }}>
-              <Link2 size={20} color="#65676B" /> Copy Link</button><a href={"https://wa.me"+"?"+new URLSearchParams({text:shareReel.video_url||location.href})} target="_blank" rel="noreferrer" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:12,borderRadius:10,background:"#25D366",color:"#FFF",fontWeight:700,textDecoration:"none"}}>Share to WhatsApp</a>
+              <Link2 size={20} color="#65676B" /> Copy Link</button><a href={"https://wa.me"+"?"+new URLSearchParams({text:location.origin+"/share?"+new URLSearchParams({title:shareReel.caption||"Watch on ZUKA",img:shareReel.thumbnail_url||"",go:location.href})})} target="_blank" rel="noreferrer" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:12,borderRadius:10,background:"#25D366",color:"#FFF",fontWeight:700,textDecoration:"none"}}>Share to WhatsApp</a>
           </div>
         </div>
       )}
