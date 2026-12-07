@@ -175,7 +175,7 @@ const Login = () => {
                 </>
               )}
             </Button>
-          </form>
+          </form><div className="mt-3 text-center text-xs text-gray-500"><a href="/privacy.html" className="hover:underline">Privacy Policy</a> &middot; <a href="/terms.html" className="hover:underline">Terms of Service</a></div>
         </Form>
 
         <div className="text-center text-sm">
