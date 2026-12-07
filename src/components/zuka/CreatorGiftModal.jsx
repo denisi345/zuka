@@ -36,6 +36,7 @@ export default function CreatorGiftModal({ post, currentUserId, isOwner, hideGif
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
   const [step, setStep] = useState("form"); const [err, setErr] = useState(""); const [tipId, setTipId] = useState(null);
+  const [checkoutUrl, setCheckoutUrl] = useState("");
   const [policy, setPolicy] = useState({ gifts_enabled: true, gift_commission_percent: 0 });
   const curr = CURRENCIES[currency] || CURRENCIES.USD;
   const isCardOrGlobal = provider === "Visa / Mastercard" || provider === "PayPal" || provider === "Apple / Google Pay";
@@ -64,7 +65,7 @@ export default function CreatorGiftModal({ post, currentUserId, isOwner, hideGif
     setSending(true);
     try {
       const { data: fnData } = await supabase.functions.invoke("gift-stk-push", { body: { amount: Number(amount), currency, provider, phone: phone.trim(), isCard: isCardOrGlobal } }).catch(() => ({ data: null }));
-      if (fnData?.checkoutUrl) { window.open(fnData.checkoutUrl, "_blank", "noopener"); }
+      if (fnData?.checkoutUrl) { setCheckoutUrl(fnData.checkoutUrl); setStep("checkout"); return; }
       const { data: row, error } = await supabase.from("creator_tips").insert({ post_id: String(post.id), sender_id: currentUserId || null, receiver_id: post.user_id, amount: Number(amount), currency, provider, phone: phone.trim(), message, payment_status: "awaiting_pin" }).select("id").single();
       if (error) throw error;
       setTipId(row.id);
@@ -88,7 +89,18 @@ export default function CreatorGiftModal({ post, currentUserId, isOwner, hideGif
             {hideGifts ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
         )}
-        {step === "pin" ? (
+        {step === "checkout" && checkoutUrl ? (
+          <div style={{ textAlign: "center" }}>
+            <div style={{ fontSize: "12px", color: "#65676B", marginBottom: "8px" }}>
+              Amount: <b>{curr.symbol}{Number(amount).toLocaleString()}</b> &bull; Phone: <b>{phone}</b>
+            </div>
+            <iframe src={checkoutUrl} title="ZUKA Checkout" style={{ width: "100%", height: "380px", border: "1px solid #E4E6EB", borderRadius: "10px", background: "#F8F9FA" }} />
+            <div style={{ display: "flex", gap: "8px", marginTop: "10px" }}>
+              <button type="button" onClick={() => { setStep("done"); if (onSent) onSent(); }} style={{ flex: 1, padding: "10px", borderRadius: "8px", border: "none", background: "#1877F2", color: "#FFF", fontWeight: 700, fontSize: "13px", cursor: "pointer" }}>I Have Completed Payment</button>
+              <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" style={{ padding: "10px 12px", borderRadius: "8px", border: "1px solid #CED0D4", color: "#050505", fontWeight: 600, fontSize: "12px", textDecoration: "none", display: "flex", alignItems: "center" }}>Open Tab</a>
+            </div>
+          </div>
+        ) : step === "pin" ? (
           <div style={{ textAlign: "center", padding: "20px 8px" }}>
             <div style={{ fontSize: "36px", marginBottom: "8px" }}>📲</div>
             <div style={{ fontWeight: 700, fontSize: "16px", marginBottom: "6px", color: "#050505" }}>{isCardOrGlobal ? "Kamilisha Malipo ya Kadi / Kimataifa" : "Enter PIN on your phone"}</div>
