@@ -165,11 +165,11 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
   }
 
   async function handleShare() {
-    const shareText = `${authorName}: ${cleanText}`.slice(0, 200);
+    const shareText = `${authorName}: ${cleanText}`.slice(0, 200); const shareUrl = location.origin+"/share"+"?"+new URLSearchParams({title:shareText||"Post on ZUKA",img:post.image_url||"",go:location.href});
     if (navigator.share) {
-      try { await navigator.share({ title: 'ZUKA', text: shareText, url: window.location.href }); return; } catch (_) {}
+      try { await navigator.share({ title: 'ZUKA', text: shareText, url: shareUrl }); return; } catch (_) {}
     }
-    try { await navigator.clipboard.writeText(`${shareText}\n${window.location.href}`); } catch (_) {}
+    try { await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`); } catch (_) {}
     showToast('Link copied');
   }
 
