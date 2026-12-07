@@ -4,7 +4,7 @@ Deno.serve(async (req) => {
     if (whSecret && req.headers.get("verif-hash") !== whSecret) return new Response("Unauthorized", { status: 401 });
     const body = await req.json();
     const txRef = body?.data?.tx_ref || "";
-    const ok = (body?.data?.status || "") === "successful";
+    const ev=String(body?.event||body?.data?.status||body?.status||"").toLowerCase();const ok=ev==="successful"||ev==="success"||ev==="payment received"||ev==="payment.received";
     const u = Deno.env.get("SUPABASE_URL")!;
     const k = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const h = { apikey: k, Authorization: "Bearer " + k, "Content-Type": "application/json" };
