@@ -700,7 +700,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
         <div onClick={() => setShareReel(null)} style={{ position: 'fixed', inset: 0, zIndex: 10000, backgroundColor: 'rgba(0,0,0,0.55)', display: 'flex', alignItems: 'flex-end' }}>
           <div onClick={(e) => e.stopPropagation()} style={{ width: '100%', backgroundColor: '#FFF', borderTopLeftRadius: '16px', borderTopRightRadius: '16px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #E4E6EB', paddingBottom: '8px' }}>
-              <span style={{ fontWeight: 700, fontSize: '15px', color: '#050505' }}>Share Reel</span>
+              <span style={{ fontWeight: 700, fontSize: '15px', color: '#050505' }}>Share</span>
               <button type="button" onClick={() => setShareReel(null)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}><X size={20} /></button>
             </div>
             <button type="button" onClick={() => handleShareToFeed(shareReel)} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 4px', background: 'none', border: 'none', fontSize: '15px', fontWeight: 600, color: '#050505', cursor: 'pointer', textAlign: 'left' }}>
