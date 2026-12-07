@@ -703,7 +703,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
               <span style={{ fontWeight: 700, fontSize: '15px', color: '#050505' }}>Share</span>
               <button type="button" onClick={() => setShareReel(null)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}><X size={20} /></button>
             </div>
-            <button type="button" onClick={() => handleShareToFeed(shareReel)} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 4px', background: 'none', border: 'none', fontSize: '15px', fontWeight: 600, color: '#050505', cursor: 'pointer', textAlign: 'left' }}>
+            <button type="button" onClick={() => { handleShareToFeed({ ...shareReel, caption: shareText || shareReel.caption }); setShareText(''); }} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 4px', background: 'none', border: 'none', fontSize: '15px', fontWeight: 600, color: '#050505', cursor: 'pointer', textAlign: 'left' }}>
               <Share size={20} color="#1877F2" /> Share Now to Public Feed
             </button>
             <button type="button" onClick={() => handleShareToStory(shareReel)} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 4px', background: 'none', border: 'none', fontSize: '15px', fontWeight: 600, color: '#050505', cursor: 'pointer', textAlign: 'left' }}>
