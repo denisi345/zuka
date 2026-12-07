@@ -206,8 +206,8 @@ const LeftSidebar = () => {
       {/* Footer Links */}
       <div className="mt-4 px-2 space-y-2">
         <div className="flex flex-wrap text-[13px] text-gray-500">
-          <a href="#" className="hover:underline mr-2">Privacy</a>·
-          <a href="#" className="hover:underline mx-2">Terms</a>·
+          <a href="/privacy.html" className="hover:underline mr-2">Privacy</a>·
+          <a href="/terms.html" className="hover:underline mx-2">Terms</a>·
           <a href="#" className="hover:underline mx-2">Advertising</a>·
           <a href="#" className="hover:underline mx-2">Ad Choices</a>·
           <a href="#" className="hover:underline mx-2">Cookies</a>
