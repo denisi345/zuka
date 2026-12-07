@@ -567,7 +567,8 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
                     <button type="button" onClick={() => setShareReel(reel)} style={{ background: 'none', border: 'none', color: '#FFF', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', cursor: 'pointer', filter: 'drop-shadow(0 1px 3px rgba(0,0,0,0.75))' }}>
                       <Forward size={28} fill="#FFF" color="#FFF" />
                       <span style={{ fontSize: '12px', fontWeight: 700 }}>Share</span>
-                    </button>
+                  </button>
+                  <button type="button" onClick={() => setGiftReel(reel)} style={{ background: 'none', border: 'none', color: '#FFD700', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', cursor: 'pointer', filter: 'drop-shadow(0 1px 3px rgba(0,0,0,0.75))' }}><Gift size={26} color="#FFD700" /><span style={{ fontSize: '12px', fontWeight: 700, color: '#FFF' }}>Gift</span></button>
 
                     <button type="button" onClick={() => openReelViewers(reel)} style={{ background: 'none', border: 'none', color: '#FFF', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px', cursor: 'pointer', padding: 0 }}><Eye size={25} color="#FFF" /><span style={{ fontSize: '12px', fontWeight: 700 }}>{formatCount(reel.views || 0)}</span></button>
                 <button type="button" onClick={() => setMenuReelId(reel.id)} style={{ background: 'none', border: 'none', color: '#FFF', cursor: 'pointer', filter: 'drop-shadow(0 1px 3px rgba(0,0,0,0.75))' }}>
@@ -802,6 +803,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
         </div>
       )}
     {boostReelId && <BoostModal targetType="reel" targetId={boostReelId} currentUserId={userProfile?.id} onClose={() => setBoostReelId(null)} />}
+      {giftReel && <CreatorGiftModal creatorId={giftReel.user_id || giftReel.author_id} creatorName={giftReel.author?.full_name || giftReel.author_name || 'Creator'} postId={giftReel.id} currentUser={userProfile} onClose={() => setGiftReel(null)} />}
     </ZukaErrorBoundary></div>
   );
 }
