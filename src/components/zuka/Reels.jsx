@@ -6,11 +6,12 @@ import { Square, Mic } from "lucide-react";
 import { useMemo } from "react";
 import ZukaBadge from './ZukaBadge';
 import BoostModal from './BoostModal';
+import CreatorGiftModal from './CreatorGiftModal';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   ThumbsUp, MessageCircle, Forward, Volume2, VolumeX, MoreHorizontal,
   Video, Search, X, Send, Bookmark, Music, Check, Play, Trash2, EyeOff,
-  FastForward, Link2, Share, Sparkles, Users, Eye
+  FastForward, Link2, Share, Sparkles, Users, Eye, Gift
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -57,6 +58,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
   const [commentReelId, setCommentReelId] = useState(null);
   const [likesReelId, setLikesReelId] = useState(null);
   const [viewersReel, setViewersReel] = useState(null);
+  const [giftReel, setGiftReel] = useState(null);
   const [reelViewersList, setReelViewersList] = useState([]);
   const loggedReelViews = useRef({});
   const [shareReel, setShareReel] = useState(null);
