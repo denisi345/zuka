@@ -154,7 +154,7 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
     e.preventDefault();
     const txt = commentText.trim();
     if (Date.now() - (window.__zukaLastCmt || 0) < 3000) { setToastMsg("Please wait a moment before commenting again."); return; }
-    if (/\b(porn|xxx|sex|nude|casino|betting|bit\.ly|tinyurl)\b/i.test(txt)) { setToastMsg("Blocked by ZUKA Safety Filter."); return; }
+    if (/\b(porn|xxx|nude|bit\.ly|tinyurl)\b/i.test(txt)) { setToastMsg("Blocked by ZUKA Safety Filter."); return; }
     window.__zukaLastCmt = Date.now();
     if (!txt && !pendingVoiceAudio) return;
     setCommentText('');
