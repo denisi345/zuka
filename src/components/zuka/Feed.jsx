@@ -1,3 +1,4 @@
+import { checkPostSafety } from '../../utils/postGuard';
 import ZoomableImage from "./ZoomableImage";
 import { reportZukaError } from "../../lib/errorLogger";
 import { uploadToR2 } from "../../lib/r2Upload";
@@ -160,6 +161,8 @@ export default function Feed({ userProfile, onOpenProfile, onOpenUserProfile }) 
   }
 
   async function handleCreatePost(text, mediaUrl = '', mediaType = 'image', fObj = null) {
+    const err = checkPostSafety(text);
+    if (err) { alert(err); return; }
     const authorName = userProfile?.full_name || userProfile?.username || 'ZUKA Member';
     const optimistic = { id: `temp-${Date.now()}`, user_id: userProfile?.id, author_name: authorName, avatar_url: userProfile?.avatar_url, is_verified: userProfile?.is_verified, content: text, image_url: mediaUrl, media_type: mediaType, time_label: 'Just now', ...(fObj || {}) };
     setPosts((prev) => [optimistic, ...prev]);
