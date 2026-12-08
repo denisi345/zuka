@@ -13,7 +13,9 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
   const [profile, setProfile] = useState(initialData);
   const [editing, setEditing] = useState(false);
   const [fullName, setFullName] = useState(initialData.full_name || initialData.username || '');
-  const [bio, setBio] = useState(initialData.bio || '');
+  const parseBio=(b)=>{try{const j=JSON.parse(b);if(j&&typeof j==="object")return j;}catch{}return{text:b||""};};
+  const [bio, setBio] = useState(parseBio(initialData.bio).text||"");
+  const [det, setDet] = useState(()=>parseBio(initialData.bio));
   const [avatarUrl, setAvatarUrl] = useState(initialData.avatar_url || '');
   const [coverUrl, setCoverUrl] = useState(initialData.cover_url || '');
   const [saving, setSaving] = useState(false);
