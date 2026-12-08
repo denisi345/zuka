@@ -9,6 +9,8 @@ export default defineConfig(({ mode }) => ({
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
   build: {
     target: "es2020",
+    sourcemap: false,
+    minify: "esbuild",
     cssCodeSplit: true,
     chunkSizeWarningLimit: 800,
     rollupOptions: {
