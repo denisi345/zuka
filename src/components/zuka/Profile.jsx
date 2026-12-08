@@ -41,12 +41,12 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
   useEffect(() => {
     const fetchId = isOwn ? currentUser?.id : targetId;
     if (!fetchId) return;
-    if (!isOwn) { setProfile(initialData); setFullName(initialData.full_name || ''); setAvatarUrl(initialData.avatar_url || ''); setBio(initialData.bio || ''); }
+    if (!isOwn) { setProfile(initialData); setFullName(initialData.full_name || ''); setAvatarUrl(initialData.avatar_url || ''); const p=parseBio(initialData.bio);setBio(p.text||"");setDet(p); }
     supabase.from("profiles").select("*").eq("id", fetchId).maybeSingle().then(({ data }) => {
       if (data) {
         setProfile(data);
         setFullName(data.full_name || data.username || "");
-        setBio(data.bio || "");
+        const p=parseBio(data.bio);setBio(p.text||"");setDet(p);
         setAvatarUrl(data.avatar_url || "");
         setCoverUrl(data.cover_url || "");
       }
@@ -96,7 +96,7 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
   async function handleSave(e) {
     e.preventDefault();
     setSaving(true);
-    const updated = { ...profile, full_name: fullName.trim() || profile?.full_name, bio: bio.trim(), avatar_url: avatarUrl, cover_url: coverUrl };
+    const updated = { ...profile, full_name: fullName.trim() || profile?.full_name, bio: JSON.stringify({text:bio.trim(),loc:det.loc||"",work:det.work||"",edu:det.edu||"",rel:det.rel||"",link:det.link||""}), avatar_url: avatarUrl, cover_url: coverUrl };
     setProfile(updated);
     if (onProfileUpdated) onProfileUpdated(updated);
     if (profile?.id) {
