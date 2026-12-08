@@ -153,6 +153,9 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
   async function handleAddComment(e) {
     e.preventDefault();
     const txt = commentText.trim();
+    if (Date.now() - (window.__zukaLastCmt || 0) < 3000) { setToastMsg("Please wait a moment before commenting again."); return; }
+    if (/\b(porn|xxx|sex|nude|casino|betting|bit\.ly|tinyurl)\b/i.test(txt)) { setToastMsg("Blocked by ZUKA Safety Filter."); return; }
+    window.__zukaLastCmt = Date.now();
     if (!txt && !pendingVoiceAudio) return;
     setCommentText('');
     setCommentsCount((c) => c + 1); setComments((prev) => [...prev, { id: `c-${Date.now()}`, author_name: userProfile?.full_name || userProfile?.username || currentUser?.user_metadata?.full_name || currentUser?.email?.split("@")[0] || "User", content: txt || "Voice note", audio_url: pendingVoiceAudio?.url || null }]); const vBlob = pendingVoiceAudio?.blob; clearPendingVoiceAudio();
