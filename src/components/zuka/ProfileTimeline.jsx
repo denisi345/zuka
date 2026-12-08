@@ -1,3 +1,4 @@
+import { checkPostSafety } from '../../utils/postGuard';
 import Reels from "./Reels";
 import PhotoViewer from "./PhotoViewer";
 import ZukaBadge from './ZukaBadge';
@@ -68,6 +69,7 @@ export default function ProfileTimeline({ profile, isOwnProfile }) {
     };
     setUserPosts((prev) => [temp, ...prev]);
     try {
+      const err = checkPostSafety(text); if (err) { alert(err); return; }
       const payload = { user_id: profile.id, content: text, author_name: authorName, is_verified: Boolean(profile.is_verified) };
       if (mediaUrl) payload.image_url = mediaUrl;
       await supabase.from('posts').insert(payload);
