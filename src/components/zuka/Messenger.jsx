@@ -385,7 +385,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
                 </div>
     {isOnline(p.id) && <span style={{ position: "absolute", bottom: "1px", right: "1px", width: "14px", height: "14px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2.5px solid #FFFFFF", zIndex: 5 }} />}
   </div>
-              <span style={{ fontSize: '11px', color: '#050505', marginTop: '4px', maxWidth: '62px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{pName}</span>
+              <span style={{ fontSize: '13.5px', fontWeight: 500, color: '#050505', marginTop: '5px', maxWidth: '62px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{pName}</span>
             </div>
           );
         })}
@@ -397,11 +397,11 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
             <Sparkles size={26} />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 700, fontSize: '17.5px', color: '#050505', display: 'flex', alignItems: 'center' }}>
+            <div style={{ fontWeight: 700, fontSize: '18px', color: '#050505', display: 'flex', alignItems: 'center' }}>
               <span>ZUKA AI</span>
               <ZukaBadge size={15} />
             </div>
-            <div style={{ fontSize: '15.5px', color: '#65676B', marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <div style={{ fontSize: '16px', color: '#65676B', marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               Ask ZUKA AI anything · Tap to chat
             </div>
           </div>
@@ -418,7 +418,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     <span style={{ position: "absolute", bottom: "1px", right: "1px", width: "14px", height: "14px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2.5px solid #FFFFFF", zIndex: 5 }} />
   </div>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontWeight: 700, fontSize: '17.5px', color: '#050505', display: 'flex', alignItems: 'center' }}>
+                <div style={{ fontWeight: 700, fontSize: '18px', color: '#050505', display: 'flex', alignItems: 'center' }}>
                   <span>{name}</span>
                   {peer.is_verified && <ZukaBadge size={15} />}
                 </div>
@@ -432,7 +432,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
       </div>
 
       <div style={{ position: 'fixed', right: '16px', bottom: '18px', zIndex: 30, display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'center' }}>
-        <button type="button" onClick={() => setActivePeer(ZUKA_AI_PEER)} aria-label="ZUKA AI" style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: '#FFFFFF', border: '1px solid #E4E6EB', boxShadow: '0 3px 12px rgba(0,0,0,0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0084FF', cursor: 'pointer' }}>
+        <button type="button" onClick={() => setActivePeer(ZUKA_AI_PEER)} aria-label="ZUKA AI" style={{ width: '56px', height: '56px', borderRadius: '50%', backgroundColor: '#FFFFFF', border: '1px solid #E4E6EB', boxShadow: '0 3px 12px rgba(0,0,0,0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0084FF', cursor: 'pointer' }}>
           <Sparkles size={22} />
         </button>
         <button type="button" onClick={() => setSearchOpen(true)} aria-label="New message" style={{ width: '52px', height: '52px', borderRadius: '50%', backgroundColor: '#0084FF', border: 'none', boxShadow: '0 4px 14px rgba(0,132,255,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', cursor: 'pointer' }}>
