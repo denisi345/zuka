@@ -46,6 +46,19 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
   useEffect(() => { try { localStorage.setItem("zuka_ai_history", JSON.stringify(aiHistory.slice(-40))); } catch (_) {} }, [aiHistory]);
   const [lastMap, setLastMap] = useState({});
   useEffect(() => { if (!currentUser?.id) return; supabase.from("messages").select("sender_id,receiver_id,content,created_at").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(200).then(({data})=>{const m={};(data||[]).forEach(r=>{const pid=String(r.sender_id)===String(currentUser.id)?r.receiver_id:r.sender_id;if(!m[pid])m[pid]=r;});setLastMap(m);}); }, [currentUser?.id, messages.length]);
+  const [onlineIds, setOnlineIds] = useState(new Set());
+  const isOnline = (uid) => uid === 'zuka-ai' || onlineIds.has(String(uid));
+  useEffect(() => {
+    if (!currentUser?.id) return;
+    const ch = supabase.channel('zuka-online-presence', { config: { presence: { key: String(currentUser.id) } } });
+    ch.on('presence', { event: 'sync' }, () => {
+      const st = ch.presenceState();
+      setOnlineIds(new Set(Object.keys(st)));
+    }).subscribe(async (status) => {
+      if (status === 'SUBSCRIBED') await ch.track({ user_id: String(currentUser.id), online_at: Date.now() });
+    });
+    return () => { supabase.removeChannel(ch); };
+  }, [currentUser?.id]);
   const [aiTyping, setAiTyping] = useState(false);
   const [callBanner, setCallBanner] = useState("");
   const [activeCall, setActiveCall] = useState(null);
