@@ -216,7 +216,7 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
             {authorOnline && <span style={{ position: "absolute", right: "-1px", bottom: "-1px", width: "12px", height: "12px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2px solid #FFFFFF", zIndex: 2 }} />}{post.avatar_url ? <img src={post.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} /> : authorName.charAt(0).toUpperCase()}
           </div>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontWeight: 700, fontSize: '15px', color: '#050505', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px' }}>
+            <div style={{ fontWeight: 700, fontSize: '16px', color: '#050505', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px' }}>
               <span onClick={() => postAuthorId && openProf({ id: postAuthorId, full_name: authorName, avatar_url: post.avatar_url, is_verified: post.is_verified })} style={{ cursor: postAuthorId ? 'pointer' : 'default' }}>
                 {authorName}
               </span>
@@ -256,7 +256,7 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
             ? lines.slice(0, 2).join("\n").slice(0, 160).trimEnd()
             : cleanText;
           return (
-            <div style={{ padding: "4px 12px 10px", fontSize: "15px", color: "#050505", lineHeight: "1.4", whiteSpace: "pre-line", wordBreak: "break-word" }}>
+            <div style={{ padding: "4px 12px 12px", fontSize: "17px", color: "#050505", lineHeight: "1.48", whiteSpace: "pre-line", wordBreak: "break-word" }}>
               {shortText}
               {isLong && !textExpanded && (
                 <>
