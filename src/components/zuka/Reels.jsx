@@ -204,7 +204,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
             music: (mMatch && mMatch[1]) ? mMatch[1] : 'Original audio',
             likes: Math.max(Number(r.likes_count || 0), rLikes.length),
             liked: Boolean(userProfile?.id && rLikes.some((l) => String(l.user_id) === String(userProfile.id))),
-            likesList: rLikes,
+            shares: Number(r.shares_count || 0), gifts: Number(r.gifts_count || 0), likesList: rLikes,
             commentsList: rComms,
             created_at: r.created_at
           };
@@ -217,7 +217,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
     return () => { alive = false; };
   }, [userProfile?.id]);
 
-  useEffect(() => { const ch = supabase.channel("zuka-reels-rt").on("postgres_changes",{event:"INSERT",schema:"public",table:"reel_comments"},({new:c})=>{if(!c)return;setReels(prev=>prev.map(r=>String(r.id)===String(c.reel_id)?{...r,comments:(r.comments||0)+1}:r));}).on("postgres_changes",{event:"*",schema:"public",table:"reel_likes"},({new:n,old:o,eventType})=>{const rid=(n||o)?.reel_id;if(!rid)return;const d=eventType==="INSERT"?1:eventType==="DELETE"?-1:0;if(d)setReels(prev=>prev.map(r=>String(r.id)===String(rid)?{...r,likes:Math.max(0,(r.likes||0)+d)}:r));}).subscribe(); return ()=>supabase.removeChannel(ch); }, []);
+  useEffect(() => { const ch = supabase.channel("zuka-reels-rt").on("postgres_changes",{event:"INSERT",schema:"public",table:"reel_comments"},({new:c})=>{if(!c)return;setReels(prev=>prev.map(r=>String(r.id)===String(c.reel_id)?{...r,comments:(r.comments||0)+1}:r));}).on("postgres_changes",{event:"*",schema:"public",table:"reel_likes"},({new:n,old:o,eventType})=>{const rid=(n||o)?.reel_id;if(!rid)return;const d=eventType==="INSERT"?1:eventType==="DELETE"?-1:0;if(d)setReels(prev=>prev.map(r=>String(r.id)===String(rid)?{...r,likes:Math.max(0,(r.likes||0)+d)}:r));}).on("postgres_changes",{event:"INSERT",schema:"public",table:"creator_tips"},({new:t})=>{if(!t)return;setReels(prev=>prev.map(r=>String(r.id)===String(t.post_id)?{...r,gifts:(r.gifts||0)+1}:r));}).on("postgres_changes",{event:"UPDATE",schema:"public",table:"reels"},({new:u})=>{if(!u)return;setReels(prev=>prev.map(r=>String(r.id)===String(u.id)?{...r,shares:Number(u.shares_count??r.shares??0),gifts:Number(u.gifts_count??r.gifts??0)}:r));}).subscribe(); return ()=>supabase.removeChannel(ch); }, []);
   const visibleReels = React.useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return reels;
