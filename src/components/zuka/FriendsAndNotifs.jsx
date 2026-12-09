@@ -10,7 +10,7 @@ export function FriendsView({ userProfile, onMessageUser, onOpenUserProfile }) {
   const [friendships, setFriendships] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => { loadFriendsData(); const iv=setInterval(()=>{if(userProfile?.id)supabase.from("friendships").select("*").or(`requester_id.eq.${userProfile.id},addressee_id.eq.${userProfile.id}`).then(({data})=>{if(Array.isArray(data))setFriendships(data);});},5000); return ()=>clearInterval(iv); }, [userProfile?.id]);
+  useEffect(() => { loadFriendsData(); const syncF=()=>{if(userProfile?.id)supabase.from("friendships").select("*").or(`requester_id.eq.${userProfile.id},addressee_id.eq.${userProfile.id}`).then(({data})=>{if(Array.isArray(data))setFriendships(data);});}; const iv=setInterval(syncF,5000); const ch=userProfile?.id?supabase.channel("zuka-fr-"+userProfile.id).on("postgres_changes",{event:"*",schema:"public",table:"friendships"},syncF).subscribe():null; return ()=>{clearInterval(iv);if(ch)supabase.removeChannel(ch);}; }, [userProfile?.id]);
 
   async function loadFriendsData() {
     setLoading(true);
