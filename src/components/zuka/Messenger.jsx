@@ -257,12 +257,12 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
             </div>
           </div>
 
-          {thread.map((m) => {
+          {thread.map((m, idx) => {
             const mine = String(m.sender_id) === String(currentUser?.id) || m.sender_id === 'me';
             const isPhoto = typeof m.content === 'string' && m.content.startsWith('[photo]');
             const photoSrc = isPhoto ? m.content.replace('[photo]', '') : '';
             return (
-              <div key={m.id} style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: activePeer?.is_ai ? '88%' : '75%', display: 'flex', alignItems: 'flex-end', gap: '6px' }}>
+              <div key={m.id} style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: activePeer?.is_ai ? '88%' : '75%', display: 'flex', alignItems: 'flex-end', flexWrap: 'wrap', justifyContent: mine ? 'flex-end' : 'flex-start', gap: '6px' }}>
                 {!mine && (
                   <div style={{ width: '26px', height: '26px', borderRadius: '50%', backgroundColor: '#1877F2', color: '#FFFFFF', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 700, flexShrink: 0 }}>
                     {activePeer.avatar_url ? <img src={activePeer.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : peerName.charAt(0).toUpperCase()}
