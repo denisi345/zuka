@@ -276,6 +276,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
                   </div>
                 )}
 {mine && idx === thread.length - 1 && !activePeer?.is_ai && (<div style={{ width: "100%", textAlign: "right", fontSize: "11.5px", fontWeight: 600, color: m.is_read ? "#0084FF" : "#65676B", marginTop: "2px" }}>{String(m.id||"").startsWith("temp-") ? "Sending..." : m.is_read ? "Seen ✓✓" : "Delivered ✓"}</div>)}
+{mine && idx === thread.length - 1 && !activePeer?.is_ai && (<div style={{ width: "100%", textAlign: "right", fontSize: "11.5px", fontWeight: 600, color: m.is_read ? "#0084FF" : "#65676B", marginTop: "2px" }}>{String(m.id||"").startsWith("temp-") ? "Sending..." : m.is_read ? "Seen ✓✓" : "Delivered ✓"}</div>)}
               </div>
             );
           })}
