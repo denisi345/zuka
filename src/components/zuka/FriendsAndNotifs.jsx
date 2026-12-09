@@ -209,7 +209,7 @@ export function NotificationsView({ userProfile, onOpenTab, onOpenUserProfile })
         {notifs.length > 0 && (
           <button
             type="button"
-            onClick={() => setNotifs((prev) => prev.map((n) => ({ ...n, unread: false })))}
+            onClick={() => { setNotifs((prev) => prev.map((n) => ({ ...n, unread: false }))); if (userProfile?.id) supabase.from('messages').update({ is_read: true }).eq('receiver_id', userProfile.id).eq('is_read', false).then(() => {}); }}
             style={{ background: 'none', border: 'none', color: '#1877F2', fontWeight: 600, fontSize: '14px', display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}
           >
             <Check size={16} /> Mark all read
