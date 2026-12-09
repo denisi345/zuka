@@ -269,7 +269,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
                 {isPhoto ? (
                   <img src={photoSrc} alt="" style={{ maxWidth: '220px', borderRadius: '16px' }} />
                 ) : (
-                  <div style={{ backgroundColor: mine ? '#0084FF' : '#F0F2F5', color: mine ? '#FFFFFF' : '#050505', padding: '9px 14px', borderRadius: '18px', fontSize: activePeer?.is_ai ? '16.5px' : '15px', lineHeight: activePeer?.is_ai ? '1.5' : '1.35' }}>
+                  <div style={{ backgroundColor: mine ? '#0084FF' : '#F0F2F5', color: mine ? '#FFFFFF' : '#050505', padding: '10px 15px', borderRadius: '18px', fontSize: '16.5px', lineHeight: '1.45' }}>
                     <span style={{ whiteSpace: "pre-wrap" }}>{String(m.content||"").split(/(\*\*[^*]+\*\*)/g).map((p,i)=>p.startsWith("**")&&p.endsWith("**")?<strong key={i}>{p.slice(2,-2)}</strong>:p)}</span>
                   </div>
                 )}
