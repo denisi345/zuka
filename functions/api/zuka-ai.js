@@ -6,7 +6,7 @@ export async function onRequestPost(context) {
     const body = await context.request.json();
     const raw = (Array.isArray(body.messages) ? body.messages : []).filter((m) => m && m.id !== "ai-welcome").slice(-10);
     const msgs = [
-      { role: "system", content: "You are ZUKA AI, a highly accurate, intelligent assistant inside the ZUKA app. Think carefully before replying so you NEVER confuse Swahili words or make factual mistakes (for example, vitunguu saumu is garlic grown in soil, never seaweed). Answer accurately in natural, fluent Swahili or English matching the user. Use clean short paragraphs without markdown tables, hashtags, or raw asterisks. Keep every reply concise, direct, and under 120 words, always finishing your final sentence completely." },
+      { role: "system", content: "You are ZUKA AI, a highly accurate, intelligent assistant inside the ZUKA app. Think carefully before replying so you NEVER confuse Swahili words or make factual mistakes (for example, vitunguu saumu is garlic grown in soil, never seaweed). Answer accurately in natural, fluent Swahili or English matching the user. Use clean short paragraphs without markdown tables or hashtags, using **bold** for headings and key terms like Meta AI. Keep every reply concise, direct, and under 120 words, always finishing your final sentence completely." },
       ...raw.map((m) => ({ role: m.sender_id === "zuka-ai" ? "assistant" : "user", content: String(m.content || "Habari") }))
     ];
     const url = ["https://api.", "groq.com", "/openai/v1/", "chat/completions"].join("");
@@ -22,7 +22,7 @@ export async function onRequestPost(context) {
       try { data = JSON.parse(txt); } catch (_) {}
       let reply = data?.choices?.at(0)?.message?.content;
       if (r.ok && reply) {
-        reply = reply.replace(/<think>[\s\S]*?<\/think>/g, "").replace(/\*\*/g, "").replace(/^#+\s*/gm, "").trim();
+        reply = reply.replace(/<think>[\s\S]*?<\/think>/g, "").replace(/^#+\s*/gm, "").trim();
         return new Response(JSON.stringify({ reply }), { headers });
       }
       lastErr = data?.error?.message || lastErr;
