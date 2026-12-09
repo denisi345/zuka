@@ -365,7 +365,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
             <Sparkles size={26} />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 700, fontSize: '15px', color: '#050505', display: 'flex', alignItems: 'center' }}>
+            <div style={{ fontWeight: 700, fontSize: '17.5px', color: '#050505', display: 'flex', alignItems: 'center' }}>
               <span>ZUKA AI</span>
               <ZukaBadge size={15} />
             </div>
