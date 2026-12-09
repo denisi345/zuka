@@ -288,8 +288,25 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
                     <span style={{ whiteSpace: "pre-wrap" }}>{String(m.content||"").split(/(\*\*[^*]+\*\*)/g).map((p,i)=>p.startsWith("**")&&p.endsWith("**")?<strong key={i}>{p.slice(2,-2)}</strong>:p)}</span>
                   </div>
                 )}
-{mine && idx === thread.length - 1 && !activePeer?.is_ai && (<div style={{ width: "100%", textAlign: "right", fontSize: "11.5px", fontWeight: 600, color: m.is_read ? "#0084FF" : "#65676B", marginTop: "2px" }}>{String(m.id||"").startsWith("temp-") ? "Sending..." : m.is_read ? "Seen ✓✓" : "Delivered ✓"}</div>)}
-{mine && idx === thread.length - 1 && !activePeer?.is_ai && (<div style={{ width: "100%", textAlign: "right", fontSize: "11.5px", fontWeight: 600, color: m.is_read ? "#0084FF" : "#65676B", marginTop: "2px" }}>{String(m.id||"").startsWith("temp-") ? "Sending..." : m.is_read ? "Seen ✓✓" : "Delivered ✓"}</div>)}
+{mine && idx === thread.length - 1 && !activePeer?.is_ai && (
+  <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end', marginTop: '3px', paddingRight: '2px' }}>
+    {String(m.id||'').startsWith('temp-') ? (
+      <span title="Sending" style={{ width: '14px', height: '14px', borderRadius: '50%', border: '1.5px solid #BCC0C4', display: 'inline-block' }} />
+    ) : m.is_read ? (
+      activePeer?.avatar_url ? (
+        <img src={activePeer.avatar_url} alt="Seen" style={{ width: '15px', height: '15px', borderRadius: '50%', objectFit: 'cover' }} />
+      ) : (
+        <span title="Seen" style={{ width: '15px', height: '15px', borderRadius: '50%', backgroundColor: '#1877F2', color: '#fff', fontSize: '9px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{(activePeer?.full_name||activePeer?.username||'U')[0].toUpperCase()}</span>
+      )
+    ) : isOnline(activePeer.id) ? (
+      <span title="Delivered" style={{ width: '14px', height: '14px', borderRadius: '50%', backgroundColor: '#BCC0C4', color: '#fff', fontSize: '9px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>✓</span>
+    ) : (
+      <span title="Sent" style={{ width: '14px', height: '14px', borderRadius: '50%', border: '1.5px solid #BCC0C4', color: '#BCC0C4', fontSize: '9px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>✓</span>
+    )}
+  </div>
+)}
+
+
               </div>
             );
           })}
@@ -366,7 +383,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     <div style={{ width: "54px", height: "54px", borderRadius: "50%", backgroundColor: "#1877F2", color: "#FFFFFF", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "20px" }}>
                 {p.avatar_url ? <img src={p.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : pName.charAt(0).toUpperCase()}
                 </div>
-    {isOnline(p.id) && isOnline(peer.id) && <span style={{ position: "absolute", bottom: "1px", right: "1px", width: "14px", height: "14px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2.5px solid #FFFFFF", zIndex: 5 }} />}
+    {isOnline(p.id) && <span style={{ position: "absolute", bottom: "1px", right: "1px", width: "14px", height: "14px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2.5px solid #FFFFFF", zIndex: 5 }} />}
   </div>
               <span style={{ fontSize: '11px', color: '#050505', marginTop: '4px', maxWidth: '62px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{pName}</span>
             </div>
