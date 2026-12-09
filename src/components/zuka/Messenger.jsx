@@ -209,7 +209,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     <span style={{ position: "absolute", bottom: "0px", right: "0px", width: "11px", height: "11px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2px solid #FFFFFF", zIndex: 5 }} />
   </div>
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontWeight: 700, fontSize: '15px', color: '#050505', display: 'flex', alignItems: 'center' }}>
+              <div style={{ fontWeight: 700, fontSize: '17px', color: '#050505', display: 'flex', alignItems: 'center' }}>
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{peerName}</span>
                 {activePeer.is_verified && <ZukaBadge size={15} />}
               </div>
