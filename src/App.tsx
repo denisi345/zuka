@@ -72,6 +72,26 @@ const AppInitializer = () => { try { const r = new URLSearchParams(window.locati
     }
   }, [isAuthenticated, user, refreshFriends]);
   
+  
+  useEffect(() => {
+    if (!isAuthenticated || !user?.id) return;
+    const uid = String(user.id);
+    const ch = supabase.channel('zuka-online-presence', { config: { presence: { key: uid } } });
+    const syncPresence = () => {
+      const ids = new Set(Object.keys(ch.presenceState()));
+      (window as any).__ZUKA_ONLINE_IDS__ = ids;
+      window.dispatchEvent(new CustomEvent('zuka-presence', { detail: ids }));
+    };
+    ch.on('presence', { event: 'sync' }, syncPresence)
+      .on('presence', { event: 'join' }, syncPresence)
+      .on('presence', { event: 'leave' }, syncPresence)
+      .subscribe(async (st) => { if (st === 'SUBSCRIBED') await ch.track({ user_id: uid, online_at: Date.now() }); });
+    const ping = () => supabase.from('profiles').update({ last_seen_at: new Date().toISOString() }).eq('id', uid).then(() => {});
+    ping();
+    const iv = setInterval(ping, 45000);
+    return () => { clearInterval(iv); supabase.removeChannel(ch); };
+  }, [isAuthenticated, user?.id]);
+
   return null;
 };
 
