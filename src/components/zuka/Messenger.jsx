@@ -260,7 +260,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
             const isPhoto = typeof m.content === 'string' && m.content.startsWith('[photo]');
             const photoSrc = isPhoto ? m.content.replace('[photo]', '') : '';
             return (
-              <div key={m.id} style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: '75%', display: 'flex', alignItems: 'flex-end', gap: '6px' }}>
+              <div key={m.id} style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: activePeer?.is_ai ? '88%' : '75%', display: 'flex', alignItems: 'flex-end', gap: '6px' }}>
                 {!mine && (
                   <div style={{ width: '26px', height: '26px', borderRadius: '50%', backgroundColor: '#1877F2', color: '#FFFFFF', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 700, flexShrink: 0 }}>
                     {activePeer.avatar_url ? <img src={activePeer.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : peerName.charAt(0).toUpperCase()}
@@ -269,8 +269,8 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
                 {isPhoto ? (
                   <img src={photoSrc} alt="" style={{ maxWidth: '220px', borderRadius: '16px' }} />
                 ) : (
-                  <div style={{ backgroundColor: mine ? '#0084FF' : '#F0F2F5', color: mine ? '#FFFFFF' : '#050505', padding: '9px 14px', borderRadius: '18px', fontSize: '15px', lineHeight: '1.35' }}>
-                    <span style={{ whiteSpace: "pre-wrap" }}>{m.content}</span>
+                  <div style={{ backgroundColor: mine ? '#0084FF' : '#F0F2F5', color: mine ? '#FFFFFF' : '#050505', padding: '9px 14px', borderRadius: '18px', fontSize: activePeer?.is_ai ? '16.5px' : '15px', lineHeight: activePeer?.is_ai ? '1.5' : '1.35' }}>
+                    <span style={{ whiteSpace: "pre-wrap" }}>{String(m.content||"").split(/(\*\*[^*]+\*\*)/g).map((p,i)=>p.startsWith("**")&&p.endsWith("**")?<strong key={i}>{p.slice(2,-2)}</strong>:p)}</span>
                   </div>
                 )}
               </div>
