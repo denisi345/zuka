@@ -391,7 +391,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
                   {peer.is_verified && <ZukaBadge size={15} />}
                 </div>
                 <div style={{ fontSize: '13px', color: '#65676B', marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  Tap to start chatting · Active now
+                  {(()=>{const lm=lastMap[peer.id];if(!lm)return"Tap to start chatting · Active now";const t=String(lm.content||"").startsWith("[photo]")?"Sent a photo":lm.content;return(String(lm.sender_id)===String(currentUser?.id)?"You: ":"")+t;})()}
                 </div>
               </div>
             </div>
