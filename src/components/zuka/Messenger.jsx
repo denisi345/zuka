@@ -76,7 +76,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     setPeers(list);
   }
 
-  useEffect(() => { if (!activePeer || activePeer.is_ai || !currentUser?.id) return; try { const c = JSON.parse(localStorage.getItem(`zuka_chat_${currentUser.id}_${activePeer.id}`) || "[]"); if (Array.isArray(c) && c.length) setMessages(c); } catch (_) {} loadThread(); const iv = setInterval(loadThread, 4000); return () => clearInterval(iv); }, [activePeer?.id, currentUser?.id]);
+  useEffect(() => { if (!activePeer || activePeer.is_ai || !currentUser?.id) return; try { const c = JSON.parse(localStorage.getItem(`zuka_chat_${currentUser.id}_${activePeer.id}`) || "[]"); if (Array.isArray(c) && c.length) setMessages(c); } catch (_) {} loadThread(); const iv = setInterval(loadThread, 4000); const ch = supabase.channel("zuka-rt-"+currentUser.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},()=>loadThread()).subscribe(); return () => { clearInterval(iv); supabase.removeChannel(ch); }; }, [activePeer?.id, currentUser?.id]);
 
   async function loadThread() {
     try {
