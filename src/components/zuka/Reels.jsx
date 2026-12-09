@@ -217,6 +217,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
     return () => { alive = false; };
   }, [userProfile?.id]);
 
+  useEffect(() => { const ch = supabase.channel("zuka-reels-rt").on("postgres_changes",{event:"INSERT",schema:"public",table:"reel_comments"},({new:c})=>{if(!c)return;setReels(prev=>prev.map(r=>String(r.id)===String(c.reel_id)?{...r,comments:(r.comments||0)+1}:r));}).on("postgres_changes",{event:"*",schema:"public",table:"reel_likes"},({new:n,old:o,eventType})=>{const rid=(n||o)?.reel_id;if(!rid)return;const d=eventType==="INSERT"?1:eventType==="DELETE"?-1:0;if(d)setReels(prev=>prev.map(r=>String(r.id)===String(rid)?{...r,likes:Math.max(0,(r.likes||0)+d)}:r));}).subscribe(); return ()=>supabase.removeChannel(ch); }, []);
   const visibleReels = React.useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return reels;
