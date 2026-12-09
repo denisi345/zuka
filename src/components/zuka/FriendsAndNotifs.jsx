@@ -170,7 +170,7 @@ export function NotificationsView({ userProfile, onOpenTab, onOpenUserProfile })
   const [notifs, setNotifs] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => { loadNotifications(); }, [userProfile?.id]);
+  useEffect(() => { loadNotifications(); if(!userProfile?.id)return; const ch=supabase.channel("zuka-nt-"+userProfile.id).on("postgres_changes",{event:"*",schema:"public",table:"messages"},loadNotifications).on("postgres_changes",{event:"*",schema:"public",table:"friendships"},loadNotifications).subscribe(); return ()=>supabase.removeChannel(ch); }, [userProfile?.id]);
 
   async function loadNotifications() {
     setLoading(true);
@@ -189,7 +189,7 @@ export function NotificationsView({ userProfile, onOpenTab, onOpenUserProfile })
       const { data: msgs } = await supabase
         .from('messages')
         .select('id, content, created_at')
-        .eq('receiver_id', userProfile.id)
+        .eq('receiver_id', userProfile.id).eq('is_read', false)
         .order('created_at', { ascending: false })
         .limit(10);
       if (Array.isArray(msgs)) {
