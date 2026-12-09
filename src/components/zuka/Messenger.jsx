@@ -45,7 +45,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
   const [aiHistory, setAiHistory] = useState(() => { try { const s = localStorage.getItem("zuka_ai_history"); const p = s ? JSON.parse(s) : null; return Array.isArray(p) && p.length ? p : AI_DEF; } catch (_) { return AI_DEF; } });
   useEffect(() => { try { localStorage.setItem("zuka_ai_history", JSON.stringify(aiHistory.slice(-40))); } catch (_) {} }, [aiHistory]);
   const [lastMap, setLastMap] = useState({});
-  useEffect(() => { if (!currentUser?.id) return; supabase.from("messages").select("sender_id,receiver_id,content,created_at").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(200).then(({data})=>{const m={};(data||[]).forEach(r=>{const pid=String(r.sender_id)===String(currentUser.id)?r.receiver_id:r.sender_id;if(!m[pid])m[pid]=r;});setLastMap(m);}); }, [currentUser?.id, thread.length]);
+  useEffect(() => { if (!currentUser?.id) return; supabase.from("messages").select("sender_id,receiver_id,content,created_at").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(200).then(({data})=>{const m={};(data||[]).forEach(r=>{const pid=String(r.sender_id)===String(currentUser.id)?r.receiver_id:r.sender_id;if(!m[pid])m[pid]=r;});setLastMap(m);}); }, [currentUser?.id, messages.length]);
   const [aiTyping, setAiTyping] = useState(false);
   const [callBanner, setCallBanner] = useState("");
   const [activeCall, setActiveCall] = useState(null);
@@ -85,7 +85,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
         .select('*')
         .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${activePeer.id}),and(sender_id.eq.${activePeer.id},receiver_id.eq.${currentUser.id})`)
         .order('created_at', { ascending: true });
-      if (Array.isArray(data) && data.length) { setMessages(data); try { localStorage.setItem(`zuka_chat_${currentUser.id}_${activePeer.id}`, JSON.stringify(data.slice(-80))); } catch (_) {} }
+      if (Array.isArray(data) && data.length) { setMessages(data); supabase.from('messages').update({is_read:true}).eq('receiver_id',currentUser.id).eq('sender_id',activePeer.id).eq('is_read',false).then(()=>{}); try { localStorage.setItem(`zuka_chat_${currentUser.id}_${activePeer.id}`, JSON.stringify(data.slice(-80))); } catch (_) {} }
     } catch (_) {}
   }
 
