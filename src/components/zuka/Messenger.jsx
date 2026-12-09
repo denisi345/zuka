@@ -383,7 +383,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     <div style={{ width: "54px", height: "54px", borderRadius: "50%", backgroundColor: "#1877F2", color: "#FFFFFF", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "20px" }}>
                 {p.avatar_url ? <img src={p.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : pName.charAt(0).toUpperCase()}
                 </div>
-    {isOnline(p.id) && <span style={{ position: "absolute", bottom: "1px", right: "1px", width: "14px", height: "14px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2.5px solid #FFFFFF", zIndex: 5 }} />}
+    {isOnline(p.id) && isOnline(peer.id) && <span style={{ position: "absolute", bottom: "1px", right: "1px", width: "14px", height: "14px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2.5px solid #FFFFFF", zIndex: 5 }} />}
   </div>
               <span style={{ fontSize: '13.5px', fontWeight: 500, color: '#050505', marginTop: '5px', maxWidth: '62px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{pName}</span>
             </div>
