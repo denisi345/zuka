@@ -274,6 +274,19 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
               <Lock size={12} /> <span>Messages and calls are secured with end-to-end encryption.</span>
             </div>
           </div>
+{thread.length === 0 && !activePeer?.is_ai && (() => {
+  const first = String(peerName || 'there').trim().split(/\s+/)[0];
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '24px', marginBottom: '8px' }}>
+      <div style={{ fontSize: '13.5px', color: '#65676B', marginBottom: '12px' }}>Tap a message to send it.</div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px' }}>
+        {['Hey 👋', `Hello, ${first}!`, `Hi ${first}!`].map((msg) => (
+          <button key={msg} type="button" onClick={() => { setText(msg); setTimeout(() => sendTextOrThumbs(msg), 20); }} style={{ backgroundColor: '#FFFFFF', border: '1px solid #E4E6EB', borderRadius: '20px', padding: '8px 16px', fontSize: '15px', fontWeight: 600, color: '#050505', boxShadow: '0 1px 3px rgba(0,0,0,0.08)', cursor: 'pointer' }}>{msg}</button>
+        ))}
+      </div>
+    </div>
+  );
+})()}
 
           {thread.map((m, idx) => {
             const mine = String(m.sender_id) === String(currentUser?.id) || m.sender_id === 'me';
