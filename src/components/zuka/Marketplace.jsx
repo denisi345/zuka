@@ -43,7 +43,7 @@ export default function Marketplace({ userProfile, onMessageSeller, onOpenUserPr
     condition: 'New', location: '', imageUrl: '', description: '', file: null
   });
 
-  useEffect(() => { loadListings(); }, []);
+  useEffect(() => { loadListings(); const ch=supabase.channel("zuka-mp-rt").on("postgres_changes",{event:"*",schema:"public",table:"marketplace_listings"},loadListings).on("postgres_changes",{event:"*",schema:"public",table:"marketplace_items"},loadListings).subscribe(); return ()=>supabase.removeChannel(ch); }, []);
 
   async function loadListings() {
     setLoading(true);
