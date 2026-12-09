@@ -139,10 +139,9 @@ export function FriendsView({ userProfile, onMessageUser, onOpenUserProfile }) {
                         <button type="button" onClick={() => handleAccept(rel.id)} style={{ flex: 1, backgroundColor: '#1877F2', color: '#FFFFFF', border: 'none', borderRadius: '6px', padding: '7px 12px', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}>Confirm</button>
                         <button type="button" onClick={() => handleDecline(rel.id)} style={{ flex: 1, backgroundColor: '#E4E6EB', color: '#050505', border: 'none', borderRadius: '6px', padding: '7px 12px', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}>Delete</button>
                       </>
-                    ) : isFriend ? (
-                      <button type="button" onClick={() => onMessageUser && onMessageUser(person)} style={{ flex: 1, backgroundColor: '#E7F3FF', color: '#1877F2', border: 'none', borderRadius: '6px', padding: '7px 12px', fontSize: '14px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', cursor: 'pointer' }}>
+                    ) : isFriend ? (<><button type="button" onClick={() => onMessageUser && onMessageUser(person)} style={{ flex: 1, backgroundColor: '#E7F3FF', color: '#1877F2', border: 'none', borderRadius: '6px', padding: '7px 12px', fontSize: '14px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', cursor: 'pointer' }}>
                         <MessageCircle size={16} /> Message
-                      </button>
+                      </button><button type="button" onClick={()=>handleDecline(rel.id)} style={{backgroundColor:"#E4E6EB",color:"#050505",border:"none",borderRadius:"6px",padding:"7px 12px",fontSize:"14px",fontWeight:600,cursor:"pointer"}}>Unfriend</button></>
                     ) : isOutgoing ? (
                       <button type="button" onClick={() => handleDecline(rel.id)} style={{ flex: 1, backgroundColor: '#E4E6EB', color: '#050505', border: 'none', borderRadius: '6px', padding: '7px 12px', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}>
                         Request Sent (Cancel)
