@@ -46,19 +46,24 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
   useEffect(() => { try { localStorage.setItem("zuka_ai_history", JSON.stringify(aiHistory.slice(-40))); } catch (_) {} }, [aiHistory]);
   const [lastMap, setLastMap] = useState({});
   useEffect(() => { if (!currentUser?.id) return; supabase.from("messages").select("sender_id,receiver_id,content,created_at").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(200).then(({data})=>{const m={};(data||[]).forEach(r=>{const pid=String(r.sender_id)===String(currentUser.id)?r.receiver_id:r.sender_id;if(!m[pid])m[pid]=r;});setLastMap(m);}); }, [currentUser?.id, messages.length]);
-  const [onlineIds, setOnlineIds] = useState(new Set());
-  const isOnline = (uid) => uid === 'zuka-ai' || onlineIds.has(String(uid));
+  const [onlineIds, setOnlineIds] = useState(() => new Set(window.__ZUKA_ONLINE_IDS__ || []));
+  const isOnline = (uid) => uid === 'zuka-ai' || onlineIds.has(String(uid)) || (window.__ZUKA_ONLINE_IDS__ && window.__ZUKA_ONLINE_IDS__.has(String(uid)));
+  const getActiveLabel = (p) => {
+    if (!p) return '';
+    if (isOnline(p.id)) return 'Active now';
+    if (!p.last_seen_at) return '';
+    const mins = Math.floor((Date.now() - new Date(p.last_seen_at).getTime()) / 60000);
+    if (mins < 2) return 'Active now';
+    if (mins < 60) return 'Active ' + mins + 'm ago';
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return 'Active ' + hrs + 'h ago';
+    return '';
+  };
   useEffect(() => {
-    if (!currentUser?.id) return;
-    const ch = supabase.channel('zuka-online-presence', { config: { presence: { key: String(currentUser.id) } } });
-    ch.on('presence', { event: 'sync' }, () => {
-      const st = ch.presenceState();
-      setOnlineIds(new Set(Object.keys(st)));
-    }).subscribe(async (status) => {
-      if (status === 'SUBSCRIBED') await ch.track({ user_id: String(currentUser.id), online_at: Date.now() });
-    });
-    return () => { supabase.removeChannel(ch); };
-  }, [currentUser?.id]);
+    const onP = (e) => setOnlineIds(new Set(e.detail || window.__ZUKA_ONLINE_IDS__ || []));
+    window.addEventListener('zuka-presence', onP);
+    return () => window.removeEventListener('zuka-presence', onP);
+  }, []);
   const [aiTyping, setAiTyping] = useState(false);
   const [callBanner, setCallBanner] = useState("");
   const [activeCall, setActiveCall] = useState(null);
@@ -226,7 +231,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{peerName}</span>
                 {activePeer.is_verified && <ZukaBadge size={15} />}
               </div>
-              <div style={{ fontSize: '11px', color: '#65676B' }}>{isOnline(activePeer.id) ? 'Active now' : 'Offline'}</div>
+              <div style={{ fontSize: '11px', color: '#65676B' }}>{getActiveLabel(activePeer)}</div>
             </div>
           </div>
 
@@ -423,7 +428,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
                   {peer.is_verified && <ZukaBadge size={15} />}
                 </div>
                 <div style={{ fontSize: '13px', color: '#65676B', marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {(()=>{const lm=lastMap[peer.id];if(!lm)return(isOnline(peer.id) ? "Tap to start chatting · Active now" : "Tap to start chatting");const t=String(lm.content||"").startsWith("[photo]")?"Sent a photo":lm.content;return(String(lm.sender_id)===String(currentUser?.id)?"You: ":"")+t;})()}
+                  {(()=>{const lm=lastMap[peer.id];if(!lm)return(getActiveLabel(peer) ? "Tap to start chatting · " + getActiveLabel(peer) : "Tap to start chatting");const t=String(lm.content||"").startsWith("[photo]")?"Sent a photo":lm.content;return(String(lm.sender_id)===String(currentUser?.id)?"You: ":"")+t;})()}
                 </div>
               </div>
             </div>
