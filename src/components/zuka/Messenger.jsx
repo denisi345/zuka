@@ -219,14 +219,14 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     <div style={{ width: "38px", height: "38px", borderRadius: "50%", backgroundColor: "#1877F2", color: "#FFFFFF", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700 }}>
               {activePeer.is_ai ? <Sparkles size={19} /> : activePeer.avatar_url ? <img src={activePeer.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : peerName.charAt(0).toUpperCase()}
               </div>
-    <span style={{ position: "absolute", bottom: "0px", right: "0px", width: "11px", height: "11px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2px solid #FFFFFF", zIndex: 5 }} />
+    {isOnline(activePeer.id) && <span style={{ position: "absolute", bottom: "0px", right: "0px", width: "11px", height: "11px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2px solid #FFFFFF", zIndex: 5 }} />}
   </div>
             <div style={{ minWidth: 0 }}>
               <div style={{ fontWeight: 700, fontSize: '17px', color: '#050505', display: 'flex', alignItems: 'center' }}>
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{peerName}</span>
                 {activePeer.is_verified && <ZukaBadge size={15} />}
               </div>
-              <div style={{ fontSize: '11px', color: '#65676B' }}>Active now</div>
+              <div style={{ fontSize: '11px', color: '#65676B' }}>{isOnline(activePeer.id) ? 'Active now' : 'Offline'}</div>
             </div>
           </div>
 
@@ -366,7 +366,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     <div style={{ width: "54px", height: "54px", borderRadius: "50%", backgroundColor: "#1877F2", color: "#FFFFFF", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "20px" }}>
                 {p.avatar_url ? <img src={p.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : pName.charAt(0).toUpperCase()}
                 </div>
-    <span style={{ position: "absolute", bottom: "1px", right: "1px", width: "14px", height: "14px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2.5px solid #FFFFFF", zIndex: 5 }} />
+    {isOnline(p.id) && isOnline(peer.id) && <span style={{ position: "absolute", bottom: "1px", right: "1px", width: "14px", height: "14px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2.5px solid #FFFFFF", zIndex: 5 }} />}
   </div>
               <span style={{ fontSize: '11px', color: '#050505', marginTop: '4px', maxWidth: '62px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{pName}</span>
             </div>
@@ -384,7 +384,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
               <span>ZUKA AI</span>
               <ZukaBadge size={15} />
             </div>
-            <div style={{ fontSize: '13px', color: '#65676B', marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <div style={{ fontSize: '15.5px', color: '#65676B', marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               Ask ZUKA AI anything · Tap to chat
             </div>
           </div>
@@ -401,12 +401,12 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     <span style={{ position: "absolute", bottom: "1px", right: "1px", width: "14px", height: "14px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2.5px solid #FFFFFF", zIndex: 5 }} />
   </div>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontWeight: 700, fontSize: '15px', color: '#050505', display: 'flex', alignItems: 'center' }}>
+                <div style={{ fontWeight: 700, fontSize: '17.5px', color: '#050505', display: 'flex', alignItems: 'center' }}>
                   <span>{name}</span>
                   {peer.is_verified && <ZukaBadge size={15} />}
                 </div>
                 <div style={{ fontSize: '13px', color: '#65676B', marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {(()=>{const lm=lastMap[peer.id];if(!lm)return"Tap to start chatting · Active now";const t=String(lm.content||"").startsWith("[photo]")?"Sent a photo":lm.content;return(String(lm.sender_id)===String(currentUser?.id)?"You: ":"")+t;})()}
+                  {(()=>{const lm=lastMap[peer.id];if(!lm)return(isOnline(peer.id) ? "Tap to start chatting · Active now" : "Tap to start chatting");const t=String(lm.content||"").startsWith("[photo]")?"Sent a photo":lm.content;return(String(lm.sender_id)===String(currentUser?.id)?"You: ":"")+t;})()}
                 </div>
               </div>
             </div>
