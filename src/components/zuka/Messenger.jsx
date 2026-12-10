@@ -367,9 +367,26 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     <div style={{ backgroundColor: '#FFFFFF', minHeight: 'calc(100vh - 98px)', paddingBottom: '88px', position: 'relative' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 14px 8px' }}>
         <h2 style={{ margin: 0, fontSize: '24px', fontWeight: 800, color: '#050505' }}>Messages</h2>
-        <button type="button" onClick={() => setSearchOpen(!searchOpen)} aria-label="Search messages" style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: '#F0F2F5', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#050505' }}>
-          <Search size={19} />
-        </button>
+        <style>{`@keyframes zukaGoldShimmer{0%,100%{background-position:0% 50%;box-shadow:0 0 8px rgba(245,158,11,0.45);transform:scale(1)}50%{background-position:100% 50%;box-shadow:0 0 18px rgba(255,215,0,0.95);transform:scale(1.04)}}`}</style>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <button type="button" onClick={() => setSafePayOpen(true)} style={{ background: 'linear-gradient(110deg, #D97706 0%, #FBBF24 45%, #FEF08A 55%, #D97706 100%)', backgroundSize: '200% 200%', animation: 'zukaGoldShimmer 2.4s ease-in-out infinite', border: '1px solid #FDE047', borderRadius: '999px', padding: '7px 13px', display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#1F1300', fontWeight: 800, fontSize: '13px', letterSpacing: '0.2px' }}>
+            <span>🛡️</span><span>Safe-Pay</span>
+          </button>
+          <button type="button" onClick={() => setSearchOpen(!searchOpen)} aria-label="Search messages" style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: '#F0F2F5', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#050505' }}>
+            <Search size={19} />
+          </button>
+        </div>
+        {safePayOpen && (
+          <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.55)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '14px' }}>
+            <div style={{ backgroundColor: '#FFFFFF', borderRadius: '20px', width: '100%', maxWidth: '460px', maxHeight: '85vh', overflowY: 'auto', padding: '14px', boxShadow: '0 12px 36px rgba(0,0,0,0.28)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', paddingBottom: '8px', borderBottom: '1px solid #E4E6EB' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, fontSize: '17px', color: '#B45309' }}><span>🛡️</span><span>ZUKA Safe-Pay Escrow</span></div>
+                <button type="button" onClick={() => setSafePayOpen(false)} style={{ backgroundColor: '#F0F2F5', border: 'none', borderRadius: '50%', width: '32px', height: '32px', fontWeight: 800, cursor: 'pointer' }}>✕</button>
+              </div>
+              <MarketplaceOrdersEscrow userId={currentUser?.id} />
+            </div>
+          </div>
+        )}
       </div>
 
       {searchOpen && (
