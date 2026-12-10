@@ -1,3 +1,4 @@
+import MarketplaceOrdersEscrow from './MarketplaceOrdersEscrow';
 import { isGateOpen } from "../../lib/gatekeeper";
 import { uploadToR2 } from "../../lib/r2Upload";
 import { createPortal } from "react-dom";
@@ -64,6 +65,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     window.addEventListener('zuka-presence', onP);
     return () => window.removeEventListener('zuka-presence', onP);
   }, []);
+  const [safePayOpen, setSafePayOpen] = useState(false);
   const [aiTyping, setAiTyping] = useState(false);
   const [callBanner, setCallBanner] = useState("");
   const [activeCall, setActiveCall] = useState(null);
