@@ -7,7 +7,7 @@ export default function ZukaDiagnostics() {
   const [running, setRunning] = useState(false);
 
   const logErr = (source, message) => {
-    supabase.from('zuka_error_logs').insert({ source, message: String(message || '').slice(0, 500), page_url: window.location.href }).catch(() => {});
+    supabase.from('zuka_error_logs').insert({ source, message: String(message || '').slice(0, 500), page_url: window.location.href }).then(() => {}, () => {});
   };
 
   useEffect(() => {
