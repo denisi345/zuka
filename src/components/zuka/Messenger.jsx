@@ -65,7 +65,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     window.addEventListener('zuka-presence', onP);
     return () => window.removeEventListener('zuka-presence', onP);
   }, []);
-  const [safePayOpen, setSafePayOpen] = useState(false);
+  const [safePayOpen, setSafePayOpen] = useState(false); const [safePayOn, setSafePayOn] = useState(true); useEffect(()=>{supabase.from("marketplace_settings").select("safepay_enabled").eq("id",1).maybeSingle().then(({data})=>{if(data&&data.safepay_enabled===false)setSafePayOn(false);});},[]);
   const [aiTyping, setAiTyping] = useState(false);
   const [callBanner, setCallBanner] = useState("");
   const [activeCall, setActiveCall] = useState(null);
@@ -369,9 +369,8 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
         <h2 style={{ margin: 0, fontSize: '24px', fontWeight: 800, color: '#050505' }}>Messages</h2>
         <style>{`@keyframes zukaGoldShimmer{0%,100%{background-position:0% 50%;box-shadow:0 0 8px rgba(245,158,11,0.45);transform:scale(1)}50%{background-position:100% 50%;box-shadow:0 0 18px rgba(255,215,0,0.95);transform:scale(1.04)}}`}</style>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <button type="button" onClick={() => setSafePayOpen(true)} style={{ background: 'linear-gradient(110deg, #D97706 0%, #FBBF24 45%, #FEF08A 55%, #D97706 100%)', backgroundSize: '200% 200%', animation: 'zukaGoldShimmer 2.4s ease-in-out infinite', border: '1px solid #FDE047', borderRadius: '999px', padding: '7px 13px', display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#1F1300', fontWeight: 800, fontSize: '13px', letterSpacing: '0.2px' }}>
-            <span>🛡️</span><span>Safe-Pay</span>
-          </button>
+          {safePayOn && <button type="button" onClick={() => setSafePayOpen(true)} style={{ background: 'linear-gradient(110deg, #D97706 0%, #FBBF24 45%, #FEF08A 55%, #D97706 100%)', backgroundSize: '200% 200%', animation: 'zukaGoldShimmer 2.4s ease-in-out infinite', border: '1px solid #FDE047', borderRadius: '999px', padding: '7px 13px', display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#1F1300', fontWeight: 800, fontSize: '13px', letterSpacing: '0.2px' }}>
+            <span>🛡️</span><span>Safe-Pay</span></button>}
           <button type="button" onClick={() => setSearchOpen(!searchOpen)} aria-label="Search messages" style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: '#F0F2F5', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#050505' }}>
             <Search size={19} />
           </button>
