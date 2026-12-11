@@ -23,7 +23,7 @@ export default function GuestSafePay() {
 
   useEffect(() => {
     if (orderId && token) {
-      supabase.from("marketplace_orders").select("*").eq("id", orderId).eq("guest_token", token).maybeSingle().then(({ data }) => { if (data) setOrder(data); });
+      supabase.from("marketplace_orders").select("*").eq("id", orderId).eq("guest_token", token).maybeSingle().then(({ data }) => { if (!data) return; if (data.escrow_status === "held" && data.delivery_status !== "disputed" && data.auto_release_at && new Date(data.auto_release_at).getTime() <= Date.now()) { supabase.from("marketplace_orders").update({ delivery_status: "delivered", escrow_status: "released", updated_at: new Date().toISOString() }).eq("id", data.id).eq("guest_token", token); setOrder({ ...data, delivery_status: "delivered", escrow_status: "released" }); setMsg("⏰ +1h grace period ended. Payment auto-released to seller!"); } else { setOrder(data); } });
       return;
     }
     if (!sellerId) return;
@@ -42,6 +42,7 @@ export default function GuestSafePay() {
       const isCard = prov === "card";
       const gToken = Math.random().toString(36).slice(2) + Date.now().toString(36);
       const dPin = String(Math.floor(1000 + Math.random() * 9000));
+      const autoRel = new Date(Date.now() + (Number(hours || 24) + 1) * 3600000).toISOString();
       const { data: reqRow } = await supabase.from("payment_requests").insert({
         user_id: sellerId,
         request_type: "safepay_guest",
@@ -60,7 +61,7 @@ export default function GuestSafePay() {
         setBusy(false);
         return;
       }
-      const { data: ord } = await supabase.from("marketplace_orders").insert({ seller_id: sellerId, item_title: item.trim() + " (" + buyerName.trim() + " • " + hours + "h)", amount: n, currency: cur, escrow_status: "held", delivery_status: "processing", guest_token: gToken, delivery_pin: dPin, buyer_phone: phone.trim() }).select("id").single();
+      const { data: ord } = await supabase.from("marketplace_orders").insert({ seller_id: sellerId, item_title: item.trim() + " (" + buyerName.trim() + " • " + hours + "h)", amount: n, currency: cur, escrow_status: "held", delivery_status: "processing", guest_token: gToken, delivery_pin: dPin, buyer_phone: phone.trim(), auto_release_at: autoRel }).select("id").single();
       const link = window.location.origin + "/pay?order=" + (ord?.id || reqRow?.id) + "&token=" + gToken;
       setPinCode(dPin); setReceiptUrl(link);
       await supabase.from("notifications").insert({
