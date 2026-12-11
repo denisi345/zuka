@@ -65,7 +65,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
     window.addEventListener('zuka-presence', onP);
     return () => window.removeEventListener('zuka-presence', onP);
   }, []);
-  const [safePayOpen, setSafePayOpen] = useState(false); const [safePayOn, setSafePayOn] = useState(true); useEffect(()=>{supabase.from("marketplace_settings").select("safepay_enabled").eq("id",1).maybeSingle().then(({data})=>{if(data&&data.safepay_enabled===false)setSafePayOn(false);});},[]);
+  const [safePayOpen, setSafePayOpen] = useState(()=>Boolean(localStorage.getItem("zuka_safepay_deal"))); const [safePayOn, setSafePayOn] = useState(true); useEffect(()=>{supabase.from("marketplace_settings").select("safepay_enabled").eq("id",1).maybeSingle().then(({data})=>{if(data&&data.safepay_enabled===false)setSafePayOn(false);});},[]);
   const [aiTyping, setAiTyping] = useState(false);
   const [callBanner, setCallBanner] = useState("");
   const [activeCall, setActiveCall] = useState(null);
