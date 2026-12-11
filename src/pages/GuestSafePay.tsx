@@ -97,6 +97,7 @@ export default function GuestSafePay() {
           <span className="text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">VERIFIED ESCROW</span>
         </div>
 
+        <div className="bg-amber-400/10 border border-amber-400/30 rounded-xl p-3 text-[11px] text-amber-100 space-y-1"><div className="font-extrabold text-amber-300">🛡️ Buyer Protection Rules</div><div>1. Your payment is securely held by ZUKA until you receive your item.</div><div>2. After receiving your item: use your <strong>Confirm Link</strong> if you have internet, or send your <strong>4-Digit PIN</strong> directly to the seller if offline.</div><div>3. If you do not receive your item on time, click <strong>Not Received</strong> before the +1h grace ends.</div><div>4. If agreed time + 1h grace passes with no dispute, payment auto-releases to the seller.</div></div>
         {seller && (
           <div className="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/10">
             <img src={seller.avatar_url || "/zuka-192.png"} alt="" className="w-11 h-11 rounded-full object-cover border border-amber-400" />
@@ -156,10 +157,6 @@ export default function GuestSafePay() {
             <div className="text-3xl">🎉🛡️</div>
             <div className="font-black text-base text-emerald-400">Safe-Pay Escrow Initiated!</div>
             <div className="text-xs text-slate-300">{msg}</div>
-            <div className="bg-amber-400/10 border border-amber-400/30 rounded-xl p-3 text-xs text-amber-200">
-              Install <strong>ZUKA App</strong> & create your free account with phone <strong>{phone || buyerName}</strong> to track delivery and release payment!
-            </div>
-            <div className="bg-white/5 border border-white/10 rounded-xl p-2.5 text-left text-xs space-y-1"><div className="text-amber-300 font-bold">🔑 Delivery PIN: <span className="text-white text-sm">{pinCode}</span></div><div className="text-slate-400">Give PIN only upon delivery, or save your confirm/dispute link below:</div></div>
             <a href={"sms:" + phone + "?body=" + encodeURIComponent("ZUKA Safe-Pay (PIN: " + pinCode + "): Confirm delivery or report issue within " + hours + "h: " + receiptUrl)} className="block w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">📩 Save Link & PIN to SMS</a>
             <a href={receiptUrl} className="block w-full py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs">📋 Open Confirm / Dispute Page</a>
             <a href="/signup" className="block w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-sm">
