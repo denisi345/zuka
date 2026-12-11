@@ -1,3 +1,4 @@
+import { ZUKA_LANGS, useZukaLang } from "@/lib/i18n";
 import { isGateOpen } from "../../lib/gatekeeper";
 import { Wallet, Heart } from "lucide-react";
 import React, { useState } from 'react';
@@ -10,6 +11,7 @@ import { TrendingUp } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
 export default function ZukaMenu({ profile, onClose, onNavigateTab, onOpenProfile, onOpenAI, onLogout }) {
+  const { lang, setLang, t } = useZukaLang();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => document.body.style.filter === 'invert(0.92) hue-rotate(180deg)');
@@ -126,12 +128,13 @@ export default function ZukaMenu({ profile, onClose, onNavigateTab, onOpenProfil
             </div>
           )}
 
-          <button
+          <div style={{ backgroundColor: "#FFFFFF", borderRadius: "12px", padding: "12px", marginBottom: "10px", border: "1px solid #E4E6EB" }}><div style={{ fontWeight: 700, fontSize: "14px", marginBottom: "8px", color: "#050505" }}>🌐 {t("language")}</div><div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>{ZUKA_LANGS.map((l) => (<button key={l.code} type="button" onClick={() => setLang(l.code)} style={{ padding: "5px 10px", borderRadius: "999px", border: lang === l.code ? "1px solid #1877F2" : "1px solid #E4E6EB", backgroundColor: lang === l.code ? "#E7F3FF" : "#F0F2F5", color: lang === l.code ? "#1877F2" : "#050505", fontSize: "12px", fontWeight: lang === l.code ? 700 : 500, cursor: "pointer" }}>{l.flag} {l.label}</button>))}</div></div>
+<button
             type="button"
             onClick={onLogout}
             style={{ width: '100%', marginTop: '10px', padding: '12px', borderRadius: '10px', border: 'none', backgroundColor: '#E4E6EB', color: '#050505', fontWeight: 700, fontSize: '15px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', cursor: 'pointer' }}
           >
-            <LogOut size={18} /> Log Out
+            <LogOut size={18} /> {t("logout")}
           </button>
         </div>
       </div>

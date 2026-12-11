@@ -1,3 +1,4 @@
+import { useZukaLang } from "@/lib/i18n";
 import { uploadToR2 } from "../../lib/r2Upload";
 import { compressImageFile } from "./imageCompressor";
 import React, { useState, useRef, useEffect } from 'react';
@@ -5,6 +6,7 @@ import { Image, Video, Music, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
 export default function CreatePost({ userProfile, onCreatePost }) {
+  const { t } = useZukaLang();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
   const [mediaFile, setMediaFile] = useState(null);
@@ -71,7 +73,7 @@ export default function CreatePost({ userProfile, onCreatePost }) {
           <span style={{ position: 'absolute', bottom: '0px', right: '0px', width: "13px", height: "13px", borderRadius: "50%", backgroundColor: "#31A24C", border: "2.5px solid #FFFFFF", zIndex: 5 }} />
         </div>
         <button type="button" onClick={() => setOpen(true)} style={{ flex: 1, height: '40px', borderRadius: '20px', border: '1px solid #CED0D4', backgroundColor: '#F0F2F5', color: '#65676B', textAlign: 'left', padding: '0 16px', fontSize: '15px', cursor: 'pointer' }}>
-          What's on your mind?
+          {t("createPost")}
         </button>
         <button type="button" onClick={() => photoInputRef.current?.click()} aria-label="Photo" style={{ background: 'none', border: 'none', color: '#45BD62', display: 'flex', flexDirection: 'column', alignItems: 'center', fontSize: '11px', fontWeight: 600, cursor: 'pointer' }}>
           <Image size={22} />

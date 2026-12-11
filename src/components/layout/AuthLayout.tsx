@@ -18,7 +18,7 @@ const AuthLayout = ({ children }: AuthLayoutProps) => {
           {children}
         </div>
 
-        <div className="mt-6 flex flex-wrap justify-center gap-2 max-w-md">
+        <div className="mt-6 pt-3 border-t border-white/10 flex flex-wrap justify-center gap-x-3 gap-y-1.5 max-w-md text-xs">
           {ZUKA_LANGS.map((item) => (
             <button
               key={item.code}
