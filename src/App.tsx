@@ -1,3 +1,4 @@
+import GuestSafePay from "./pages/GuestSafePay";
 import { supabase } from "./integrations/supabase/client";
 import { isGateOpen } from "./lib/gatekeeper";
 import { enablePushNotifications } from "./lib/pushNotifications";
@@ -107,6 +108,7 @@ const App = () => (
           {/* Public routes */}
           <Route path="/" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+            <Route path="/pay" element={<GuestSafePay />} />
           
           {/* Protected routes */}
           <Route 
