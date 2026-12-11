@@ -1,3 +1,4 @@
+import { ZUKA_LANGS, useZukaLang } from "@/lib/i18n";
 import React, { useState, useEffect } from 'react';
 import { Home, Users, MessageCircle, Film, Bell, Store, Plus, Search, Menu, SquarePen, CirclePlus, Clapperboard, MessageSquareQuote, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -39,6 +40,7 @@ export default function Header({ activeTab, setActiveTab, onOpenMenu, unreadCoun
     }
   }
 
+  const { lang, setLang } = useZukaLang();
   async function handlePublishNote(e) {
     e.preventDefault();
     const txt = noteText.trim();
@@ -63,7 +65,10 @@ export default function Header({ activeTab, setActiveTab, onOpenMenu, unreadCoun
           ZUKA
         </button>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+    <select aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value)} style={{ height: '34px', borderRadius: '999px', border: '1px solid #E4E6EB', backgroundColor: '#F0F2F5', padding: '0 8px', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}>
+      {ZUKA_LANGS.map((l) => (<option key={l.code} value={l.code}>{l.flag} {l.code.toUpperCase()}</option>))}
+    </select>
           <button type="button" onClick={() => setPlusOpen(!plusOpen)} aria-label="Create" style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: plusOpen ? '#D8DADF' : '#E4E6EB', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#050505', cursor: 'pointer' }}>
             <Plus size={20} />
           </button>
