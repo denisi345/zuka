@@ -1,3 +1,4 @@
+import { useZukaLang } from "@/lib/i18n";
 
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -28,6 +29,7 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 const Login = () => {
+  const { t } = useZukaLang();
   console.log("🔄 [LOGIN PAGE] Rendering Login component");
   const login = useAuthStore((state) => state.login);
   const user = useAuthStore((state) => state.user);
