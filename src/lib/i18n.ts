@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 
 export const ZUKA_LANGS = [
-  { code: "en", label: "English" },
-  { code: "sw", label: "Kiswahili" },
-  { code: "fr", label: "Français" },
-  { code: "ar", label: "العربية" },
-  { code: "es", label: "Español" },
-  { code: "pt", label: "Português" },
-  { code: "zh", label: "中文" },
+  { code: "en", flag: "🇬🇧", label: "English" },
+  { code: "sw", flag: "🇹🇿", label: "Kiswahili" },
+  { code: "fr", flag: "🇫🇷", label: "Français" },
+  { code: "ar", flag: "🇸🇦", label: "العربية" },
+  { code: "es", flag: "🇪🇸", label: "Español" },
+  { code: "pt", flag: "🇧🇷", label: "Português" },
+  { code: "zh", flag: "🇨🇳", label: "中文" },
 ] as const;
 
 export type ZukaLangCode = (typeof ZUKA_LANGS)[number]["code"];
