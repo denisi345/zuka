@@ -8,6 +8,9 @@ export default function GuestSafePay() {
   const [item, setItem] = useState(sp.get("item") || "");
   const [amount, setAmount] = useState(sp.get("amount") || "");
   const [cur, setCur] = useState(sp.get("cur") === "USD" ? "USD" : "TZS");
+  const [hours, setHours] = useState("24");
+  const [pinCode, setPinCode] = useState("");
+  const [receiptUrl, setReceiptUrl] = useState("");
   const [buyerName, setBuyerName] = useState("");
   const [phone, setPhone] = useState("");
   const [prov, setProv] = useState("mpesa");
@@ -30,6 +33,8 @@ export default function GuestSafePay() {
     setMsg("");
     try {
       const isCard = prov === "card";
+      const gToken = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      const dPin = String(Math.floor(1000 + Math.random() * 9000));
       const { data: reqRow } = await supabase.from("payment_requests").insert({
         user_id: sellerId,
         request_type: "safepay_guest",
@@ -48,6 +53,9 @@ export default function GuestSafePay() {
         setBusy(false);
         return;
       }
+      const { data: ord } = await supabase.from("marketplace_orders").insert({ seller_id: sellerId, item_title: item.trim() + " (" + buyerName.trim() + " • " + hours + "h)", amount: n, currency: cur, escrow_status: "held", delivery_status: "processing", guest_token: gToken, delivery_pin: dPin, buyer_phone: phone.trim() }).select("id").single();
+      const link = window.location.origin + "/pay?order=" + (ord?.id || reqRow?.id) + "&token=" + gToken;
+      setPinCode(dPin); setReceiptUrl(link);
       await supabase.from("notifications").insert({
         user_id: sellerId,
         type: "safepay",
@@ -140,6 +148,9 @@ export default function GuestSafePay() {
             <div className="bg-amber-400/10 border border-amber-400/30 rounded-xl p-3 text-xs text-amber-200">
               Install <strong>ZUKA App</strong> & create your free account with phone <strong>{phone || buyerName}</strong> to track delivery and release payment!
             </div>
+            <div className="bg-white/5 border border-white/10 rounded-xl p-2.5 text-left text-xs space-y-1"><div className="text-amber-300 font-bold">🔑 Delivery PIN: <span className="text-white text-sm">{pinCode}</span></div><div className="text-slate-400">Give PIN only upon delivery, or save your confirm/dispute link below:</div></div>
+            <a href={"sms:" + phone + "?body=" + encodeURIComponent("ZUKA Safe-Pay (PIN: " + pinCode + "): Confirm delivery or report issue within " + hours + "h: " + receiptUrl)} className="block w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">📩 Save Link & PIN to SMS</a>
+            <a href={receiptUrl} className="block w-full py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs">📋 Open Confirm / Dispute Page</a>
             <a href="/signup" className="block w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-sm">
               📲 Install ZUKA App & Track Order
             </a>
