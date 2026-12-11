@@ -1,0 +1,100 @@
+import { useEffect, useState } from "react";
+
+export const ZUKA_LANGS = [
+  { code: "en", label: "English" },
+  { code: "sw", label: "Kiswahili" },
+  { code: "fr", label: "Français" },
+  { code: "ar", label: "العربية" },
+  { code: "es", label: "Español" },
+  { code: "pt", label: "Português" },
+  { code: "zh", label: "中文" },
+] as const;
+
+export type ZukaLangCode = (typeof ZUKA_LANGS)[number]["code"];
+
+const DICT: Record<ZukaLangCode, Record<string, string>> = {
+  en: {
+    login: "Log In", signup: "Create New Account", email: "Email address", password: "Password",
+    fullName: "Full name", username: "Username", forgot: "Forgotten password?",
+    feed: "Feed", reels: "Reels", friends: "Friends", messages: "Messages",
+    marketplace: "Marketplace", wallet: "Wallet", safePay: "Safe-Pay",
+    createPost: "What's on your mind?", search: "Search ZUKA", logout: "Log Out",
+    language: "Language", newContract: "+ Contract", lockContract: "Lock Contract",
+  },
+  sw: {
+    login: "Ingia", signup: "Fungua Akaunti Mpya", email: "Barua pepe (Email)", password: "Nenosiri (Password)",
+    fullName: "Jina kamili", username: "Jina la mtumiaji (Username)", forgot: "Umesahau nenosiri?",
+    feed: "Nyumbani", reels: "Reels", friends: "Marafiki", messages: "Ujumbe",
+    marketplace: "Soko", wallet: "Pochi (Wallet)", safePay: "Safe-Pay",
+    createPost: "Unafikiria nini leo?", search: "Tafuta ZUKA", logout: "Toka",
+    language: "Lugha", newContract: "+ Mkataba", lockContract: "Funga Mkataba",
+  },
+  fr: {
+    login: "Se connecter", signup: "Créer un compte", email: "Adresse e-mail", password: "Mot de passe",
+    fullName: "Nom complet", username: "Nom d'utilisateur", forgot: "Mot de passe oublié ?",
+    feed: "Accueil", reels: "Reels", friends: "Amis", messages: "Messages",
+    marketplace: "Marketplace", wallet: "Portefeuille", safePay: "Safe-Pay",
+    createPost: "Quoi de neuf ?", search: "Rechercher sur ZUKA", logout: "Déconnexion",
+    language: "Langue", newContract: "+ Contrat", lockContract: "Verrouiller le contrat",
+  },
+  ar: {
+    login: "تسجيل الدخول", signup: "إنشاء حساب جديد", email: "البريد الإلكتروني", password: "كلمة المرور",
+    fullName: "الاسم الكامل", username: "اسم المستخدم", forgot: "هل نسيت كلمة المرور؟",
+    feed: "الرئيسية", reels: "ريلز", friends: "الأصدقاء", messages: "الرسائل",
+    marketplace: "المتجر", wallet: "المحفظة", safePay: "Safe-Pay",
+    createPost: "بم تفكر؟", search: "بحث في ZUKA", logout: "تسجيل الخروج",
+    language: "اللغة", newContract: "+ عقد", lockContract: "تأمين العقد",
+  },
+  es: {
+    login: "Iniciar sesión", signup: "Crear cuenta nueva", email: "Correo electrónico", password: "Contraseña",
+    fullName: "Nombre completo", username: "Nombre de usuario", forgot: "¿Olvidaste tu contraseña?",
+    feed: "Inicio", reels: "Reels", friends: "Amigos", messages: "Mensajes",
+    marketplace: "Tienda", wallet: "Billetera", safePay: "Safe-Pay",
+    createPost: "¿Qué estás pensando?", search: "Buscar en ZUKA", logout: "Cerrar sesión",
+    language: "Idioma", newContract: "+ Contrato", lockContract: "Bloquear contrato",
+  },
+  pt: {
+    login: "Entrar", signup: "Criar nova conta", email: "E-mail", password: "Senha",
+    fullName: "Nome completo", username: "Nome de usuário", forgot: "Esqueceu a senha?",
+    feed: "Início", reels: "Reels", friends: "Amigos", messages: "Mensagens",
+    marketplace: "Loja", wallet: "Carteira", safePay: "Safe-Pay",
+    createPost: "No que você está pensando?", search: "Pesquisar no ZUKA", logout: "Sair",
+    language: "Idioma", newContract: "+ Contrato", lockContract: "Bloquear contrato",
+  },
+  zh: {
+    login: "登录", signup: "创建新账户", email: "电子邮箱", password: "密码",
+    fullName: "全名", username: "用户名", forgot: "忘记密码？",
+    feed: "动态", reels: "短视频", friends: "好友", messages: "消息",
+    marketplace: "商城", wallet: "钱包", safePay: "安全付",
+    createPost: "分享新鲜事...", search: "搜索 ZUKA", logout: "退出登录",
+    language: "语言", newContract: "+ 新合同", lockContract: "锁定合同",
+  },
+};
+
+export function getZukaLang(): ZukaLangCode {
+  try {
+    const saved = localStorage.getItem("zuka_lang") as ZukaLangCode | null;
+    if (saved && DICT[saved]) return saved;
+  } catch {}
+  return "en";
+}
+
+export function setZukaLang(code: ZukaLangCode) {
+  try {
+    localStorage.setItem("zuka_lang", code);
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+    window.dispatchEvent(new Event("zuka-lang-change"));
+  } catch {}
+}
+
+export function useZukaLang() {
+  const [lang, setLang] = useState<ZukaLangCode>(getZukaLang);
+  useEffect(() => {
+    const sync = () => setLang(getZukaLang());
+    window.addEventListener("zuka-lang-change", sync);
+    return () => window.removeEventListener("zuka-lang-change", sync);
+  }, []);
+  const t = (key: string) => DICT[lang]?.[key] || DICT.en[key] || key;
+  return { lang, setLang: setZukaLang, t };
+}
