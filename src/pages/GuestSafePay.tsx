@@ -3,7 +3,10 @@ import { supabase } from "@/integrations/supabase/client";
 
 export default function GuestSafePay() {
   const sp = new URLSearchParams(window.location.search);
+  const orderId = sp.get("order") || "";
+  const token = sp.get("token") || "";
   const sellerId = sp.get("seller") || sp.get("safepay_seller") || "";
+  const [order, setOrder] = useState<any>(null);
   const [seller, setSeller] = useState<any>(null);
   const [item, setItem] = useState(sp.get("item") || "");
   const [amount, setAmount] = useState(sp.get("amount") || "");
@@ -19,6 +22,10 @@ export default function GuestSafePay() {
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
+    if (orderId && token) {
+      supabase.from("marketplace_orders").select("*").eq("id", orderId).eq("guest_token", token).maybeSingle().then(({ data }) => { if (data) setOrder(data); });
+      return;
+    }
     if (!sellerId) return;
     supabase.from("profiles").select("id,full_name,username,avatar_url,is_verified").eq("id", sellerId).maybeSingle().then(({ data }) => {
       if (data) setSeller(data);
@@ -72,6 +79,9 @@ export default function GuestSafePay() {
     }
   };
 
+  const confirmOrder = async () => { if (!order || order.escrow_status !== "held" || busy) return; setBusy(true); await supabase.from("marketplace_orders").update({ delivery_status: "delivered", escrow_status: "released", updated_at: new Date().toISOString() }).eq("id", order.id).eq("guest_token", token); setOrder({ ...order, delivery_status: "delivered", escrow_status: "released" }); setMsg("✅ Confirmed! Funds released to seller."); setBusy(false); };
+  const disputeOrder = async () => { if (!order || order.escrow_status !== "held" || busy) return; setBusy(true); await supabase.from("marketplace_orders").update({ delivery_status: "disputed", updated_at: new Date().toISOString() }).eq("id", order.id).eq("guest_token", token); setOrder({ ...order, delivery_status: "disputed" }); setMsg("⚠️ Dispute opened! Funds frozen for ZUKA CEO review."); setBusy(false); };
+  if (orderId && token) return (<div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-4"><div className="w-full max-w-md rounded-2xl bg-slate-900 border border-amber-400/40 p-5 space-y-3"><div className="font-black text-amber-300">🛡️ ZUKA Safe-Pay Order</div>{order ? (<><div className="text-sm font-bold">{order.item_title}</div><div className="text-lg font-black text-amber-300">{order.currency} {Number(order.amount).toLocaleString()}</div><div className="text-xs text-slate-400">Status: <strong className="uppercase text-white">{order.delivery_status}</strong> • PIN: <strong className="text-emerald-300">{order.delivery_pin}</strong></div>{msg && <div className="text-xs font-bold text-emerald-300">{msg}</div>}{order.escrow_status === "held" && order.delivery_status !== "disputed" && (<div className="space-y-2 pt-2"><button type="button" disabled={busy} onClick={confirmOrder} className="w-full py-3 rounded-xl bg-emerald-600 font-black text-sm">✅ Confirm Delivered (Release Payment)</button><button type="button" disabled={busy} onClick={disputeOrder} className="w-full py-2.5 rounded-xl bg-rose-600/20 border border-rose-500/40 text-rose-300 font-bold text-xs">⚠️ Not Received / Open Dispute</button></div>)}</>) : (<div className="text-xs text-slate-400">Loading receipt...</div>)}<a href="/signup" className="block text-center w-full py-2.5 rounded-xl bg-white/10 text-xs font-bold">📲 Open ZUKA App</a></div></div>);
   return (
     <div className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-amber-400/40 p-5 shadow-2xl space-y-4">
