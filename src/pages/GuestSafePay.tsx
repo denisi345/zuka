@@ -1,0 +1,151 @@
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+
+export default function GuestSafePay() {
+  const sp = new URLSearchParams(window.location.search);
+  const sellerId = sp.get("seller") || sp.get("safepay_seller") || "";
+  const [seller, setSeller] = useState<any>(null);
+  const [item, setItem] = useState(sp.get("item") || "");
+  const [amount, setAmount] = useState(sp.get("amount") || "");
+  const [cur, setCur] = useState(sp.get("cur") === "USD" ? "USD" : "TZS");
+  const [buyerName, setBuyerName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [prov, setProv] = useState("mpesa");
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const [msg, setMsg] = useState("");
+
+  useEffect(() => {
+    if (!sellerId) return;
+    supabase.from("profiles").select("id,full_name,username,avatar_url,is_verified").eq("id", sellerId).maybeSingle().then(({ data }) => {
+      if (data) setSeller(data);
+    });
+  }, [sellerId]);
+
+  const handlePay = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const n = Number(amount);
+    if (!sellerId || !item.trim() || !buyerName.trim() || !Number.isFinite(n) || n <= 0 || busy) return;
+    setBusy(true);
+    setMsg("");
+    try {
+      const isCard = prov === "card";
+      const { data: reqRow } = await supabase.from("payment_requests").insert({
+        user_id: sellerId,
+        request_type: "safepay_guest",
+        amount: n,
+        currency: cur,
+        payment_provider: prov,
+        payment_account: isCard ? "card" : phone.trim(),
+        status: "pending",
+      }).select("id").single();
+
+      const { data: fw, error: fwErr } = await supabase.functions.invoke("gift-stk-push", {
+        body: { reqId: reqRow?.id, payType: `Safe-Pay (${buyerName.trim()}): ${item.trim()}`, amount: n, currency: cur, provider: prov, phone: phone.trim(), isCard },
+      });
+      if (fwErr) {
+        setMsg("⚠️ " + (fwErr.message || "Payment request failed"));
+        setBusy(false);
+        return;
+      }
+      await supabase.from("notifications").insert({
+        user_id: sellerId,
+        type: "safepay",
+        message: `🛡️ New Safe-Pay Order from ${buyerName.trim()} (${phone.trim() || "Card"}): ${item.trim()} — ${cur} ${n.toLocaleString()}`,
+      }).then(() => {}, () => {});
+
+      setDone(true);
+      setMsg(fw?.checkoutUrl ? "Redirecting to card payment..." : "✅ STK Push sent! Enter your PIN on your phone to lock funds.");
+      if (fw?.checkoutUrl) window.location.href = fw.checkoutUrl;
+    } catch (err: any) {
+      setMsg("⚠️ " + (err?.message || "Network error, try again"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-4">
+      <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-amber-400/40 p-5 shadow-2xl space-y-4">
+        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="flex items-center gap-2">
+            <span className="text-2xl">🛡️</span>
+            <div>
+              <div className="font-black text-amber-300 text-base">ZUKA Safe-Pay</div>
+              <div className="text-[11px] text-slate-400">100% Escrow Buyer Protection</div>
+            </div>
+          </div>
+          <span className="text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">VERIFIED ESCROW</span>
+        </div>
+
+        {seller && (
+          <div className="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/10">
+            <img src={seller.avatar_url || "/zuka-192.png"} alt="" className="w-11 h-11 rounded-full object-cover border border-amber-400" />
+            <div>
+              <div className="text-xs text-slate-400">Paying Seller</div>
+              <div className="font-bold text-sm flex items-center gap-1">
+                {seller.full_name || seller.username}
+                {seller.is_verified && <span className="text-blue-400 text-xs">✔</span>}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {!done ? (
+          <form onSubmit={handlePay} className="space-y-3">
+            <div>
+              <label className="text-xs text-slate-300 font-semibold">Item / Service</label>
+              <input required value={item} onChange={(e) => setItem(e.target.value)} placeholder="e.g. Sneakers, iPhone, Graphic Design" className="w-full mt-1 px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm text-white" />
+            </div>
+            <div className="flex gap-2">
+              <div className="w-24">
+                <label className="text-xs text-slate-300 font-semibold">Currency</label>
+                <select value={cur} onChange={(e) => setCur(e.target.value)} className="w-full mt-1 px-2 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm font-bold text-white">
+                  <option value="TZS">TZS</option>
+                  <option value="USD">USD</option>
+                </select>
+              </div>
+              <div className="flex-1">
+                <label className="text-xs text-slate-300 font-semibold">Amount</label>
+                <input required type="number" min="1" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0" className="w-full mt-1 px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm font-bold text-white" />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs text-slate-300 font-semibold">Your Full Name</label>
+              <input required value={buyerName} onChange={(e) => setBuyerName(e.target.value)} placeholder="Enter your name" className="w-full mt-1 px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm text-white" />
+            </div>
+            <div className="flex gap-2">
+              <select value={prov} onChange={(e) => setProv(e.target.value)} className="px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-xs font-bold text-amber-300">
+                <option value="mpesa">M-Pesa</option>
+                <option value="mixx">Mixx by Yas</option>
+                <option value="airtel">Airtel Money</option>
+                <option value="halopesa">HaloPesa</option>
+                <option value="mtn">MTN MoMo</option>
+                <option value="card">Global Card</option>
+              </select>
+              {prov !== "card" && (
+                <input required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Phone (07... / 255...)" className="flex-1 px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-sm text-white" />
+              )}
+            </div>
+            {msg && <div className="text-xs font-bold text-amber-300">{msg}</div>}
+            <button type="submit" disabled={busy || !sellerId} className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-black text-sm shadow-lg">
+              {busy ? "Processing..." : `🛡️ Pay Safely (${cur} ${Number(amount || 0).toLocaleString()})`}
+            </button>
+          </form>
+        ) : (
+          <div className="space-y-3 text-center py-2">
+            <div className="text-3xl">🎉🛡️</div>
+            <div className="font-black text-base text-emerald-400">Safe-Pay Escrow Initiated!</div>
+            <div className="text-xs text-slate-300">{msg}</div>
+            <div className="bg-amber-400/10 border border-amber-400/30 rounded-xl p-3 text-xs text-amber-200">
+              Install <strong>ZUKA App</strong> & create your free account with phone <strong>{phone || buyerName}</strong> to track delivery and release payment!
+            </div>
+            <a href="/signup" className="block w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-sm">
+              📲 Install ZUKA App & Track Order
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
