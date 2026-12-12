@@ -24,7 +24,11 @@ Deno.serve(async (req) => {
       const r = Array.isArray(rArr) ? (rArr[0] || {}) : {};
       await fetch(`${u}/rest/v1/payment_requests?id=eq.${id}`, { method: "PATCH", headers: h, body: JSON.stringify({ status: "approved" }) });
       if (r.request_type === "blue_tick" && r.user_id) {
-        await fetch(`${u}/rest/v1/profiles?id=eq.${r.user_id}`, { method: "PATCH", headers: h, body: JSON.stringify({ is_verified: true, is_blue_tick: true, verified_until: new Date(Date.now() + 30 * 86400000).toISOString() }) });
+        const pArr = await (await fetch(`${u}/rest/v1/profiles?id=eq.${r.user_id}&select=verified_until`, { headers: h })).json();
+        const curExp = pArr?.[0]?.verified_until ? new Date(pArr[0].verified_until).getTime() : 0;
+        const base = curExp > Date.now() ? curExp : Date.now();
+        const days = Number(r.duration_days || 30);
+        await fetch(`${u}/rest/v1/profiles?id=eq.${r.user_id}`, { method: "PATCH", headers: h, body: JSON.stringify({ is_verified: true, is_blue_tick: true, verified_until: new Date(base + days * 86400000).toISOString() }) });
       } else if (r.request_type === "boost" && r.target_id) {
         const exp = new Date(Date.now() + Number(r.duration_days || 3) * 86400000).toISOString();
         const tbl = r.target_type === "marketplace" ? "marketplace_listings" : "posts";
