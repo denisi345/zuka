@@ -98,3 +98,28 @@ export function useZukaLang() {
   const t = (key: string) => DICT[lang]?.[key] || DICT.en[key] || key;
   return { lang, setLang: setZukaLang, t };
 }
+
+const PHRASE_MAP: Record<string, Record<string, string>> = {
+  sw: {
+    "Chat with friends": "Piga soga na marafiki", "Ask anything instantly": "Uliza chochote papo hapo",
+    "Latest posts & news": "Machapisho na habari mpya", "Saved posts & photos": "Machapisho na picha zilizohifadhiwa",
+    "Connect with communities": "Ungana na jamii", "Business & creator pages": "Kurasa za biashara na watayarishi",
+    "Global fundraisers & support": "Michango na misaada ya kimataifa", "Upcoming events & meetups": "Matukio na mikutano ijayo",
+    "My Sales": "Mauzo Yangu", "My Purchases": "Manunuzi Yangu", "Wallet": "Pochi", "Marketplace": "Soko",
+    "Friends": "Marafiki", "Notifications": "Taarifa", "Profile": "Wasifu", "Settings": "Mipangilio",
+    "Save": "Hifadhi", "Cancel": "Ghairi", "Post": "Chapisha", "Send": "Tuma", "Share": "Shiriki",
+    "Like": "Penda", "Comment": "Toa maoni", "Follow": "Fuata", "Following": "Unafuata",
+    "Edit profile": "Hariri wasifu", "Add friend": "Ongeza rafiki", "Message": "Ujumbe",
+    "Search": "Tafuta", "Loading...": "Inapakia...", "Get Verified": "Pata Tiki ya Bluu",
+  },
+  fr: {
+    "Chat with friends": "Discuter avec des amis", "Ask anything instantly": "Demandez n'importe quoi",
+    "Latest posts & news": "Dernières publications", "Saved posts & photos": "Publications enregistrées",
+    "Connect with communities": "Rejoindre des communautés", "Business & creator pages": "Pages professionnelles",
+    "Global fundraisers & support": "Collectes de fonds", "Upcoming events & meetups": "Événements à venir",
+    "My Sales": "Mes ventes", "My Purchases": "Mes achats", "Wallet": "Portefeuille", "Marketplace": "Marketplace",
+    "Friends": "Amis", "Notifications": "Notifications", "Profile": "Profil", "Settings": "Paramètres",
+    "Save": "Enregistrer", "Cancel": "Annuler", "Post": "Publier", "Send": "Envoyer", "Share": "Partager",
+    "Like": "J'aime", "Comment": "Commenter", "Follow": "Suivre", "Following": "Abonné",
+  },
+};
