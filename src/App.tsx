@@ -1,3 +1,4 @@
+import { ZukaSpeedEngine } from "@/lib/zukaSpeed";
 import { ZukaAutoTranslator } from "@/lib/i18n";
 import GuestSafePay from "./pages/GuestSafePay";
 import { supabase } from "./integrations/supabase/client";
@@ -162,6 +163,7 @@ const App = () => (
         <PublicSupportListener />
         <ZukaDiagnostics />
       <ZukaAutoTranslator />
+      <ZukaSpeedEngine />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
