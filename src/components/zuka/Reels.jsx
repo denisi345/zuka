@@ -1,3 +1,4 @@
+import { getZukaCache, setZukaCache } from "@/lib/zukaSpeed";
 import { isGateOpen } from "../../lib/gatekeeper";
 import { ZukaErrorBoundary } from "./ZukaErrorBoundary";
 import ZukaVoicePlayer from "./ZukaVoicePlayer";
@@ -37,8 +38,9 @@ async function uploadFast(bucket, path, file, ms = 35000) { try { const r2 = awa
 
 export default function Reels({ userProfile, onOpenUserProfile, initialReel, onBackToFeed }) {
   if (!isGateOpen("reels_enabled")) return <div style={{ padding: 24, textAlign: "center", color: "#65676B" }}>ZUKA Reels imesimamishwa kwa muda na CEO.</div>;
-  const [reels, setReels] = useState(() => { const init = initialReel || window.__ZUKA_OPEN_REEL__; return init ? [init] : []; });
-  const [loading, setLoading] = useState(true);
+  const [reels, setReels] = useState(() => { const init = initialReel || window.__ZUKA_OPEN_REEL__; return init ? [init] : getZukaCache('reels_list', []); });
+  useEffect(() => { if (reels.length > 0) setZukaCache('reels_list', reels); }, [reels]);
+  const [loading, setLoading] = useState(() => !(initialReel || window.__ZUKA_OPEN_REEL__) && getZukaCache('reels_list', []).length === 0);
   const [activeIdx, setActiveIdx] = useState(0);
   const [muted, setMuted] = useState(false);
   const [paused, setPaused] = useState(false);
