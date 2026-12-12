@@ -1,3 +1,4 @@
+import { ZukaAutoTranslator } from "@/lib/i18n";
 import GuestSafePay from "./pages/GuestSafePay";
 import { supabase } from "./integrations/supabase/client";
 import { isGateOpen } from "./lib/gatekeeper";
@@ -160,6 +161,7 @@ const App = () => (
         <SonnerToaster />
         <PublicSupportListener />
         <ZukaDiagnostics />
+      <ZukaAutoTranslator />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
