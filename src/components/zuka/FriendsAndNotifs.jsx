@@ -1,3 +1,4 @@
+import { getZukaCache, setZukaCache } from "@/lib/zukaSpeed";
 import ZukaBadge from './ZukaBadge';
 import React, { useEffect, useState } from 'react';
 import { UserPlus, UserCheck, MessageCircle, Search, Bell, Check } from 'lucide-react';
@@ -6,9 +7,9 @@ import { supabase } from '@/integrations/supabase/client';
 export function FriendsView({ userProfile, onMessageUser, onOpenUserProfile }) {
   const [subTab, setSubTab] = useState('suggestions');
   const [search, setSearch] = useState('');
-  const [profiles, setProfiles] = useState([]);
-  const [friendships, setFriendships] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [profiles, setProfiles] = useState(() => getZukaCache('friends_profs', []));
+  const [friendships, setFriendships] = useState(() => getZukaCache('friends_rels', []));
+  const [loading, setLoading] = useState(() => getZukaCache('friends_profs', []).length === 0);
 
   useEffect(() => { loadFriendsData(); const syncF=()=>{if(userProfile?.id)supabase.from("friendships").select("*").or(`requester_id.eq.${userProfile.id},addressee_id.eq.${userProfile.id}`).then(({data})=>{if(Array.isArray(data))setFriendships(data);});}; const iv=setInterval(syncF,5000); const ch=userProfile?.id?supabase.channel("zuka-fr-"+userProfile.id).on("postgres_changes",{event:"*",schema:"public",table:"friendships"},syncF).subscribe():null; return ()=>{clearInterval(iv);if(ch)supabase.removeChannel(ch);}; }, [userProfile?.id]);
 
@@ -16,14 +17,14 @@ export function FriendsView({ userProfile, onMessageUser, onOpenUserProfile }) {
     setLoading(true);
     const { data: profs } = await supabase.from('profiles').select('id, username, full_name, avatar_url, is_verified').limit(80);
     if (Array.isArray(profs)) {
-      setProfiles(profs.filter((p) => String(p.id) !== String(userProfile?.id)));
+      const fp = profs.filter((p) => String(p.id) !== String(userProfile?.id)); setProfiles(fp); setZukaCache('friends_profs', fp);
     }
     if (userProfile?.id) {
       const { data: rels } = await supabase
         .from('friendships')
         .select('*')
         .or(`requester_id.eq.${userProfile.id},addressee_id.eq.${userProfile.id}`);
-      if (Array.isArray(rels)) setFriendships(rels);
+      if (Array.isArray(rels)) { setFriendships(rels); setZukaCache('friends_rels', rels); }
     }
     setLoading(false);
   }

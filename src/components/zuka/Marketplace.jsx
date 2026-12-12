@@ -1,3 +1,4 @@
+import { getZukaCache, setZukaCache } from "@/lib/zukaSpeed";
 import { isGateOpen } from "../../lib/gatekeeper";
 import { uploadToR2 } from "../../lib/r2Upload";
 import MarketplaceOrdersEscrow from "./MarketplaceOrdersEscrow";
@@ -16,8 +17,8 @@ const CONDITIONS = ['New', 'Used - Like New', 'Used - Good', 'Used - Fair'];
 
 export default function Marketplace({ userProfile, onMessageSeller, onOpenUserProfile }) {
   if (!isGateOpen("marketplace_enabled")) return <div style={{ padding: 24, textAlign: "center", color: "#65676B" }}>ZUKA Marketplace imesimamishwa kwa muda na CEO.</div>;
-  const [listings, setListings] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [listings, setListings] = useState(() => getZukaCache('mp_items', []));
+  const [loading, setLoading] = useState(() => getZukaCache('mp_items', []).length === 0);
   const [tableName, setTableName] = useState('marketplace_listings');
   const [viewTab, setViewTab] = useState('browse');
   const [savedIds, setSavedIds] = useState(() => JSON.parse(localStorage.getItem('zuka_mp_saved') || '[]'));
