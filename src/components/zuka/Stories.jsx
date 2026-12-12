@@ -1,3 +1,4 @@
+import { useZukaLang } from "@/lib/i18n";
 import { isGateOpen } from "../../lib/gatekeeper";
 import { uploadToR2 } from "../../lib/r2Upload";
 import ZukaBadge from './ZukaBadge';
@@ -63,6 +64,7 @@ const BG_PRESETS = [
 export default function Stories({
   userProfile, stories: propStories, onUploadStory, onDeleteStory
 }) {
+  const { t } = useZukaLang();
   if (!isGateOpen("stories_enabled")) return null;
   const [stories, setStories] = useState([]);
   const [viewedIds, setViewedIds] = useState(() => new Set());
@@ -441,7 +443,7 @@ export default function Stories({
                 <Plus className="w-5 h-5 stroke-[2.75]" />
               </div>
               <span className="text-[12px] font-semibold text-gray-900 leading-tight text-center">
-                Create story
+                {t("createStory")}
             </span>
           </div>
         </button>
@@ -499,7 +501,7 @@ export default function Stories({
                 )}
               </div>
               <span className="absolute bottom-2 left-2 right-2 text-white text-[12px] font-semibold leading-tight line-clamp-2 drop-shadow">
-                {grp.user_id === user?.id ? 'Your story' : grp.author_name || 'User'}
+                {grp.user_id === user?.id ? '{t("yourStory")}' : grp.author_name || 'User'}
               </span>
             </button>
           );

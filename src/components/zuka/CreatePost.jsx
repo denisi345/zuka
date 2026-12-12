@@ -77,7 +77,7 @@ export default function CreatePost({ userProfile, onCreatePost }) {
         </button>
         <button type="button" onClick={() => photoInputRef.current?.click()} aria-label="Photo" style={{ background: 'none', border: 'none', color: '#45BD62', display: 'flex', flexDirection: 'column', alignItems: 'center', fontSize: '11px', fontWeight: 600, cursor: 'pointer' }}>
           <Image size={22} />
-          <span style={{ color: '#65676B' }}>Photo</span>
+          <span style={{ color: '#65676B' }}>{t("photo")}</span>
         </button>
       </div>
 

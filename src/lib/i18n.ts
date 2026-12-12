@@ -19,7 +19,7 @@ const DICT: Record<ZukaLangCode, Record<string, string>> = {
     feed: "Feed", reels: "Reels", friends: "Friends", messages: "Messages",
     marketplace: "Marketplace", wallet: "Wallet", safePay: "Safe-Pay",
     createPost: "What's on your mind?", search: "Search ZUKA", logout: "Log Out",
-    language: "Language", newContract: "+ Contract", lockContract: "Lock Contract",
+    language: "Language", newContract: "+ Contract", lockContract: "Lock Contract", photo: "Photo", video: "Video", music: "Music", createStory: "Create story", yourStory: "Your story", feeds: "Feeds", saved: "Saved", groups: "Groups", pages: "Pages", foundations: "Foundations", events: "Events", helpSupport: "Help & support", settingsPrivacy: "Settings & privacy",
   },
   sw: {
     login: "Ingia", signup: "Fungua Akaunti Mpya", email: "Barua pepe (Email)", password: "Nenosiri (Password)",
@@ -27,7 +27,7 @@ const DICT: Record<ZukaLangCode, Record<string, string>> = {
     feed: "Nyumbani", reels: "Reels", friends: "Marafiki", messages: "Ujumbe",
     marketplace: "Soko", wallet: "Pochi (Wallet)", safePay: "Safe-Pay",
     createPost: "Unafikiria nini leo?", search: "Tafuta ZUKA", logout: "Toka",
-    language: "Lugha", newContract: "+ Mkataba", lockContract: "Funga Mkataba",
+    language: "Lugha", newContract: "+ Mkataba", lockContract: "Funga Mkataba", photo: "Picha", video: "Video", music: "Muziki", createStory: "Unda hadithi", yourStory: "Hadithi yako", feeds: "Machapisho", saved: "Zilizohifadhiwa", groups: "Makundi", pages: "Kurasa", foundations: "Mifuko ya Msaada", events: "Matukio", helpSupport: "Msaada", settingsPrivacy: "Mipangilio na faragha",
   },
   fr: {
     login: "Se connecter", signup: "Créer un compte", email: "Adresse e-mail", password: "Mot de passe",
@@ -35,7 +35,7 @@ const DICT: Record<ZukaLangCode, Record<string, string>> = {
     feed: "Accueil", reels: "Reels", friends: "Amis", messages: "Messages",
     marketplace: "Marketplace", wallet: "Portefeuille", safePay: "Safe-Pay",
     createPost: "Quoi de neuf ?", search: "Rechercher sur ZUKA", logout: "Déconnexion",
-    language: "Langue", newContract: "+ Contrat", lockContract: "Verrouiller le contrat",
+    language: "Langue", newContract: "+ Contrat", lockContract: "Verrouiller le contrat", photo: "Photo", video: "Vidéo", music: "Musique", createStory: "Créer une story", yourStory: "Votre story", feeds: "Fils", saved: "Enregistrements", groups: "Groupes", pages: "Pages", foundations: "Fondations", events: "Événements", helpSupport: "Aide et assistance", settingsPrivacy: "Paramètres et confidentialité",
   },
   ar: {
     login: "تسجيل الدخول", signup: "إنشاء حساب جديد", email: "البريد الإلكتروني", password: "كلمة المرور",
@@ -43,7 +43,7 @@ const DICT: Record<ZukaLangCode, Record<string, string>> = {
     feed: "الرئيسية", reels: "ريلز", friends: "الأصدقاء", messages: "الرسائل",
     marketplace: "المتجر", wallet: "المحفظة", safePay: "Safe-Pay",
     createPost: "بم تفكر؟", search: "بحث في ZUKA", logout: "تسجيل الخروج",
-    language: "اللغة", newContract: "+ عقد", lockContract: "تأمين العقد",
+    language: "اللغة", newContract: "+ عقد", lockContract: "تأمين العقد", photo: "صورة", video: "فيديو", music: "موسيقى", createStory: "إنشاء قصة", yourStory: "قصتك", feeds: "آخر الأخبار", saved: "العناصر المحفوظة", groups: "المجموعات", pages: "الصفحات", foundations: "المؤسسات", events: "المناسبات", helpSupport: "المساعدة والدعم", settingsPrivacy: "الإعدادات والخصوصية",
   },
   es: {
     login: "Iniciar sesión", signup: "Crear cuenta nueva", email: "Correo electrónico", password: "Contraseña",
@@ -51,7 +51,7 @@ const DICT: Record<ZukaLangCode, Record<string, string>> = {
     feed: "Inicio", reels: "Reels", friends: "Amigos", messages: "Mensajes",
     marketplace: "Tienda", wallet: "Billetera", safePay: "Safe-Pay",
     createPost: "¿Qué estás pensando?", search: "Buscar en ZUKA", logout: "Cerrar sesión",
-    language: "Idioma", newContract: "+ Contrato", lockContract: "Bloquear contrato",
+    language: "Idioma", newContract: "+ Contrato", lockContract: "Bloquear contrato", photo: "Foto", video: "Video", music: "Música", createStory: "Crear historia", yourStory: "Tu historia", feeds: "Noticias", saved: "Guardado", groups: "Grupos", pages: "Páginas", foundations: "Fundaciones", events: "Eventos", helpSupport: "Ayuda y soporte", settingsPrivacy: "Configuración y privacidad",
   },
   pt: {
     login: "Entrar", signup: "Criar nova conta", email: "E-mail", password: "Senha",
@@ -59,7 +59,7 @@ const DICT: Record<ZukaLangCode, Record<string, string>> = {
     feed: "Início", reels: "Reels", friends: "Amigos", messages: "Mensagens",
     marketplace: "Loja", wallet: "Carteira", safePay: "Safe-Pay",
     createPost: "No que você está pensando?", search: "Pesquisar no ZUKA", logout: "Sair",
-    language: "Idioma", newContract: "+ Contrato", lockContract: "Bloquear contrato",
+    language: "Idioma", newContract: "+ Contrato", lockContract: "Bloquear contrato", photo: "Foto", video: "Vídeo", music: "Música", createStory: "Criar story", yourStory: "Seu story", feeds: "Feeds", saved: "Salvos", groups: "Grupos", pages: "Páginas", foundations: "Fundações", events: "Eventos", helpSupport: "Ajuda e suporte", settingsPrivacy: "Configurações e privacidade",
   },
   zh: {
     login: "登录", signup: "创建新账户", email: "电子邮箱", password: "密码",
@@ -67,7 +67,7 @@ const DICT: Record<ZukaLangCode, Record<string, string>> = {
     feed: "动态", reels: "短视频", friends: "好友", messages: "消息",
     marketplace: "商城", wallet: "钱包", safePay: "安全付",
     createPost: "分享新鲜事...", search: "搜索 ZUKA", logout: "退出登录",
-    language: "语言", newContract: "+ 新合同", lockContract: "锁定合同",
+    language: "语言", newContract: "+ 新合同", lockContract: "锁定合同", photo: "照片", video: "视频", music: "音乐", createStory: "创建快拍", yourStory: "你的快拍", feeds: "动态消息", saved: "收藏夹", groups: "小组", pages: "公共主页", foundations: "公益基金", events: "活动", helpSupport: "帮助与支持", settingsPrivacy: "设置与隐私",
   },
 };
 

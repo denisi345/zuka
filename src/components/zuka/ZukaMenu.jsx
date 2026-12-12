@@ -105,7 +105,7 @@ export default function ZukaMenu({ profile, onClose, onNavigateTab, onOpenProfil
         )}
         <div style={{ borderTop: '1px solid #CED0D4', paddingTop: '8px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
           <button type="button" onClick={() => setHelpOpen(!helpOpen)} style={{ width: '100%', padding: '12px 6px', background: 'none', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 700, fontSize: '16px', color: '#050505', cursor: 'pointer' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><HelpCircle size={22} color="#65676B" /> Help & support</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><HelpCircle size={22} color="#65676B" /> {t("helpSupport")}</span>
             {helpOpen ? <ChevronUp size={20} color="#65676B" /> : <ChevronDown size={20} color="#65676B" />}
           </button>
           {helpOpen && (
@@ -115,7 +115,7 @@ export default function ZukaMenu({ profile, onClose, onNavigateTab, onOpenProfil
             </div>
           )}
           <button type="button" onClick={() => setSettingsOpen(!settingsOpen)} style={{ width: '100%', padding: '12px 6px', borderTop: '1px solid #CED0D4', background: 'none', borderLeft: 'none', borderRight: 'none', borderBottom: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 700, fontSize: '16px', color: '#050505', cursor: 'pointer' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><Settings size={22} color="#65676B" /> Settings & privacy</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><Settings size={22} color="#65676B" /> {t("settingsPrivacy")}</span>
             {settingsOpen ? <ChevronUp size={20} color="#65676B" /> : <ChevronDown size={20} color="#65676B" />}
           </button>
           {settingsOpen && (
