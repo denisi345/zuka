@@ -57,6 +57,7 @@ const ProtectedRoute = ({ children, path }: { children: JSX.Element, path: strin
 const queryClient = new QueryClient();
 
 // Global state initialization 
+supabase.rpc("expire_blue_ticks").then(()=>{},()=>{});
 const AppInitializer = () => { try { const r = new URLSearchParams(window.location.search).get("ref"); if (r && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(r)) localStorage.setItem("zuka_ref", r); const sp=new URLSearchParams(window.location.search);const sl=sp.get("safepay_seller");if(sl&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(sl)){localStorage.setItem("zuka_safepay_deal",JSON.stringify({sellerId:sl,item:(sp.get("item")||"").slice(0,120),amount:Number(sp.get("amount")||0)||"",cur:sp.get("cur")==="USD"?"USD":"TZS"}));} } catch {}
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const user = useAuthStore((state) => state.user);
