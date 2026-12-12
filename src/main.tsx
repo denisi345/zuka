@@ -15,3 +15,5 @@ console.log("3. Look for auth state changes in logs");
 console.log("🔍 Mounting React App...");
 createRoot(document.getElementById("root")!).render(<GlobalErrorBoundary><App /></GlobalErrorBoundary>);
 console.log("🔍 App rendered to DOM");
+
+requestAnimationFrame(() => setTimeout(() => (window as any).__hideZukaSplash?.(), 150));
