@@ -501,7 +501,7 @@ export default function Stories({
                 )}
               </div>
               <span className="absolute bottom-2 left-2 right-2 text-white text-[12px] font-semibold leading-tight line-clamp-2 drop-shadow">
-                {grp.user_id === user?.id ? t("yourStory") : (grp.author_name || 'User')}{(grp.verified || (grp.user_id === user?.id && userProfile?.is_verified)) && <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-[#1877F2] text-white text-[9px] font-black ml-1">✓</span>}
+                {grp.user_id === user?.id ? t("yourStory") : (grp.author_name || 'User')}{grp.user_id !== user?.id && grp.verified && <svg width={15} height={15} viewBox="0 0 24 24" fill="#1877F2" style={{ display: "inline-block", verticalAlign: "middle", flexShrink: 0, marginLeft: "4px" }}><path d="M12 2L14.8 4.2L18.4 3.8L19.6 7.2L22.6 9.2L21.8 12.7L23.2 16L20.4 18.3L19.8 21.8L16.2 21.8L13.7 24L12 22.8L10.3 24L7.8 21.8L4.2 21.8L3.6 18.3L0.8 16L2.2 12.7L1.4 9.2L4.4 7.2L5.6 3.8L9.2 4.2L12 2Z"/><path d="M9.5 12.3L11.2 14L15 10.2" stroke="#FFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg>}
               </span>
             </button>
           );
