@@ -1,3 +1,4 @@
+import { ZukaBadge } from "./Post";
 import React, { useState } from 'react';
 import { Bookmark, MoreHorizontal, Trash2, Eye, ArrowLeft } from 'lucide-react';
 import { getSavedPosts, toggleSavePost } from './savedHelper';
@@ -87,7 +88,7 @@ export default function SavedItems({ currentUserId, onBack, onOpenUserProfile })
                     {cleanText || `${item.author_name || 'ZUKA'}'s post`}
                   </div>
                   <div style={{ fontSize: '12px', color: '#65676B', marginTop: '3px' }}>
-                    Saved from {item.author_name || 'ZUKA Feed'}
+                    Saved from {item.author_name || 'ZUKA Feed'}{item.author_verified && <ZukaBadge size={12} />}
                   </div>
                 </div>
                 <button type="button" onClick={() => setMenuId(item)} style={{ width: '34px', height: '34px', borderRadius: '50%', background: 'none', border: 'none', color: '#65676B', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
