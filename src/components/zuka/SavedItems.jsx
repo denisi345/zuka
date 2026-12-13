@@ -1,4 +1,4 @@
-import { ZukaBadge } from "./Post";
+import ZukaBadge from './ZukaBadge';
 import React, { useState } from 'react';
 import { Bookmark, MoreHorizontal, Trash2, Eye, ArrowLeft } from 'lucide-react';
 import { getSavedPosts, toggleSavePost } from './savedHelper';
