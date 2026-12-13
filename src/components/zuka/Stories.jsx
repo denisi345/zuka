@@ -501,7 +501,7 @@ export default function Stories({
                 )}
               </div>
               <span className="absolute bottom-2 left-2 right-2 text-white text-[12px] font-semibold leading-tight line-clamp-2 drop-shadow">
-                {grp.user_id === user?.id ? '{t("yourStory")}' : grp.author_name || 'User'}
+                {grp.user_id === user?.id ? t("yourStory") : (grp.author_name || 'User')}{(grp.verified || (grp.user_id === user?.id && userProfile?.is_verified)) && <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-[#1877F2] text-white text-[9px] font-black ml-1">✓</span>}
               </span>
             </button>
           );
