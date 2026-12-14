@@ -297,7 +297,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
             const isPhoto = typeof m.content === 'string' && m.content.startsWith('[photo]');
             const photoSrc = isPhoto ? m.content.replace('[photo]', '') : '';
             return (
-              <div key={m.id} style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: activePeer?.is_ai ? '88%' : '75%', display: 'flex', alignItems: 'flex-end', flexWrap: 'wrap', justifyContent: mine ? 'flex-end' : 'flex-start', gap: '6px' }}>
+              <div key={m.id} onContextMenu={async (e) => { e.preventDefault(); if (!window.confirm(mine ? 'Unsend this message?' : 'Remove this message?')) return; await supabase.from('messages').delete().eq('id', m.id); setMessages((prev) => { const next = prev.filter((x) => x.id !== m.id); try { localStorage.setItem(`zuka_chat_${currentUser.id}_${activePeer.id}`, JSON.stringify(next)); } catch {} return next; }); }} style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: activePeer?.is_ai ? '88%' : '75%', display: 'flex', alignItems: 'flex-end', flexWrap: 'wrap', justifyContent: mine ? 'flex-end' : 'flex-start', gap: '6px' }}>
                 {!mine && (
                   <div style={{ width: '26px', height: '26px', borderRadius: '50%', backgroundColor: '#1877F2', color: '#FFFFFF', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 700, flexShrink: 0 }}>
                     {activePeer.avatar_url ? <img src={activePeer.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : peerName.charAt(0).toUpperCase()}
@@ -448,7 +448,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
         {filteredPeers.map((peer) => {
           const name = peer.full_name || peer.username || 'ZUKA Member';
           return (
-            <div key={peer.id} onClick={() => setActivePeer(peer)} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 14px', cursor: 'pointer' }}>
+            <div key={peer.id} onContextMenu={async (e) => { e.preventDefault(); if (!window.confirm(`Delete chat with ${name}?`)) return; await supabase.from('messages').delete().or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${peer.id}),and(sender_id.eq.${peer.id},receiver_id.eq.${currentUser.id})`); setLastMap((prev) => { const n = { ...prev }; delete n[peer.id]; return n; }); try { localStorage.removeItem(`zuka_chat_${currentUser.id}_${peer.id}`); } catch {} }} onClick={() => setActivePeer(peer)} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 14px', cursor: 'pointer' }}>
               <div style={{ position: "relative", width: "54px", height: "54px", flexShrink: 0 }}>
     <div style={{ width: "54px", height: "54px", borderRadius: "50%", backgroundColor: "#E4E6EB", color: "#050505", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "20px" }}>
                 {peer.avatar_url ? <img src={peer.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : name.charAt(0).toUpperCase()}
