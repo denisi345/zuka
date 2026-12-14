@@ -409,7 +409,7 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
       )}
       {photoOpen && (
         <PhotoViewer
-          post={{ ...post, content: contentText }}
+          post={{ ...post, content: String(contentText || '').replace(/\[zuka_audio:([^|\]]+)\|[^\]]+\]/g, (_, t) => '🎵 ' + String(t || '').replace(/_/g, ' ').trim()).trim() }}
           liked={liked}
           likesCount={likesCount}
           commentsCount={comments.length}
