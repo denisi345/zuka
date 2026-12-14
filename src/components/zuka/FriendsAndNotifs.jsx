@@ -214,8 +214,9 @@ export function NotificationsView({ userProfile, onOpenTab, onOpenUserProfile })
             style={{ background: 'none', border: 'none', color: '#1877F2', fontWeight: 600, fontSize: '14px', display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}
           >
             <Check size={16} /> Mark all read
-          </button>
-        )}
+            </button>
+          )}
+          {notifs.length > 0 && (<button type="button" onClick={() => { if (!window.confirm('Clear all notifications?')) return; notifs.forEach((x) => ((id) => { try { const d = JSON.parse(localStorage.getItem('zuka_dismissed_notifs') || '[]'); d.push(String(id)); localStorage.setItem('zuka_dismissed_notifs', JSON.stringify(d)); } catch {} if (String(id).startsWith('msg-')) { supabase.from('messages').update({ is_read: true }).eq('id', String(id).replace(/^msg-/, '')).then(() => {}); } else { supabase.from('notifications').delete().eq('id', id).then(() => {}); } })(x.id)); setNotifs([]); }} style={{ backgroundColor: '#FEE2E2', color: '#DC2626', border: 'none', borderRadius: '8px', padding: '5px 9px', fontWeight: 700, fontSize: '12px', cursor: 'pointer' }}>Clear all</button>)}
       </div>
 
       {loading ? (
@@ -245,9 +246,10 @@ export function NotificationsView({ userProfile, onOpenTab, onOpenUserProfile })
                 <div style={{ fontSize: '14px', fontWeight: n.unread ? 700 : 500, color: '#050505' }}>{n.actor && <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', verticalAlign: 'middle', marginRight: '4px' }}><span>{n.actor}</span>{n.verified && <ZukaBadge size={13} />}</strong>}<span>{n.text}</span></div>
                 <div style={{ fontSize: '12px', color: '#1877F2', marginTop: '2px' }}>
                   {n.time ? new Date(n.time).toLocaleString() : 'Just now'}
-                </div>
-              </div>
-            </button>
+                    </div>
+                  </div>
+                  <span role="button" onClick={(e) => { e.stopPropagation(); ((id) => { try { const d = JSON.parse(localStorage.getItem('zuka_dismissed_notifs') || '[]'); d.push(String(id)); localStorage.setItem('zuka_dismissed_notifs', JSON.stringify(d)); } catch {} if (String(id).startsWith('msg-')) { supabase.from('messages').update({ is_read: true }).eq('id', String(id).replace(/^msg-/, '')).then(() => {}); } else { supabase.from('notifications').delete().eq('id', id).then(() => {}); } })(n.id); setNotifs((prev) => prev.filter((x) => x.id !== n.id)); }} title="Delete" style={{ color: '#65676B', fontSize: '18px', fontWeight: 700, padding: '2px 8px', cursor: 'pointer' }}>×</span>
+                </button>
           ))}
         </div>
       )}
