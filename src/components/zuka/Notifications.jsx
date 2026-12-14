@@ -70,6 +70,7 @@ export default function Notifications({ currentUser, onClearUnread }) {
             <CheckCheck size={16} /> Refresh
           </button>
         )}
+        {items.length > 0 && (<button type="button" onClick={async () => { if (!window.confirm('Clear all notifications?')) return; await supabase.from('notifications').delete().eq('user_id', currentUser.id); setItems([]); try { localStorage.setItem('zuka_notifs_cache', '[]'); } catch {} }} style={{ backgroundColor: '#FEE2E2', color: '#DC2626', border: 'none', borderRadius: '8px', padding: '6px 10px', fontWeight: 700, fontSize: '12px', cursor: 'pointer' }}>Clear all</button>)}
       </div>
 
       {perm !== 'granted' && (
