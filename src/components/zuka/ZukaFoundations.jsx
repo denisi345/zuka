@@ -88,6 +88,7 @@ export default function ZukaFoundations({ profile, onClose, initialId }) {
               <button onClick={() => setPayItem(it)} style={{ flex: 1, background: "#1877F2", color: "#fff", border: 0, padding: "9px 10px", borderRadius: 8, fontWeight: 700 }}>Donate Now</button>
               <button onClick={() => postToFeed(it)} style={{ background: "#E7F3FF", color: "#1877F2", border: 0, padding: "9px 10px", borderRadius: 8, fontWeight: 600 }}>Post to Feed</button>
               <button onClick={() => shareWa(it)} style={{ background: "#25D366", color: "#fff", border: 0, padding: "9px 10px", borderRadius: 8, fontWeight: 600 }}>Share Link WhatsApp</button>
+            {String(it.creator_id || it.user_id || "") === String(profile?.id || "") && (<button onClick={async () => { if (!window.confirm("Delete this foundation?")) return; await supabase.from("zuka_foundations").delete().eq("id", it.id); setItems((prev) => prev.filter((x) => x.id !== it.id)); }} style={{ background: "#FEE2E2", color: "#DC2626", border: 0, padding: "9px 10px", borderRadius: 8, fontWeight: 700 }}>Delete</button>)}
             </div>
           </div>
         );
