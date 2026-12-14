@@ -199,7 +199,7 @@ export function NotificationsView({ userProfile, onOpenTab, onOpenUserProfile })
         });
       }
     }
-    setNotifs(list);
+    let dim = new Set(); try { dim = new Set(JSON.parse(localStorage.getItem('zuka_dismissed_notifs') || '[]')); } catch {} setNotifs(list.filter((x) => !dim.has(String(x.id))));
     setLoading(false);
   }
 
