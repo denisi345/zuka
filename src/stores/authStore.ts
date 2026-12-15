@@ -135,26 +135,36 @@ export const useAuthStore = create<AuthState & AuthActions>((set, get) => ({
         .single();
       
       if (error) {
-        console.error("👤 [PROFILE] Error fetching profile:", error);
-        toast({
-          title: "Error loading profile",
-          description: error.message || "Could not load your user profile.",
-          variant: "destructive",
-        });
-        set({ profile: null, isFetchingProfile: false }); 
+        try {
+          const cached = localStorage.getItem("zuka_cached_profile_" + userId);
+          if (cached) {
+            set({ profile: JSON.parse(cached), isFetchingProfile: false });
+            return;
+          }
+        } catch {}
+        if (navigator.onLine) {
+          toast({ title: "Error loading profile", description: error.message || "Could not load your user profile.", variant: "destructive" });
+        }
+        set({ profile: null, isFetchingProfile: false });
         return;
       }
       
       if (data) {
-        const profileData = createProfileObject(data);
+        const profileData = createProfileObject(data); try { localStorage.setItem("zuka_cached_profile_" + userId, JSON.stringify(profileData)); } catch {}
         set({
           profile: profileData,
           isFetchingProfile: false,
         });
         console.log("👤 [PROFILE] Profile loaded:", profileData);
       }
-    } catch (e: any) { 
-      console.error("👤 [PROFILE] Unexpected error fetching profile:", e);
+    } catch (e: any) {
+      try {
+        const cached = localStorage.getItem("zuka_cached_profile_" + userId);
+        if (cached) {
+          set({ profile: JSON.parse(cached), isFetchingProfile: false });
+          return;
+        }
+      } catch {}
       set({ profile: null, isFetchingProfile: false });
     }
   },
@@ -199,7 +209,7 @@ export const useAuthStore = create<AuthState & AuthActions>((set, get) => ({
   logout: async () => {
     console.log("🚪 [LOGOUT] Logging out user");
     try {
-      await supabase.auth.signOut();
+      try { const uid = get().user?.id; if (uid) localStorage.removeItem("zuka_cached_profile_" + uid); } catch {} await supabase.auth.signOut();
       toast({ title: "Logged out", description: "You have been logged out." });
     } catch (error: any) {
       console.error("🚪 [LOGOUT] Logout error:", error);
