@@ -258,3 +258,18 @@ if (!initialized) {
   initialized = true;
   useAuthStore.getState().initializeAuth();
 }
+
+if (typeof window !== "undefined") {
+  window.addEventListener("online", async () => {
+    const uid = useAuthStore.getState().user?.id;
+    if (!uid) return;
+    try {
+      const { data } = await supabase.from("profiles").select("*").eq("id", uid).single();
+      if (data) {
+        const fresh = createProfileObject(data);
+        try { localStorage.setItem("zuka_cached_profile_" + uid, JSON.stringify(fresh)); } catch {}
+        useAuthStore.setState({ profile: fresh });
+      }
+    } catch {}
+  });
+}
