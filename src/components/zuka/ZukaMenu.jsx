@@ -35,7 +35,7 @@ export default function ZukaMenu({ profile, onClose, onNavigateTab, onOpenProfil
   function toggleDarkMode() {
     const next = !darkMode;
     setDarkMode(next);
-    document.body.style.filter = next ? 'invert(0.92) hue-rotate(180deg)' : '';
+    document.body.style.filter = next ? 'invert(0.92) hue-rotate(180deg)' : ''; let st = document.getElementById('zuka-dark-media'); if (next) { if (!st) { st = document.createElement('style'); st.id = 'zuka-dark-media'; st.textContent = 'img, video { filter: invert(1) hue-rotate(180deg) !important; }'; document.head.appendChild(st); } } else if (st) { st.remove(); }
   }
 
   const shortcuts = [
