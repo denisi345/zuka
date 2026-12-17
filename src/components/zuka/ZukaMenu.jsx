@@ -14,7 +14,7 @@ export default function ZukaMenu({ profile, onClose, onNavigateTab, onOpenProfil
   const { lang, setLang, t } = useZukaLang();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(() => document.body.style.filter === 'invert(1) hue-rotate(180deg)');
+  const [darkMode, setDarkMode] = useState(() => document.documentElement.style.filter === 'invert(1) hue-rotate(180deg)');
   const [infoNotice, setInfoNotice] = useState('');
   const [inviteCopied, setInviteCopied] = useState(false);
   const inviteUrl = `${typeof window !== "undefined" ? window.location.origin : ""}/?ref=${profile?.id || ""}`;
@@ -35,7 +35,7 @@ export default function ZukaMenu({ profile, onClose, onNavigateTab, onOpenProfil
   function toggleDarkMode() {
     const next = !darkMode;
     setDarkMode(next);
-    document.body.style.filter = next ? 'invert(1) hue-rotate(180deg)' : ''; let st = document.getElementById('zuka-dark-media'); if (next) { if (!st) { st = document.createElement('style'); st.id = 'zuka-dark-media'; st.textContent = 'img, video { filter: invert(1) hue-rotate(180deg) !important; }'; document.head.appendChild(st); } } else if (st) { st.remove(); }
+    document.documentElement.style.filter = next ? 'invert(1) hue-rotate(180deg)' : ''; let st = document.getElementById('zuka-dark-media'); if (next) { if (!st) { st = document.createElement('style'); st.id = 'zuka-dark-media'; st.textContent = 'img, video { filter: invert(1) hue-rotate(180deg) !important; }'; document.head.appendChild(st); } } else if (st) { st.remove(); }
   }
 
   const shortcuts = [
