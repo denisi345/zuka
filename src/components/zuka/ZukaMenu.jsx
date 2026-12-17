@@ -32,6 +32,7 @@ export default function ZukaMenu({ profile, onClose, onNavigateTab, onOpenProfil
 
   const name = profile?.full_name || profile?.username || 'ZUKA Member';
 
+  React.useEffect(() => { const prev = document.body.style.overflow; document.body.style.overflow = 'hidden'; return () => { document.body.style.overflow = prev; }; }, []);
   function toggleDarkMode() {
     const next = !darkMode;
     setDarkMode(next);
