@@ -14,7 +14,7 @@ export function FriendsView({ userProfile, onMessageUser, onOpenUserProfile }) {
   useEffect(() => { loadFriendsData(); const syncF=()=>{if(userProfile?.id)supabase.from("friendships").select("*").or(`requester_id.eq.${userProfile.id},addressee_id.eq.${userProfile.id}`).then(({data})=>{if(Array.isArray(data))setFriendships(data);});}; const iv=setInterval(syncF,5000); const ch=userProfile?.id?supabase.channel("zuka-fr-"+userProfile.id).on("postgres_changes",{event:"*",schema:"public",table:"friendships"},syncF).subscribe():null; return ()=>{clearInterval(iv);if(ch)supabase.removeChannel(ch);}; }, [userProfile?.id]);
 
   async function loadFriendsData() {
-    setLoading(true);
+    if (profiles.length === 0) setLoading(true);
     const { data: profs } = await supabase.from('profiles').select('id, username, full_name, avatar_url, is_verified').limit(80);
     if (Array.isArray(profs)) {
       const fp = profs.filter((p) => String(p.id) !== String(userProfile?.id)); setProfiles(fp); setZukaCache('friends_profs', fp);
@@ -174,7 +174,7 @@ export function NotificationsView({ userProfile, onOpenTab, onOpenUserProfile })
   useEffect(() => { loadNotifications(); if(!userProfile?.id)return; const ch=supabase.channel("zuka-nt-"+userProfile.id).on("postgres_changes",{event:"*",schema:"public",table:"messages"},loadNotifications).on("postgres_changes",{event:"*",schema:"public",table:"friendships"},loadNotifications).subscribe(); return ()=>supabase.removeChannel(ch); }, [userProfile?.id]);
 
   async function loadNotifications() {
-    setLoading(true);
+    if (notifs.length === 0) setLoading(true);
     const list = [];
     if (userProfile?.id) {
       const { data: reqs } = await supabase
