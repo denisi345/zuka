@@ -38,14 +38,7 @@ export default function SavedItems({ currentUserId, onBack, onOpenUserProfile })
 
   return (
     <div style={{ backgroundColor: '#FFFFFF', minHeight: 'calc(100vh - 98px)', paddingBottom: '28px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 14px', borderBottom: '1px solid #E4E6EB' }}>
-        {onBack && (
-          <button type="button" onClick={onBack} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#050505', display: 'flex', padding: 0 }}>
-            <ArrowLeft size={22} />
-          </button>
-        )}
-        <h2 style={{ margin: 0, fontSize: '22px', fontWeight: 800, color: '#050505' }}>Saved</h2>
-      </div>
+      
 
       <div style={{ display: 'flex', gap: '8px', padding: '10px 14px', borderBottom: '1px solid #E4E6EB' }}>
         {[
