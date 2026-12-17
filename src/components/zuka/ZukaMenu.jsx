@@ -98,11 +98,7 @@ export default function ZukaMenu({ profile, onClose, onNavigateTab, onOpenProfil
             </button>
           ))}
         </div>
-        {infoNotice && (
-          <div style={{ backgroundColor: '#E7F3FF', color: '#1877F2', padding: '10px 12px', borderRadius: '10px', fontSize: '13px', fontWeight: 600, marginBottom: '10px' }}>
-            {infoNotice}
-          </div>
-        )}
+        
         <div style={{ borderTop: '1px solid #CED0D4', paddingTop: '8px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
           <button type="button" onClick={() => setHelpOpen(!helpOpen)} style={{ width: '100%', padding: '12px 6px', background: 'none', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 700, fontSize: '16px', color: '#050505', cursor: 'pointer' }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><HelpCircle size={22} color="#65676B" /> {t("helpSupport")}</span>
