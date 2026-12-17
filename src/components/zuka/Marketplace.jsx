@@ -49,10 +49,7 @@ export default function Marketplace({ userProfile, onMessageSeller, onOpenUserPr
   async function loadListings() {
     if (listings.length === 0) setLoading(true);
     let activeTbl = 'marketplace_listings';
-    for (const tbl of ['marketplace_listings', 'marketplace_items']) {
-      const { error } = await supabase.from(tbl).select('id').limit(1);
-      if (!error) { activeTbl = tbl; break; }
-    }
+    if (typeof navigator !== 'undefined' && !navigator.onLine) { setLoading(false); return; }
     setTableName(activeTbl);
     const { data, error } = await supabase.from(activeTbl).select('*').order('created_at', { ascending: false }).limit(80);
     setListings(!error && Array.isArray(data) ? data : []);
