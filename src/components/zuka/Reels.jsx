@@ -142,7 +142,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
   useEffect(() => {
     let alive = true;
     async function loadReelsData() {
-      setLoading(true);
+      if (reels.length === 0) setLoading(true);
       const profMap = {};
       try {
         const { data: profs } = await supabase.from('profiles').select('id, full_name, avatar_url, cover_url, bio, is_verified');
