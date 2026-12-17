@@ -35,7 +35,7 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
   const [boostOpen, setBoostOpen] = React.useState(false);
   React.useEffect(() => { if (!post?.id) return; supabase.from("creator_tips").select("id", { count: "exact", head: true }).eq("post_id", String(post.id)).eq("payment_status", "paid").then(({ count }) => { if (typeof count === "number") setGiftsCount(count); }); if (post?.user_id) supabase.from("profiles").select("hide_gift_counts").eq("id", post.user_id).maybeSingle().then(({ data }) => { if (data) setHideGifts(Boolean(data.hide_gift_counts)); }); }, [post?.id, post?.user_id]);
   const [commentsOpen, setCommentsOpen] = useState(false);
-  const [comments, setComments] = useState([]);
+  const [comments, setComments] = useState(() => { try { return JSON.parse(localStorage.getItem(`zuka_post_cmts_${post.id}`) || "[]"); } catch { return []; } });
   const [commentText, setCommentText] = useState('');
   const [toastMsg, setToastMsg] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -143,9 +143,15 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
     setCommentsOpen(next);
     if (next) {
       try {
-        const [{ data }, { data: profs }] = await Promise.all([supabase.from('comments').select('*').eq('post_id', post.id).order('created_at', { ascending: true }), supabase.from('profiles').select('id, full_name, username, is_verified')]);
-        const pMap = {}; if (Array.isArray(profs)) profs.forEach((p) => { pMap[String(p.id)] = p; });
-        if (Array.isArray(data)) setComments(data.map((cm) => { const ow = cm.user_id ? pMap[String(cm.user_id)] : null; return { ...cm, author_name: ow?.full_name || ow?.username || cm.author_name || "User", avatar_url: ow?.avatar_url || cm.avatar_url || "", is_verified: Boolean(ow?.is_verified || cm.is_verified) }; }));
+        const { data } = await supabase.from('comments').select('*').eq('post_id', post.id).order('created_at', { ascending: true });
+        if (Array.isArray(data)) {
+          const uids = [...new Set(data.map((cm) => cm.user_id).filter(Boolean))];
+          const { data: profs } = uids.length ? await supabase.from('profiles').select('id, full_name, username, avatar_url, is_verified').in('id', uids) : { data: [] };
+          const pMap = {}; if (Array.isArray(profs)) profs.forEach((p) => { pMap[String(p.id)] = p; });
+          const mapped = data.map((cm) => { const ow = cm.user_id ? pMap[String(cm.user_id)] : null; return { ...cm, author_name: ow?.full_name || ow?.username || cm.author_name || "User", avatar_url: ow?.avatar_url || cm.avatar_url || "", is_verified: Boolean(ow?.is_verified || cm.is_verified) }; });
+          setComments(mapped);
+          try { localStorage.setItem(`zuka_post_cmts_${post.id}`, JSON.stringify(mapped)); } catch {}
+        }
       } catch (_) {}
     }
   }
