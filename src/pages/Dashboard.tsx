@@ -84,7 +84,7 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
         onOpenMenu={() => setMenuOpen(!menuOpen)}
       />
 
-      <ZukaBackNav activeTab={activeTab} menuOpen={menuOpen} initialReel={!!initialReel} onBack={goBackStep}/>{menuOpen && (
+      <ZukaBackNav activeTab={activeTab} menuOpen={menuOpen} initialReel={!!initialReel} onBack={() => { setActiveTab("feed"); setMenuOpen(true); }}/>{menuOpen && (
     <ZukaMenu
       profile={profile}
       onClose={() => setMenuOpen(false)}
@@ -113,7 +113,7 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
             <ZukaErrorBoundary name="Profile"><Profile
               currentUser={profile}
               targetProfile={viewedProfile}
-              onBack={goBackStep}
+              onBack={() => { setActiveTab("feed"); setMenuOpen(true); }}
               onOpenMessenger={(person) => {
                 if (person) setChatTarget(person);
                 setActiveTab("messenger");
@@ -139,12 +139,12 @@ const openAnyProfile = (person: any, fallbackName?: string, fallbackAvatar?: str
             }}
           /></ZukaErrorBoundary>
         )}
-        {activeTab === "saved" && <SavedItems currentUserId={profile?.id} onBack={goBackStep} />}
-        {activeTab === "groups" && <ZukaGroups currentUser={profile} onBack={goBackStep} />}
-        {activeTab === "pages" && <ZukaPages currentUser={profile} onBack={goBackStep} />}
-              {activeTab === "search" && <GlobalSearch currentUser={profile} onBack={goBackStep} onOpenMessenger={(person: any) => { if (person) setChatTarget(person); setActiveTab("messenger"); }} onOpenReel={(r: any) => setInitialReel(r)} onOpenTab={(t: string) => setActiveTab(t)} />}
-              {activeTab === "foundations" && <ZukaFoundations profile={profile} initialId={new URLSearchParams(window.location.search).get("foundation")} onClose={goBackStep} />}
-      {activeTab === "events" && <ZukaEvents currentUser={profile} onBack={goBackStep} />}
+        {activeTab === "saved" && <SavedItems currentUserId={profile?.id} onBack={() => { setActiveTab("feed"); setMenuOpen(true); }} />}
+        {activeTab === "groups" && <ZukaGroups currentUser={profile} onBack={() => { setActiveTab("feed"); setMenuOpen(true); }} />}
+        {activeTab === "pages" && <ZukaPages currentUser={profile} onBack={() => { setActiveTab("feed"); setMenuOpen(true); }} />}
+              {activeTab === "search" && <GlobalSearch currentUser={profile} onBack={() => { setActiveTab("feed"); setMenuOpen(true); }} onOpenMessenger={(person: any) => { if (person) setChatTarget(person); setActiveTab("messenger"); }} onOpenReel={(r: any) => setInitialReel(r)} onOpenTab={(t: string) => setActiveTab(t)} />}
+              {activeTab === "foundations" && <ZukaFoundations profile={profile} initialId={new URLSearchParams(window.location.search).get("foundation")} onClose={() => { setActiveTab("feed"); setMenuOpen(true); }} />}
+      {activeTab === "events" && <ZukaEvents currentUser={profile} onBack={() => { setActiveTab("feed"); setMenuOpen(true); }} />}
         </Suspense>
       </main>
 
