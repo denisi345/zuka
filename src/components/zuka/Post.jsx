@@ -92,7 +92,7 @@ function Post({ post, currentUserId, onOpenUserProfile, onDeletePost, userProfil
   const audioRef = React.useRef(null);
   const audioMatch = String(contentText || "").match(/\[zuka_audio:([^|\]]+)\|([^\]]+)\]/);
   const parsedAudio = audioMatch ? { title: audioMatch.at(1), url: audioMatch.at(2) } : null;
-  const cleanText = String(contentText || "").replace(/\n?\[zuka_audio:[^\]]+\]/g, "").trim();
+  const cleanText = String(contentText || "").replace(/\n?\[zuka_(?:audio|group|page):[^\]]+\]/g, "").trim();
 
   const photoMediaRef = React.useRef(null); React.useEffect(() => { const el = photoMediaRef.current; if (!el || !parsedAudio) return; const obs = new IntersectionObserver(([ent]) => { if (ent.isIntersecting && audioRef.current && !window.__ZUKA_FEED_MUTED__) { const tryPlay = () => { if (!audioRef.current) return; audioRef.current.play().then(() => { window.__ZUKA_FEED_UNMUTED__ = true; setAudioPlaying(true); }).catch(() => { const unlock = () => { if (audioRef.current) { audioRef.current.play().then(() => { window.__ZUKA_FEED_UNMUTED__ = true; setAudioPlaying(true); }).catch(() => {}); } window.removeEventListener("pointerdown", unlock); }; window.addEventListener("pointerdown", unlock, { once: true }); }); }; tryPlay(); } else if (!ent.isIntersecting && audioRef.current) { audioRef.current.pause(); setAudioPlaying(false); } }, { threshold: 0.45 }); obs.observe(el); return () => { obs.disconnect(); if (audioRef.current) audioRef.current.pause(); }; }, [parsedAudio]); const isLiveOrDemo = String(post.id).startsWith('live-') || String(post.id).startsWith('funny-') || String(post.id).startsWith('temp-');
   const authorName = post.author_name || 'ZUKA Member';
