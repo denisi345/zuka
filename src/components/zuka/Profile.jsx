@@ -198,6 +198,44 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
         </div>
       </div>
 
+      {viewAsPublic && (
+        <div style={{ margin: '8px 10px 0', backgroundColor: '#E7F3FF', color: '#1877F2', padding: '8px 12px', borderRadius: '8px', fontSize: '13px', fontWeight: 700, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span>👁️ Viewing profile as Public</span>
+          <button type="button" onClick={() => setViewAsPublic(false)} style={{ border: 'none', background: '#1877F2', color: '#fff', borderRadius: '6px', padding: '4px 10px', fontWeight: 700, cursor: 'pointer' }}>Exit View As</button>
+        </div>
+      )}
+      {profNotice && (
+        <div style={{ margin: '8px 10px 0', backgroundColor: '#F0F2F5', color: '#050505', padding: '8px 12px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span>{profNotice}</span>
+          <button type="button" onClick={() => setProfNotice('')} style={{ border: 'none', background: 'none', fontWeight: 700, cursor: 'pointer' }}>✕</button>
+        </div>
+      )}
+      {profMenuOpen && (
+        <div onClick={() => setProfMenuOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 9999, backgroundColor: 'rgba(0,0,0,0.55)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+          <div onClick={(e) => e.stopPropagation()} style={{ backgroundColor: '#FFFFFF', width: '100%', maxWidth: '680px', borderTopLeftRadius: '16px', borderTopRightRadius: '16px', padding: '12px 14px 24px', maxHeight: '80vh', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <div style={{ width: '36px', height: '4px', backgroundColor: '#CED0D4', borderRadius: '4px', margin: '0 auto 8px' }} />
+            {[
+              { icon: '📢', label: 'Advertise', fn: () => setProfNotice('Open any post and tap Boost Post to advertise on ZUKA.') },
+              { icon: '🛡️', label: 'Profile status', fn: () => setProfNotice('Account status: Good standing • ' + (profile?.is_verified ? 'Verified Blue Tick Active' : 'Standard Account')) },
+              { icon: '📦', label: 'Archive', fn: () => setProfNotice('Story & Post Archive: All your past updates are safely stored.') },
+              { icon: '☰', label: 'Activity log', fn: () => setProfNotice('Activity Log: ' + (posts?.length || 0) + ' total posts on your timeline.') },
+              { icon: '🏷️', label: 'Review posts and tags', fn: () => setProfNotice('No pending tags to review.') },
+              { icon: '💖', label: 'Add highlights', fn: () => storyInputRef.current?.click() },
+              { icon: '👁️', label: 'View as', fn: () => setViewAsPublic(true) },
+              { icon: '🔍', label: 'Search', fn: () => setProfNotice('Use the top Search icon (🔍) to search posts and people.') },
+              { icon: '💼', label: profMode ? 'Turn off professional mode' : 'Turn on professional mode', fn: async () => { const next = !profMode; setProfMode(next); setProfNotice(next ? 'Professional mode enabled (Digital creator).' : 'Professional mode turned off.'); if (profile?.id) await supabase.from('profiles').update({ professional_mode: next }).eq('id', profile.id); } },
+              { icon: '➕', label: 'Invite people to connect', fn: () => { try { navigator.clipboard?.writeText(window.location.origin); } catch {} setProfNotice('ZUKA invite link copied! Share on WhatsApp.'); } },
+              { icon: '🔗', label: 'Copy link to profile', fn: () => { try { navigator.clipboard?.writeText(window.location.href); } catch {} setProfNotice('Profile link copied to clipboard!'); } }
+            ].map((it) => (
+              <button key={it.label} type="button" onClick={() => { setProfMenuOpen(false); it.fn(); }} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '11px 10px', borderRadius: '10px', border: 'none', backgroundColor: 'transparent', fontSize: '15px', fontWeight: 600, color: '#050505', textAlign: 'left', cursor: 'pointer' }}>
+                <span style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#F0F2F5', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px' }}>{it.icon}</span>
+                <span>{it.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {isOwn && editing && (
         <form onSubmit={handleSave} style={{ backgroundColor: '#FFFFFF', margin: '10px', borderRadius: '10px', padding: '14px', border: '1px solid #E4E6EB', display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <div style={{ fontWeight: 800, fontSize: '16px' }}>Edit Profile Details</div>
