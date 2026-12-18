@@ -98,5 +98,38 @@ export default function ZukaGroups({ currentUser }) {
       </div>
     );
   }
-  return <div style={{ padding: 16 }}>Loading Groups...</div>;
+  const shown = subTab === 'your' ? groups.filter((g) => g.members.includes(myId)) : groups;
+  return (
+    <div style={{ backgroundColor: '#FFFFFF', minHeight: 'calc(100vh - 98px)', paddingBottom: '28px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', borderBottom: '1px solid #E4E6EB' }}>
+        <div style={{ display: 'flex', gap: '8px' }}>
+          <button type="button" onClick={() => setSubTab('your')} style={{ padding: '7px 14px', borderRadius: '18px', border: 'none', backgroundColor: subTab === 'your' ? '#E7F3FF' : '#F0F2F5', color: subTab === 'your' ? '#1877F2' : '#050505', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>Your groups</button>
+          <button type="button" onClick={() => setSubTab('discover')} style={{ padding: '7px 14px', borderRadius: '18px', border: 'none', backgroundColor: subTab === 'discover' ? '#E7F3FF' : '#F0F2F5', color: subTab === 'discover' ? '#1877F2' : '#050505', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>Discover</button>
+        </div>
+        <button type="button" onClick={() => setCreateOpen(true)} style={{ backgroundColor: '#E7F3FF', color: '#1877F2', border: 'none', borderRadius: '18px', padding: '7px 14px', fontWeight: 700, fontSize: '13px', display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}><Plus size={16} /> Create</button>
+      </div>
+      {shown.length === 0 ? (
+        <div style={{ textAlign: 'center', padding: '44px 20px', color: '#65676B' }}><Users size={42} color="#B0B3B8" style={{ marginBottom: '10px' }} /><div style={{ fontWeight: 700, fontSize: '16px', color: '#050505', marginBottom: '4px' }}>No groups yet</div><div style={{ fontSize: '13px' }}>Tap + Create to start a community group on ZUKA.</div></div>
+      ) : shown.map((g) => {
+        const joined = g.members.includes(myId);
+        return (
+          <div key={g.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '12px 14px', borderBottom: '1px solid #F0F2F5' }}>
+            <div onClick={() => setActiveGroupId(g.id)} style={{ flex: 1, minWidth: 0, cursor: 'pointer' }}><div style={{ fontWeight: 700, fontSize: '15px', color: '#050505' }}>{g.name}</div><div style={{ fontSize: '12px', color: '#65676B', marginTop: '2px' }}>{g.privacy} • {g.members.length} {g.members.length === 1 ? 'member' : 'members'}</div></div>
+            <button type="button" onClick={() => toggleJoin(g.id)} style={{ padding: '7px 14px', borderRadius: '8px', border: 'none', backgroundColor: joined ? '#E4E6EB' : '#1877F2', color: joined ? '#050505' : '#FFFFFF', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>{joined ? <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><Check size={14} /> Joined</span> : 'Join'}</button>
+          </div>
+        );
+      })}
+      {createOpen && (
+        <div onClick={() => setCreateOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 1200, backgroundColor: 'rgba(0,0,0,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
+          <form onSubmit={handleCreateGroup} onClick={(e) => e.stopPropagation()} style={{ backgroundColor: '#FFFFFF', width: '100%', maxWidth: '420px', borderRadius: '14px', padding: '16px' }}>
+            <h3 style={{ margin: '0 0 12px', fontSize: '18px', fontWeight: 800 }}>Create a Group</h3>
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Group name" required style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid #CCD0D5', marginBottom: '10px', fontSize: '14px' }} />
+            <textarea value={desc} onChange={(e) => setDesc(e.target.value)} placeholder="Describe what this group is about..." rows={3} style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid #CCD0D5', marginBottom: '10px', fontSize: '14px' }} />
+            <select value={privacy} onChange={(e) => setPrivacy(e.target.value)} style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid #CCD0D5', marginBottom: '12px', fontSize: '14px' }}><option value="Public">Public Group</option><option value="Private">Private Group</option></select>
+            <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}><button type="button" onClick={() => setCreateOpen(false)} style={{ padding: '9px 14px', borderRadius: '8px', border: 'none', backgroundColor: '#F0F2F5', fontWeight: 700, cursor: 'pointer' }}>Cancel</button><button type="submit" style={{ padding: '9px 16px', borderRadius: '8px', border: 'none', backgroundColor: '#1877F2', color: '#FFFFFF', fontWeight: 700, cursor: 'pointer' }}>Create</button></div>
+          </form>
+        </div>
+      )}
+    </div>
+  );
 }
