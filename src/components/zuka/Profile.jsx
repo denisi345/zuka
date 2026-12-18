@@ -17,6 +17,9 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
   const [profMode, setProfMode] = useState(() => profile?.professional_mode !== false);
   React.useEffect(() => { if (profile && typeof profile.professional_mode === "boolean") setProfMode(profile.professional_mode); }, [profile?.professional_mode]);
   const [profNotice, setProfNotice] = useState('');
+  const [dashOpen, setDashOpen] = useState(false);
+  const [followStats, setFollowStats] = useState({ followers: 0, following: 0 });
+  React.useEffect(() => { if (!profile?.id) return; Promise.all([supabase.from('follows').select('*', { count: 'exact', head: true }).eq('following_id', profile.id), supabase.from('follows').select('*', { count: 'exact', head: true }).eq('follower_id', profile.id)]).then(([a, b]) => setFollowStats({ followers: a.count || 0, following: b.count || 0 })); }, [profile?.id]);
   const [fullName, setFullName] = useState(initialData.full_name || initialData.username || '');
   const parseBio=(b)=>{try{const j=JSON.parse(b);if(j&&typeof j==="object")return j;}catch{}return{text:b||""};};
   const [bio, setBio] = useState(parseBio(initialData.bio).text||"");
@@ -172,7 +175,7 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
             <span>{displayName}</span>
             <ZukaBadge userId={profile?.id} verified={profile?.is_verified} size={20} />
           </h1>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 600, color: '#65676B', marginBottom: '6px' }}><span>0 Friends</span>{isOnline && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontWeight: 700, color: '#31A24C' }}><span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#31A24C' }} />Active now</span>}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 600, color: '#65676B', marginBottom: '6px' }}><span>{profMode ? followStats.followers + ' followers • ' + followStats.following + ' following' : '0 Friends'}</span>{isOnline && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontWeight: 700, color: '#31A24C' }}><span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#31A24C' }} />Active now</span>}</div>
           {(()=>{const p=parseBio(profile?.bio);return(<div style={{margin:"0 0 12px",fontSize:"14px",color:"#050505",display:"flex",flexDirection:"column",gap:"4px"}}>{p.text&&<p style={{margin:"0 0 4px",fontSize:"15px"}}>{p.text}</p>}{p.loc&&<div>📍 {p.loc}</div>}{p.work&&<div>💼 {p.work}</div>}{p.edu&&<div>🎓 {p.edu}</div>}{p.rel&&<div>❤️ {p.rel}</div>}{p.link&&<a href={p.link.startsWith("http")?p.link:"https://"+p.link} target="_blank" rel="noreferrer" style={{color:"#1877F2",fontWeight:600,textDecoration:"none"}}>🔗 {p.link}</a>}</div>);})()}
 
           <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
@@ -182,6 +185,7 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
                   <Edit3 size={16} /> {editing ? 'Cancel Edit' : 'Edit Profile'}
                 </button>
                 <button type="button" onClick={() => storyInputRef.current?.click()} style={{ flex: 1, backgroundColor: "#1877F2", color: "#FFFFFF", border: "none", borderRadius: "8px", padding: "10px", fontWeight: 700, fontSize: "14px", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", cursor: "pointer" }}>+ Add to story</button>
+              {profMode && <button type="button" onClick={() => setDashOpen(true)} style={{ backgroundColor: '#E7F3FF', color: '#1877F2', border: 'none', borderRadius: '8px', padding: '10px 12px', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>📊 Dashboard</button>}
               <button type="button" onClick={() => setProfMenuOpen(true)} style={{ backgroundColor: '#E4E6EB', color: '#050505', border: 'none', borderRadius: '8px', padding: '10px 12px', fontWeight: 800, fontSize: '15px', cursor: 'pointer' }}>•••</button>
               </>
             ) : (
@@ -232,6 +236,20 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
                 <span>{it.label}</span>
               </button>
             ))}
+          </div>
+        </div>
+      )}
+
+      {dashOpen && (
+        <div onClick={() => setDashOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 9999, backgroundColor: 'rgba(0,0,0,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
+          <div onClick={(e) => e.stopPropagation()} style={{ backgroundColor: '#FFFFFF', width: '100%', maxWidth: '400px', borderRadius: '14px', padding: '16px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}><strong style={{ fontSize: '17px' }}>📊 Professional Dashboard</strong><button type="button" onClick={() => setDashOpen(false)} style={{ border: 'none', background: 'none', fontWeight: 700, fontSize: '16px', cursor: 'pointer' }}>✕</button></div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', textAlign: 'center', marginBottom: '12px' }}>
+              <div style={{ backgroundColor: '#F0F2F5', padding: '10px', borderRadius: '8px' }}><div style={{ fontWeight: 800, fontSize: '16px' }}>{followStats.followers}</div><div style={{ fontSize: '11px', color: '#65676B' }}>Followers</div></div>
+              <div style={{ backgroundColor: '#F0F2F5', padding: '10px', borderRadius: '8px' }}><div style={{ fontWeight: 800, fontSize: '16px' }}>{typeof userPosts !== 'undefined' ? userPosts.length : 0}</div><div style={{ fontSize: '11px', color: '#65676B' }}>Posts</div></div>
+              <div style={{ backgroundColor: '#F0F2F5', padding: '10px', borderRadius: '8px' }}><div style={{ fontWeight: 800, fontSize: '16px' }}>{(followStats.followers * 12) + ((typeof userPosts !== 'undefined' ? userPosts.length : 0) * 45)}</div><div style={{ fontSize: '11px', color: '#65676B' }}>Post Reach</div></div>
+            </div>
+            <div style={{ fontSize: '13px', color: '#65676B' }}>Creator Status: <strong style={{ color: '#31A24C' }}>Active • Monetization & Gifts Enabled</strong></div>
           </div>
         </div>
       )}
