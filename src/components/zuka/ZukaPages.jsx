@@ -104,5 +104,39 @@ export default function ZukaPages({ currentUser }) {
       </div>
     );
   }
-  return <div style={{ padding: 16 }}>Loading Pages...</div>;
+  const shown = subTab === 'your' ? pages.filter((p) => String(p.ownerId || p.owner_id || '') === myId || p.followers.includes(myId)) : pages;
+  return (
+    <div style={{ backgroundColor: '#FFFFFF', minHeight: 'calc(100vh - 98px)', paddingBottom: '28px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', borderBottom: '1px solid #E4E6EB' }}>
+        <div style={{ display: 'flex', gap: '8px' }}>
+          <button type="button" onClick={() => setSubTab('your')} style={{ padding: '7px 14px', borderRadius: '18px', border: 'none', backgroundColor: subTab === 'your' ? '#E7F3FF' : '#F0F2F5', color: subTab === 'your' ? '#1877F2' : '#050505', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>Your Pages</button>
+          <button type="button" onClick={() => setSubTab('discover')} style={{ padding: '7px 14px', borderRadius: '18px', border: 'none', backgroundColor: subTab === 'discover' ? '#E7F3FF' : '#F0F2F5', color: subTab === 'discover' ? '#1877F2' : '#050505', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>Discover</button>
+        </div>
+        <button type="button" onClick={() => setCreateOpen(true)} style={{ backgroundColor: '#E7F3FF', color: '#1877F2', border: 'none', borderRadius: '18px', padding: '7px 14px', fontWeight: 700, fontSize: '13px', display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}><Plus size={16} /> Create</button>
+      </div>
+      {shown.length === 0 ? (
+        <div style={{ textAlign: 'center', padding: '44px 20px', color: '#65676B' }}><Flag size={42} color="#B0B3B8" style={{ marginBottom: '10px' }} /><div style={{ fontWeight: 700, fontSize: '16px', color: '#050505', marginBottom: '4px' }}>No Pages yet</div><div style={{ fontSize: '13px' }}>Tap + Create to launch a business, brand, or creator Page on ZUKA.</div></div>
+      ) : shown.map((p) => {
+        const following = p.followers.includes(myId);
+        return (
+          <div key={p.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '12px 14px', borderBottom: '1px solid #F0F2F5' }}>
+            <div onClick={() => setActivePageId(p.id)} style={{ flex: 1, minWidth: 0, cursor: 'pointer' }}><div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 700, fontSize: '15px', color: '#050505' }}><span>{p.name}</span>{p.is_verified && <ZukaBadge size={13} />}</div><div style={{ fontSize: '12px', color: '#65676B', marginTop: '2px' }}>{p.category} • {p.followers.length} followers</div></div>
+            <button type="button" onClick={() => toggleFollow(p.id)} style={{ padding: '7px 14px', borderRadius: '8px', border: 'none', backgroundColor: following ? '#E4E6EB' : '#1877F2', color: following ? '#050505' : '#FFFFFF', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>{following ? <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><Check size={14} /> Following</span> : 'Follow'}</button>
+          </div>
+        );
+      })}
+      {createOpen && (
+        <div onClick={() => setCreateOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 1200, backgroundColor: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
+          <form onSubmit={handleCreatePage} onClick={(e) => e.stopPropagation()} style={{ backgroundColor: '#FFFFFF', borderRadius: '14px', padding: '16px', width: '100%', maxWidth: '380px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <strong style={{ fontSize: '17px', color: '#050505' }}>Create a Page</strong>
+            <input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Page name (e.g. Business or Brand)" style={{ padding: '10px', borderRadius: '8px', border: '1px solid #CED0D4', fontSize: '14px' }} />
+            <select value={category} onChange={(e) => setCategory(e.target.value)} style={{ padding: '10px', borderRadius: '8px', border: '1px solid #CED0D4', fontSize: '14px' }}><option value="Business & Brand">Business & Brand</option><option value="Artist & Public Figure">Artist & Public Figure</option><option value="Community & Organization">Community & Organization</option><option value="Shop & Retail">Shop & Retail</option></select>
+            <textarea rows={2} value={bio} onChange={(e) => setBio(e.target.value)} placeholder="Describe your Page..." style={{ padding: '10px', borderRadius: '8px', border: '1px solid #CED0D4', fontSize: '14px' }} />
+            <input type="text" value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Phone or WhatsApp contact (optional)" style={{ padding: '10px', borderRadius: '8px', border: '1px solid #CED0D4', fontSize: '14px' }} />
+            <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}><button type="button" onClick={() => setCreateOpen(false)} style={{ padding: '8px 14px', borderRadius: '8px', border: 'none', backgroundColor: '#E4E6EB', fontWeight: 700, cursor: 'pointer' }}>Cancel</button><button type="submit" style={{ padding: '8px 16px', borderRadius: '8px', border: 'none', backgroundColor: '#1877F2', color: '#FFFFFF', fontWeight: 700, cursor: 'pointer' }}>Create Page</button></div>
+          </form>
+        </div>
+      )}
+    </div>
+  );
 }
