@@ -12,6 +12,10 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
 
   const [profile, setProfile] = useState(initialData);
   const [editing, setEditing] = useState(false);
+  const [profMenuOpen, setProfMenuOpen] = useState(false);
+  const [viewAsPublic, setViewAsPublic] = useState(false);
+  const [profMode, setProfMode] = useState(true);
+  const [profNotice, setProfNotice] = useState('');
   const [fullName, setFullName] = useState(initialData.full_name || initialData.username || '');
   const parseBio=(b)=>{try{const j=JSON.parse(b);if(j&&typeof j==="object")return j;}catch{}return{text:b||""};};
   const [bio, setBio] = useState(parseBio(initialData.bio).text||"");
@@ -171,12 +175,13 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
           {(()=>{const p=parseBio(profile?.bio);return(<div style={{margin:"0 0 12px",fontSize:"14px",color:"#050505",display:"flex",flexDirection:"column",gap:"4px"}}>{p.text&&<p style={{margin:"0 0 4px",fontSize:"15px"}}>{p.text}</p>}{p.loc&&<div>📍 {p.loc}</div>}{p.work&&<div>💼 {p.work}</div>}{p.edu&&<div>🎓 {p.edu}</div>}{p.rel&&<div>❤️ {p.rel}</div>}{p.link&&<a href={p.link.startsWith("http")?p.link:"https://"+p.link} target="_blank" rel="noreferrer" style={{color:"#1877F2",fontWeight:600,textDecoration:"none"}}>🔗 {p.link}</a>}</div>);})()}
 
           <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
-            {isOwn ? (
+            {(isOwn && !viewAsPublic) ? (
               <>
                 <button type="button" onClick={() => setEditing(!editing)} style={{ flex: 1, backgroundColor: '#1877F2', color: '#FFFFFF', border: 'none', borderRadius: '8px', padding: '10px', fontWeight: 700, fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', cursor: 'pointer' }}>
                   <Edit3 size={16} /> {editing ? 'Cancel Edit' : 'Edit Profile'}
                 </button>
                 <button type="button" onClick={() => storyInputRef.current?.click()} style={{ flex: 1, backgroundColor: "#1877F2", color: "#FFFFFF", border: "none", borderRadius: "8px", padding: "10px", fontWeight: 700, fontSize: "14px", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", cursor: "pointer" }}>+ Add to story</button>
+              <button type="button" onClick={() => setProfMenuOpen(true)} style={{ backgroundColor: '#E4E6EB', color: '#050505', border: 'none', borderRadius: '8px', padding: '10px 12px', fontWeight: 800, fontSize: '15px', cursor: 'pointer' }}>•••</button>
               </>
             ) : (
               <>
