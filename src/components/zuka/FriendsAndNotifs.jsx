@@ -133,7 +133,7 @@ export function FriendsView({ userProfile, onMessageUser, onOpenUserProfile }) {
                   {person.avatar_url ? <img src={person.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : name.charAt(0).toUpperCase()}
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div onClick={() => onOpenUserProfile && onOpenUserProfile(person)} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px', fontSize: '16px', fontWeight: 700, marginBottom: '6px' }}><span>{name}</span>{person.is_verified && <ZukaBadge size={15} />}</div>
+                  <div onClick={() => onOpenUserProfile && onOpenUserProfile(person)} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px', fontSize: '16px', fontWeight: 700, marginBottom: '6px' }}><span>{name}</span><ZukaBadge userId={person.id} verified={person.is_verified} size={15} /></div>
                   <div style={{ display: 'flex', gap: '8px' }}>
                     {isIncoming ? (
                       <>

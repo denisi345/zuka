@@ -77,7 +77,7 @@ export default function ZukaMenu({ profile, onClose, onNavigateTab, onOpenProfil
           <div style={{ flex: 1 }}>
             <div style={{ fontWeight: 700, fontSize: '16px', color: '#050505', display: 'flex', alignItems: 'center' }}>
               <span>{name}</span>
-              {profile?.is_verified && <ZukaBadge size={16} />}
+              <ZukaBadge userId={profile?.id} verified={profile?.is_verified} size={16} />
             </div>
             <div style={{ fontSize: '13px', color: '#65676B', marginTop: '2px' }}>See your profile</div>
           </div>
