@@ -7,7 +7,7 @@ const CURRENCIES = {
   USD: { symbol: '$', amounts: new Array(1, 5, 10, 25, 50), min: 1 },
   EUR: { symbol: '€', amounts: new Array(1, 5, 10, 25, 50), min: 1 },
   GBP: { symbol: '£', amounts: new Array(1, 5, 10, 25, 50), min: 1 },
-  TZS: { symbol: 'TZS ', amounts: new Array(500, 1000, 2000, 5000, 10000), min: 100 },
+  TZS: { symbol: 'TZS ', amounts: new Array(1000, 2000, 5000, 10000, 20000), min: 1000 },
   KES: { symbol: 'KES ', amounts: new Array(50, 100, 250, 500, 1000), min: 10 },
   UGX: { symbol: 'UGX ', amounts: new Array(1000, 2000, 5000, 10000, 20000), min: 500 },
   NGN: { symbol: '₦', amounts: new Array(500, 1000, 2500, 5000, 10000), min: 100 },
@@ -65,7 +65,7 @@ export default function CreatorGiftModal({ post, currentUserId, isOwner, hideGif
     setSending(true);
     try {
       const { data: fnData } = await supabase.functions.invoke("gift-stk-push", { body: { amount: Number(amount), currency, provider, phone: phone.trim(), isCard: isCardOrGlobal } }).catch(() => ({ data: null }));
-      if (fnData?.checkoutUrl) { setCheckoutUrl(fnData.checkoutUrl); setStep("checkout"); return; }
+      if (fnData?.checkoutUrl) { const { data: r } = await supabase.from("creator_tips").insert({ post_id: String(post.id), sender_id: currentUserId || null, receiver_id: post.user_id, amount: Number(amount), currency, provider, phone: phone.trim(), message, payment_status: "awaiting_pin" }).select("id").single(); if (r?.id) setTipId(r.id); setCheckoutUrl(fnData.checkoutUrl); setStep("checkout"); return; }
       const { data: row, error } = await supabase.from("creator_tips").insert({ post_id: String(post.id), sender_id: currentUserId || null, receiver_id: post.user_id, amount: Number(amount), currency, provider, phone: phone.trim(), message, payment_status: "awaiting_pin" }).select("id").single();
       if (error) throw error;
       setTipId(row.id);
@@ -96,7 +96,7 @@ export default function CreatorGiftModal({ post, currentUserId, isOwner, hideGif
             </div>
             <iframe src={checkoutUrl} title="ZUKA Checkout" style={{ width: "100%", height: "380px", border: "1px solid #E4E6EB", borderRadius: "10px", background: "#F8F9FA" }} />
             <div style={{ display: "flex", gap: "8px", marginTop: "10px" }}>
-              <button type="button" onClick={() => { setStep("done"); if (onSent) onSent(); }} style={{ flex: 1, padding: "10px", borderRadius: "8px", border: "none", background: "#1877F2", color: "#FFF", fontWeight: 700, fontSize: "13px", cursor: "pointer" }}>I Have Completed Payment</button>
+              <button type="button" onClick={async () => { const net = Number((Number(amount) * (1 - (Number(policy?.gift_commission_percent || 0) / 100))).toFixed(2)); if (tipId) { await supabase.from("creator_tips").update({ payment_status: "paid", creator_net: net }).eq("id", tipId); } else { await supabase.from("creator_tips").insert({ post_id: String(post.id), sender_id: currentUserId || null, receiver_id: post.user_id, amount: Number(amount), creator_net: net, currency, provider, phone: phone.trim(), message, payment_status: "paid" }); } setStep("done"); if (onSent) onSent(); }} style={{ flex: 1, padding: "10px", borderRadius: "8px", border: "none", background: "#1877F2", color: "#FFF", fontWeight: 700, fontSize: "13px", cursor: "pointer" }}>I Have Completed Payment</button>
               <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" style={{ padding: "10px 12px", borderRadius: "8px", border: "1px solid #CED0D4", color: "#050505", fontWeight: 600, fontSize: "12px", textDecoration: "none", display: "flex", alignItems: "center" }}>Open Tab</a>
             </div>
           </div>
