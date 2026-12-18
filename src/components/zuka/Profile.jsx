@@ -218,7 +218,7 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
               { icon: '📢', label: 'Advertise', fn: () => setProfNotice('Open any post and tap Boost Post to advertise on ZUKA.') },
               { icon: '🛡️', label: 'Profile status', fn: () => setProfNotice('Account status: Good standing • ' + (profile?.is_verified ? 'Verified Blue Tick Active' : 'Standard Account')) },
               { icon: '📦', label: 'Archive', fn: () => setProfNotice('Story & Post Archive: All your past updates are safely stored.') },
-              { icon: '☰', label: 'Activity log', fn: () => setProfNotice('Activity Log: ' + (posts?.length || 0) + ' total posts on your timeline.') },
+              { icon: '☰', label: 'Activity log', fn: () => setProfNotice('Activity Log: ' + (typeof userPosts !== 'undefined' ? userPosts.length : 0) + ' total posts on your timeline.') },
               { icon: '🏷️', label: 'Review posts and tags', fn: () => setProfNotice('No pending tags to review.') },
               { icon: '💖', label: 'Add highlights', fn: () => storyInputRef.current?.click() },
               { icon: '👁️', label: 'View as', fn: () => setViewAsPublic(true) },
