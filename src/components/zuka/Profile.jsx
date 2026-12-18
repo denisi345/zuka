@@ -165,7 +165,7 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
 
           <h1 style={{ margin: '10px 0 2px', fontSize: '22px', fontWeight: 800, color: '#050505', display: 'flex', alignItems: 'center' }}>
             <span>{displayName}</span>
-            {profile?.is_verified && <ZukaBadge size={20} />}
+            <ZukaBadge userId={profile?.id} verified={profile?.is_verified} size={20} />
           </h1>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 600, color: '#65676B', marginBottom: '6px' }}><span>0 Friends</span>{isOnline && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontWeight: 700, color: '#31A24C' }}><span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#31A24C' }} />Active now</span>}</div>
           {(()=>{const p=parseBio(profile?.bio);return(<div style={{margin:"0 0 12px",fontSize:"14px",color:"#050505",display:"flex",flexDirection:"column",gap:"4px"}}>{p.text&&<p style={{margin:"0 0 4px",fontSize:"15px"}}>{p.text}</p>}{p.loc&&<div>📍 {p.loc}</div>}{p.work&&<div>💼 {p.work}</div>}{p.edu&&<div>🎓 {p.edu}</div>}{p.rel&&<div>❤️ {p.rel}</div>}{p.link&&<a href={p.link.startsWith("http")?p.link:"https://"+p.link} target="_blank" rel="noreferrer" style={{color:"#1877F2",fontWeight:600,textDecoration:"none"}}>🔗 {p.link}</a>}</div>);})()}
@@ -237,7 +237,7 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
         <div onClick={() => setViewMedia(null)} style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.96)', zIndex: 150, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '14px' }}>
           <div onClick={(e) => e.stopPropagation()} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#FFFFFF' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <div style={{ fontWeight: 700, fontSize: '15px', display: 'flex', alignItems: 'center', gap: '4px' }}><span>{displayName}</span>{profile?.is_verified && <ZukaBadge size={14} />}</div>
+              <div style={{ fontWeight: 700, fontSize: '15px', display: 'flex', alignItems: 'center', gap: '4px' }}><span>{displayName}</span><ZukaBadge userId={profile?.id} verified={profile?.is_verified} size={14} /></div>
               <span style={{ fontSize: '12px', color: '#B0B3B8' }}>· {viewMedia.label}</span>
             </div>
             <button type="button" onClick={() => setViewMedia(null)} style={{ border: 'none', backgroundColor: 'rgba(255,255,255,0.18)', color: '#FFFFFF', borderRadius: '50%', width: '34px', height: '34px', fontSize: '16px', fontWeight: 700, cursor: 'pointer' }}>✕</button>

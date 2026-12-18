@@ -233,7 +233,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
             <div style={{ minWidth: 0 }}>
               <div style={{ fontWeight: 700, fontSize: '17px', color: '#050505', display: 'flex', alignItems: 'center' }}>
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{peerName}</span>
-                {activePeer.is_verified && <ZukaBadge size={15} />}
+                <ZukaBadge userId={activePeer.id} verified={activePeer.is_verified} size={15} />
               </div>
               <div style={{ fontSize: '11px', color: '#65676B' }}>{getActiveLabel(activePeer)}</div>
             </div>
@@ -259,7 +259,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
             </div>
             <div style={{ fontWeight: 800, fontSize: '20px', color: '#050505', display: 'flex', alignItems: 'center' }}>
               <span>{peerName}</span>
-              {activePeer.is_verified && <ZukaBadge size={18} />}
+              <ZukaBadge userId={activePeer.id} verified={activePeer.is_verified} size={18} />
             </div>
             <div style={{ fontSize: '13px', fontWeight: 600, color: '#050505', marginTop: '3px' }}>
               {activePeer.is_ai ? 'Official ZUKA AI Assistant' : "You're friends on ZUKA"}
@@ -458,7 +458,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontWeight: 700, fontSize: '18px', color: '#050505', display: 'flex', alignItems: 'center' }}>
                   <span>{name}</span>
-                  {peer.is_verified && <ZukaBadge size={15} />}
+                  <ZukaBadge userId={peer.id} verified={peer.is_verified} size={15} />
                 </div>
                 <div style={{ fontSize: '13px', color: '#65676B', marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {(()=>{const lm=lastMap[peer.id];if(!lm)return(getActiveLabel(peer) ? "Tap to start chatting · " + getActiveLabel(peer) : "Tap to start chatting");const t=String(lm.content||"").startsWith("[photo]")?"Sent a photo":lm.content;return(String(lm.sender_id)===String(currentUser?.id)?"You: ":"")+t;})()}
