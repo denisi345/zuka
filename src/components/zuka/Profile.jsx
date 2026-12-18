@@ -14,7 +14,8 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
   const [editing, setEditing] = useState(false);
   const [profMenuOpen, setProfMenuOpen] = useState(false);
   const [viewAsPublic, setViewAsPublic] = useState(false);
-  const [profMode, setProfMode] = useState(true);
+  const [profMode, setProfMode] = useState(() => profile?.professional_mode !== false);
+  React.useEffect(() => { if (profile && typeof profile.professional_mode === "boolean") setProfMode(profile.professional_mode); }, [profile?.professional_mode]);
   const [profNotice, setProfNotice] = useState('');
   const [fullName, setFullName] = useState(initialData.full_name || initialData.username || '');
   const parseBio=(b)=>{try{const j=JSON.parse(b);if(j&&typeof j==="object")return j;}catch{}return{text:b||""};};
