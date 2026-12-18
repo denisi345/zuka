@@ -5,7 +5,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Image, Video, Music, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
-export default function CreatePost({ userProfile, onCreatePost }) {
+export default function CreatePost({ userProfile, onCreatePost, onOpenProfile }) {
   const { t } = useZukaLang();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
@@ -66,7 +66,7 @@ export default function CreatePost({ userProfile, onCreatePost }) {
       <input ref={audioInputRef} type="file" accept="audio/*" onChange={handlePickAudio} style={{ display: 'none' }} />
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <div style={{ position: 'relative', width: '40px', height: '40px', flexShrink: 0 }}>
+        <div onClick={() => onOpenProfile && onOpenProfile()} style={{ position: 'relative', width: '40px', height: '40px', flexShrink: 0, cursor: 'pointer' }}>
           <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#1877F2', color: '#FFFFFF', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '16px' }}>
             {userProfile?.avatar_url ? <img src={userProfile.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : initial}
           </div>
