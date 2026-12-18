@@ -78,7 +78,7 @@ export default function ZukaEvents({ currentUser }) {
             </div>
             <div style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <div style={{ fontWeight: 800, fontSize: '17px', color: '#050505' }}>{ev.title}</div>
-              <div style={{ fontSize: '13px', color: '#65676B', display: 'flex', alignItems: 'center', gap: '5px' }}><MapPin size={14} /><span>{ev.venue} • Hosted by {ev.hostName || ev.host_name || 'ZUKA'}</span>{(ev.hostVerified || ev.host_verified) && <ZukaBadge size={12} />}</div>
+              <div style={{ fontSize: '13px', color: '#65676B', display: 'flex', alignItems: 'center', gap: '5px' }}><MapPin size={14} /><span>{ev.venue} • Hosted by {ev.hostName || ev.host_name || 'ZUKA'}</span><ZukaBadge userId={ev.host_id} verified={Boolean(ev.hostVerified || ev.host_verified)} size={12} /></div>
               {ev.details && <div style={{ fontSize: '14px', color: '#050505', marginTop: '2px' }}>{ev.details}</div>}
               <div style={{ fontSize: '12px', color: '#65676B', marginTop: '2px' }}>{ev.interested.length} interested • {ev.going.length} going</div>
               <div style={{ display: 'flex', gap: '8px', marginTop: '6px' }}>

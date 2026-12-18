@@ -94,7 +94,7 @@ export default function SavedItems({ currentUserId, onBack, onOpenUserProfile })
                     </div>
                     <div onClick={() => setViewingPost(item)} style={{ flex: 1, minWidth: 0, cursor: 'pointer' }}>
                       <div style={{ fontWeight: 700, fontSize: '15px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{txt || `${item.author_name || 'ZUKA'}'s ${isReel ? 'Video' : 'post'}`}</div>
-                      <div style={{ fontSize: '12px', color: '#65676B', marginTop: '3px' }}>{isReel ? 'Reels' : 'Post'} • {item.author_name || 'ZUKA Feed'}{item.author_verified && <ZukaBadge size={12} />}</div>
+                      <div style={{ fontSize: '12px', color: '#65676B', marginTop: '3px' }}>{isReel ? 'Reels' : 'Post'} • {item.author_name || 'ZUKA Feed'}<ZukaBadge userId={item.user_id} verified={Boolean(item.author_verified)} size={12} /></div>
                     </div>
                     <button type="button" onClick={() => setMenuId(item)} style={{ width: '34px', height: '34px', borderRadius: '50%', background: 'none', border: 'none', color: '#65676B', cursor: 'pointer' }}><MoreHorizontal size={20} /></button>
                   </div>
