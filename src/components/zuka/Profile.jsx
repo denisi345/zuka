@@ -18,6 +18,7 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
   React.useEffect(() => { if (profile && typeof profile.professional_mode === "boolean") setProfMode(profile.professional_mode); }, [profile?.professional_mode]);
   const [profNotice, setProfNotice] = useState('');
   const [dashOpen, setDashOpen] = useState(false);
+  const [profileNote, setProfileNote] = useState(() => { try { return localStorage.getItem('zuka_prof_note_' + (profile?.id || '')) || ''; } catch { return ''; } });
   const [followStats, setFollowStats] = useState({ followers: 0, following: 0 });
   React.useEffect(() => { if (!profile?.id) return; Promise.all([supabase.from('follows').select('*', { count: 'exact', head: true }).eq('following_id', profile.id), supabase.from('follows').select('*', { count: 'exact', head: true }).eq('follower_id', profile.id)]).then(([a, b]) => setFollowStats({ followers: a.count || 0, following: b.count || 0 })); }, [profile?.id]);
   const [fullName, setFullName] = useState(initialData.full_name || initialData.username || '');
@@ -128,6 +129,16 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
   return (
     <div style={{ backgroundColor: '#F0F2F5', minHeight: 'calc(100vh - 98px)', paddingBottom: '48px' }}>
       <div style={{ backgroundColor: '#FFFFFF', borderBottom: '1px solid #E4E6EB' }}>
+        {isOwn && profMode && !viewAsPublic && (
+          <div style={{ padding: '10px 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid #E4E6EB' }}>
+            <div style={{ width: '64px' }} />
+            <strong style={{ fontSize: '17px', color: '#050505' }}>{displayName}</strong>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <button type="button" onClick={() => setEditing(!editing)} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', color: '#050505' }}><Edit3 size={19} /></button>
+              <button type="button" onClick={() => setProfMenuOpen(true)} style={{ background: 'none', border: 'none', fontWeight: 900, fontSize: '18px', cursor: 'pointer', color: '#050505' }}>•••</button>
+            </div>
+          </div>
+        )}
         {!isOwn && (
           <div style={{ padding: '10px 12px', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #E4E6EB' }}>
             <button type="button" onClick={onBack} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 700, fontSize: '15px', color: '#050505' }}>
@@ -152,7 +163,12 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
         </div>
 
         <div style={{ padding: '0 16px 16px', position: 'relative' }}>
-          <div style={{ position: 'relative', width: '104px', height: '104px', marginTop: '-52px', zIndex: 12 }}>
+          <div style={{ position: 'relative', width: '112px', height: '112px', margin: profMode ? '-56px auto 0' : '-52px 0 0', zIndex: 12 }}>
+            {isOwn && profMode && !viewAsPublic && (
+              <button type="button" onClick={() => { const t = window.prompt('Share a short note (24h):', profileNote); if (t !== null) { setProfileNote(t.trim()); try { localStorage.setItem('zuka_prof_note_' + (profile?.id || ''), t.trim()); } catch {} } }} style={{ position: 'absolute', top: '-26px', left: '50%', transform: 'translateX(-50%)', zIndex: 16, backgroundColor: '#FFFFFF', color: '#65676B', border: '1px solid #E4E6EB', borderRadius: '14px', padding: '4px 10px', fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap', boxShadow: '0 2px 6px rgba(0,0,0,0.12)', cursor: 'pointer' }}>
+                {profileNote || 'Share a note..'}
+              </button>
+            )}
             <div onClick={() => { if (avatarUrl) setViewMedia({ url: avatarUrl, label: 'Profile picture' }); }} style={{ width: '104px', height: '104px', borderRadius: '50%', border: '4px solid #FFFFFF', backgroundColor: '#1877F2', color: '#FFFFFF', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '38px', fontWeight: 800, cursor: avatarUrl ? 'pointer' : 'default' }}>
               {avatarUrl ? <img src={avatarUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : displayName.charAt(0).toUpperCase()}
             </div>
@@ -171,12 +187,12 @@ export default function Profile({ currentUser, targetProfile, onBack, onOpenMess
             )}
           </div>
 
-          <h1 style={{ margin: '10px 0 2px', fontSize: '22px', fontWeight: 800, color: '#050505', display: 'flex', alignItems: 'center' }}>
+          <h1 style={{ margin: '10px 0 2px', fontSize: '22px', fontWeight: 800, color: '#050505', display: 'flex', alignItems: 'center', justifyContent: profMode ? 'center' : 'flex-start' }}>
             <span>{displayName}</span>
             <ZukaBadge userId={profile?.id} verified={profile?.is_verified} size={20} />
           </h1>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 600, color: '#65676B', marginBottom: '6px' }}><span>{profMode ? followStats.followers + ' followers • ' + followStats.following + ' following' : '0 Friends'}</span>{isOnline && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontWeight: 700, color: '#31A24C' }}><span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#31A24C' }} />Active now</span>}</div>
-          {(()=>{const p=parseBio(profile?.bio);return(<div style={{margin:"0 0 12px",fontSize:"14px",color:"#050505",display:"flex",flexDirection:"column",gap:"4px"}}>{p.text&&<p style={{margin:"0 0 4px",fontSize:"15px"}}>{p.text}</p>}{p.loc&&<div>📍 {p.loc}</div>}{p.work&&<div>💼 {p.work}</div>}{p.edu&&<div>🎓 {p.edu}</div>}{p.rel&&<div>❤️ {p.rel}</div>}{p.link&&<a href={p.link.startsWith("http")?p.link:"https://"+p.link} target="_blank" rel="noreferrer" style={{color:"#1877F2",fontWeight:600,textDecoration:"none"}}>🔗 {p.link}</a>}</div>);})()}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: profMode ? 'center' : 'flex-start', gap: '8px', fontSize: '14px', fontWeight: 600, color: '#65676B', marginBottom: '6px' }}><span>{profMode ? followStats.followers + ' followers • ' + followStats.following + ' following • ' + (typeof userPosts !== 'undefined' ? userPosts.length : 0) + ' posts' : '0 Friends'}</span>{isOnline && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontWeight: 700, color: '#31A24C' }}><span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#31A24C' }} />Active now</span>}</div>
+          {(()=>{const p=parseBio(profile?.bio);return(<div style={{margin:"0 0 12px",fontSize:"14px",color:"#050505",display:"flex",flexDirection:"column",alignItems:profMode?"center":"flex-start",textAlign:profMode?"center":"left",gap:"4px"}}>{p.text&&<p style={{margin:"0 0 4px",fontSize:"15px"}}>{p.text}</p>}{p.loc&&<div>📍 {p.loc}</div>}{p.work&&<div>💼 {p.work}</div>}{p.edu&&<div>🎓 {p.edu}</div>}{p.rel&&<div>❤️ {p.rel}</div>}{p.link&&<a href={p.link.startsWith("http")?p.link:"https://"+p.link} target="_blank" rel="noreferrer" style={{color:"#1877F2",fontWeight:600,textDecoration:"none"}}>🔗 {p.link}</a>}</div>);})()}
 
           <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
             {(isOwn && !viewAsPublic) ? (
