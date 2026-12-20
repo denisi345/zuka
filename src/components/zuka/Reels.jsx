@@ -397,7 +397,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
       await supabase.from('posts').insert({
         user_id: userProfile?.id || null,
         author_name: myName,
-        content: reel.caption ? `${reel.caption} (Shared Reel from ${reel.author_name})` : `Shared Reel from ${reel.author_name}`,
+        content: reel.caption ? `${reel.caption} (Shared Reel from ${reel.author_name && reel.author_name !== "User" ? reel.author_name : (String(reel.user_id) === String(userProfile?.id) && userProfile?.full_name ? userProfile.full_name : "")})` : `Shared Reel from ${reel.author_name}`,
         media_url: reel.video_url,
         media_type: 'video',
         likes_count: 0,
@@ -585,7 +585,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
                 {!clearMode && (
                   <div style={{ position: 'absolute', left: '12px', right: '72px', bottom: '62px', zIndex: 25, display: 'flex', flexDirection: 'column', gap: '8px', background: 'linear-gradient(to top, rgba(0,0,0,0.72), transparent)', paddingTop: '18px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                      <img src={reel.author_avatar} alt={reel.author_name} onClick={() => reel.user_id && openCreatorProfile(reel.user_id, reel.author_name, reel.author_avatar)} style={{ width: '38px', height: '38px', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid #FFF', cursor: 'pointer' }} />
+                      <img src={reel.author_avatar || (String(reel.user_id) === String(userProfile?.id) ? userProfile?.avatar_url : "")} alt={reel.author_name} onClick={() => reel.user_id && openCreatorProfile(reel.user_id, reel.author_name, reel.author_avatar)} style={{ width: '38px', height: '38px', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid #FFF', cursor: 'pointer' }} />
                       <span onClick={() => reel.user_id && openCreatorProfile(reel.user_id, reel.author_name, reel.author_avatar)} style={{ color: '#FFF', fontWeight: 700, fontSize: '14.5px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', textShadow: '0 1px 3px rgba(0,0,0,0.75)' }}>
                         {reel.author_name}
                         <ZukaBadge userId={reel.user_id} size={15} />
