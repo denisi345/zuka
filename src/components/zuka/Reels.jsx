@@ -147,7 +147,7 @@ export default function Reels({ userProfile, onOpenUserProfile, initialReel, onB
       const profMap = {};
       try {
         const { data: profs } = await supabase.from('profiles').select('id, full_name, avatar_url, cover_url, bio, is_verified');
-        if (Array.isArray(profs)) { profs.forEach((p) => { profMap[String(p.id)] = p; }); setReels((prev) => prev.map((it) => { const pr = profMap[String(it.user_id)] || {}; return { ...it, user_name: pr.full_name || it.user_name || "ZUKA Creator", avatar_url: pr.avatar_url || it.avatar_url || "", is_verified: Boolean(pr.is_verified || it.is_verified) }; })); }
+        if (Array.isArray(profs)) { profs.forEach((p) => { profMap[String(p.id)] = p; }); setReels((prev) => prev.map((it) => { const pr = profMap[String(it.user_id)] || {}; return { ...it, author_name: pr.full_name || (it.author_name && it.author_name !== "User" ? it.author_name : "ZUKA Creator"), author_avatar: pr.avatar_url || it.author_avatar || "", is_verified: Boolean(pr.is_verified || it.is_verified) }; })); }
       } catch (_) {}
 
       let allLikes = [];
