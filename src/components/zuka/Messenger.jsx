@@ -310,7 +310,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
                     <span style={{ whiteSpace: "pre-wrap" }}>{String(m.content||"").split(/(\*\*[^*]+\*\*)/g).map((p,i)=>p.startsWith("**")&&p.endsWith("**")?<strong key={i}>{p.slice(2,-2)}</strong>:p)}</span>
                   </div>
                 )}
-{mine && idx === thread.length - 1 && !activePeer?.is_ai && (
+{mine && idx === thread.reduce((acc, x, i) => (String(x.sender_id) === String(currentUser?.id) || x.sender_id === "me" ? i : acc), -1) && !activePeer?.is_ai && (
   <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end', marginTop: '3px', paddingRight: '2px' }}>
     {String(m.id||'').startsWith('temp-') ? (
       <span title="Sending" style={{ width: '14px', height: '14px', borderRadius: '50%', border: '1.5px solid #BCC0C4', display: 'inline-block' }} />
@@ -321,9 +321,9 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
         <span title="Seen" style={{ width: '15px', height: '15px', borderRadius: '50%', backgroundColor: '#1877F2', color: '#fff', fontSize: '9px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{(activePeer?.full_name||activePeer?.username||'U')[0].toUpperCase()}</span>
       )
     ) : isOnline(activePeer.id) ? (
-      <span title="Delivered" style={{ width: '14px', height: '14px', borderRadius: '50%', backgroundColor: '#BCC0C4', color: '#fff', fontSize: '9px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>✓</span>
+      <svg title="Delivered" width="15" height="15" viewBox="0 0 16 16" fill="#BCC0C4"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm3.78 6.28-4.5 4.5a.75.75 0 0 1-1.06 0l-2-2a.75.75 0 1 1 1.06-1.06l1.47 1.47 3.97-3.97a.75.75 0 1 1 1.06 1.06z"/></svg>
     ) : (
-      <span title="Sent" style={{ width: '14px', height: '14px', borderRadius: '50%', border: '1.5px solid #BCC0C4', color: '#BCC0C4', fontSize: '9px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>✓</span>
+      <svg title="Sent" width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#BCC0C4" strokeWidth="1.5"/><path d="M5.2 8.2l1.9 1.9 3.7-3.9" stroke="#BCC0C4" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
     )}
   </div>
 )}
