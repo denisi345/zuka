@@ -262,7 +262,7 @@ export default function Stories({
     if (createMode === 'media' && !draftFile && !draftText.trim()) return;
     if (createMode === 'text' && !draftText.trim()) return;
     setSharing(true);
-    setCreateOpen(false);
+    try { document.querySelectorAll("audio, video").forEach((el) => { el.pause(); el.currentTime = 0; }); } catch {} setCreateOpen(false);
     try {
       let mediaUrl = null;
       let mediaType = createMode === 'text' ? 'text' : 'image';
