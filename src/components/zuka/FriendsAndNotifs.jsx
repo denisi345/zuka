@@ -199,7 +199,20 @@ export function NotificationsView({ userProfile, onOpenTab, onOpenUserProfile })
         });
       }
     }
-    let dim = new Set(); try { dim = new Set(JSON.parse(localStorage.getItem('zuka_dismissed_notifs') || '[]')); } catch {} setNotifs(list.filter((x) => !dim.has(String(x.id))));
+    try {
+        const md = new Date().toISOString().slice(5, 10);
+        const { data: profs } = await supabase.from('profiles').select('id, full_name, username, date_of_birth, birthday').neq('id', userProfile.id).limit(200);
+        if (Array.isArray(profs)) {
+          profs.forEach((p) => {
+            const rawB = String(p.date_of_birth || p.birthday || '');
+            if (rawB.length >= 10 && rawB.slice(5, 10) === md) {
+              const bName = p.full_name || p.username || 'A ZUKA friend';
+              list.unshift({ id: `bday-${p.id}-${new Date().toISOString().slice(0, 10)}`, text: `🎂 Today is ${bName}'s birthday! Tap to send wishes.`, tab: 'messenger', unread: true, time: new Date().toISOString() });
+            }
+          });
+        }
+      } catch (_) {}
+      let dim = new Set(); try { dim = new Set(JSON.parse(localStorage.getItem('zuka_dismissed_notifs') || '[]')); } catch {} setNotifs(list.filter((x) => !dim.has(String(x.id))));
     setLoading(false);
   }
 
