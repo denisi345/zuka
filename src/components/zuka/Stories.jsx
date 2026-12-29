@@ -464,7 +464,7 @@ export default function Stories({
       )}
         
 
-        {loading && groups.length === 0 && [0, 1, 2].map((sk) => (<div key={"sk-" + sk} className="relative flex-shrink-0 w-[112px] h-[200px] rounded-xl overflow-hidden border border-gray-200 bg-gray-100 animate-pulse p-2.5 flex flex-col justify-between"><div className="w-9 h-9 rounded-full bg-gray-200 border-2 border-white" /><div className="w-16 h-2.5 rounded-full bg-gray-200" /></div>))}
+        {groups.length === 0 && [0, 1, 2].map((sk) => (<div key={"sk-" + sk} className="relative flex-shrink-0 w-[112px] h-[200px] rounded-xl overflow-hidden border border-gray-200 bg-gray-100 animate-pulse p-2.5 flex flex-col justify-between"><div className="w-9 h-9 rounded-full bg-gray-200 border-2 border-white" /><div className="w-16 h-2.5 rounded-full bg-gray-200" /></div>))}
           {groups.map((grp, gIdx) => {
           const latest = grp.items[grp.items.length - 1];
           const hasUnseen = grp.items.some((it) => !viewedIds.has(it.id));
