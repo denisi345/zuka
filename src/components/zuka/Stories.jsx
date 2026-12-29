@@ -257,6 +257,7 @@ export default function Stories({
   };
   const removeSticker = (id) => setStickers((p) => p.filter((x) => x.id !== id));
 
+  useEffect(() => { if (!activeStory && !createOpen) return; try { document.querySelectorAll("audio, video").forEach((el) => { if (el !== audioRef.current && el !== videoRef.current) el.pause(); }); } catch (_) {} }, [activeStory, createOpen]);
   const shareStory = async () => {
     if (sharing) return;
     if (createMode === 'media' && !draftFile && !draftText.trim()) return;
