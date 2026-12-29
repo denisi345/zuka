@@ -262,11 +262,23 @@ export default function Stories({
     if (createMode === 'media' && !draftFile && !draftText.trim()) return;
     if (createMode === 'text' && !draftText.trim()) return;
     setSharing(true);
-    try { document.querySelectorAll("audio, video").forEach((el) => { el.pause(); el.currentTime = 0; }); } catch {} setCreateOpen(false);
+    try { document.querySelectorAll("audio, video").forEach((el) => { el.pause(); el.currentTime = 0; }); } catch {} if (window.__zukaDraftAudio) { try { window.__zukaDraftAudio.pause(); window.__zukaDraftAudio.src = ""; window.__zukaDraftAudio = null; } catch (_) {} } setCreateOpen(false);
     try {
       let mediaUrl = null;
       let mediaType = createMode === 'text' ? 'text' : 'image';
-      let uploadedAudioUrl = ""; if (draftAudioFile) { try { uploadedAudioUrl = await uploadToR2(draftAudioFile, "stories-audio"); } catch (_) {} if (!uploadedAudioUrl) { const aExt = (draftAudioFile.name.split(".").pop() || "mp3").toLowerCase(); const aPath = `${user.id}/story_audio_${Date.now()}.${aExt}`; const { error: aErr } = await supabase.storage.from("stories").upload(aPath, draftAudioFile, { upsert: true }); if (!aErr) { const { data: aPub } = supabase.storage.from("stories").getPublicUrl(aPath); uploadedAudioUrl = aPub?.publicUrl || ""; } } } if (draftFile && createMode === 'media') { 
+      let uploadedAudioUrl = "";
+      const audioTask = (async () => {
+        if (!draftAudioFile) return;
+        try { uploadedAudioUrl = await uploadToR2(draftAudioFile, "stories-audio"); } catch (_) {}
+        if (!uploadedAudioUrl) {
+          const aExt = (draftAudioFile.name.split(".").pop() || "mp3").toLowerCase();
+          const aPath = `${user.id}/story_audio_${Date.now()}.${aExt}`;
+          const { error: aErr } = await supabase.storage.from("stories").upload(aPath, draftAudioFile, { upsert: true });
+          if (!aErr) { const { data: aPub } = supabase.storage.from("stories").getPublicUrl(aPath); uploadedAudioUrl = aPub?.publicUrl || ""; }
+        }
+      })();
+      const mediaTask = (async () => {
+        if (!(draftFile && createMode === 'media')) return; 
         const ext = (draftFile.name.split('.').pop() || 'jpg').toLowerCase();
         const path = `${user.id}/story_${Date.now()}.${ext}`;
         const { error: upErr } = await supabase.storage
@@ -276,7 +288,8 @@ export default function Stories({
         const { data: pub } = supabase.storage.from('stories').getPublicUrl(path);
         mediaUrl = pub?.publicUrl || null;
         mediaType = draftFile.type?.startsWith('video') ? 'video' : 'image';
-      }
+      })();
+      await Promise.all([audioTask, mediaTask]);
       const exp = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
       const payload = {
         user_id: user.id,
