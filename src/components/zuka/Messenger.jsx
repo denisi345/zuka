@@ -107,7 +107,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
         .select('*')
         .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${activePeer.id}),and(sender_id.eq.${activePeer.id},receiver_id.eq.${currentUser.id})`)
         .order('created_at', { ascending: true });
-      setMessages(Array.isArray(data) ? data : []); if (Array.isArray(data) && data.length) { supabase.from('messages').update({is_read:true}).eq('receiver_id',currentUser.id).eq('sender_id',activePeer.id).eq('is_read',false).then(()=>{}); try { localStorage.setItem(`zuka_chat_${currentUser.id}_${activePeer.id}`, JSON.stringify(data.slice(-80))); } catch (_) {} }
+      setMessages(Array.isArray(data) ? data : []); if (Array.isArray(data) && data.length) { supabase.from('messages').update({is_read:true}).eq('receiver_id',currentUser.id).eq('sender_id',activePeer.id).eq('is_read',false).then(()=>{ try { window.dispatchEvent(new Event('zuka:messages-read')); } catch (_) {} }); try { localStorage.setItem(`zuka_chat_${currentUser.id}_${activePeer.id}`, JSON.stringify(data.slice(-80))); } catch (_) {} }
     } catch (_) {}
   }
 
@@ -448,7 +448,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
         {filteredPeers.map((peer) => {
           const name = peer.full_name || peer.username || 'ZUKA Member';
           return (
-            <div key={peer.id} onContextMenu={async (e) => { e.preventDefault(); if (!window.confirm(`Delete chat with ${name}?`)) return; await supabase.from('messages').delete().or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${peer.id}),and(sender_id.eq.${peer.id},receiver_id.eq.${currentUser.id})`); setLastMap((prev) => { const n = { ...prev }; delete n[peer.id]; return n; }); try { localStorage.removeItem(`zuka_chat_${currentUser.id}_${peer.id}`); } catch {} }} onClick={() => setActivePeer(peer)} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 14px', cursor: 'pointer' }}>
+            <div key={peer.id} onContextMenu={async (e) => { e.preventDefault(); if (!window.confirm(`Delete chat with ${name}?`)) return; await supabase.from('messages').delete().or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${peer.id}),and(sender_id.eq.${peer.id},receiver_id.eq.${currentUser.id})`); setLastMap((prev) => { const n = { ...prev }; delete n[peer.id]; return n; }); try { localStorage.removeItem(`zuka_chat_${currentUser.id}_${peer.id}`); } catch {} }} onClick={() => { setLastMap((prev) => prev[peer.id] ? { ...prev, [peer.id]: { ...prev[peer.id], is_read: true } } : prev); setActivePeer(peer); }} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 14px', cursor: 'pointer' }}>
               <div style={{ position: "relative", width: "54px", height: "54px", flexShrink: 0 }}>
     <div style={{ width: "54px", height: "54px", borderRadius: "50%", backgroundColor: "#E4E6EB", color: "#050505", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "20px" }}>
                 {peer.avatar_url ? <img src={peer.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : name.charAt(0).toUpperCase()}
