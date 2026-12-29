@@ -52,7 +52,7 @@ const Login = () => {
     });
 
     // Only redirect if fully initialized and authenticated with profile
-    if (isInitialized && isAuthenticated && profile && !isFetchingProfile) {
+    if (isAuthenticated && user) {
       console.log("🚀 [NAVIGATION] Redirecting to dashboard from Login");
       navigate("/dashboard");
     }
@@ -86,7 +86,7 @@ const Login = () => {
   };
 
   // Show loading if authenticated and fetching profile
-  if (isAuthenticated && isFetchingProfile) {
+  if (false && isAuthenticated && isFetchingProfile) {
     console.log("🔄 [LOGIN PAGE] Rendering loading state (profile fetch)");
     return (
       <AuthLayout>
