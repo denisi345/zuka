@@ -107,7 +107,7 @@ export default function Messenger({ currentUser, initialPeer, onOpenUserProfile 
         .select('*')
         .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${activePeer.id}),and(sender_id.eq.${activePeer.id},receiver_id.eq.${currentUser.id})`)
         .order('created_at', { ascending: true });
-      setMessages(Array.isArray(data) ? data : []); if (Array.isArray(data) && data.length) { supabase.from('messages').update({is_read:true}).eq('receiver_id',currentUser.id).eq('sender_id',activePeer.id).eq('is_read',false).then(()=>{ try { window.dispatchEvent(new Event('zuka:messages-read')); } catch (_) {} }); try { localStorage.setItem(`zuka_chat_${currentUser.id}_${activePeer.id}`, JSON.stringify(data.slice(-80))); } catch (_) {} }
+      setMessages(Array.isArray(data) ? data : []); if (Array.isArray(data) && data.length) { supabase.from('messages').update({is_read:true}).eq('receiver_id',currentUser.id).or('is_read.eq.false,is_read.is.null').then(()=>{ try { window.dispatchEvent(new Event('zuka:messages-read')); } catch (_) {} }); try { localStorage.setItem(`zuka_chat_${currentUser.id}_${activePeer.id}`, JSON.stringify(data.slice(-80))); } catch (_) {} }
     } catch (_) {}
   }
 
